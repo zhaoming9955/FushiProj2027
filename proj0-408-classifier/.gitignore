@@ -1,0 +1,15 @@
+# 第三方题库，仅在本地使用
+data/*.csv
+data/*.json
+data/raw/
+
+# 模型权重与本地词表
+checkpoints/**/*.pth
+checkpoints/**/vocab.json
+checkpoints/**/bad_cases.json
+checkpoints/**/.run-*/
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.pyc
+.venv/

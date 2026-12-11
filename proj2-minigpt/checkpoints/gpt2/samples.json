@@ -1,0 +1,37 @@
+{
+  "prompt": "Once upon a time, a little girl named Lily",
+  "samples": [
+    {
+      "strategy": "Greedy (T=0.0)",
+      "temperature": 0.0,
+      "top_k": null,
+      "top_p": null,
+      "generated_tokens": 130,
+      "text": "Once upon a time, a little girl named Lily went to the park with her mom. They saw a big tree with a big tree. Lily wanted to climb the tree, but her mom said, \"No, Lily, I want to climb the tree.\"\nLily was sad. She wanted to climb the tree. She tried to climb the tree, but she could not reach the tree. She was sad.\nThen, a kind bird came to the tree. The bird said, \"I can help you, Lily. I will help you.\" Lily and her mom went to the tree. They climbed the tree and climbed up the tree. Lily was happy she could help the bird."
+    },
+    {
+      "strategy": "Conservative (T=0.7, Top-K=40)",
+      "temperature": 0.7,
+      "top_k": 40,
+      "top_p": null,
+      "generated_tokens": 146,
+      "text": "Once upon a time, a little girl named Lily went to the store with her mom. Lily had a toy named Mr. Mr. Bunny was a very important toy. Lily loved to play with Mr. They wanted to play with Mr.\nOne day, Lily and Mr. Bunny were playing with a toy. They both wanted to play with Mr. Bear. Lily's mom had an idea. Bear. Mr. Bear was about a toy for Mr. Bear. Bear was right. They both liked the toy very much.\nLater, Lily and Mr. Bear went to the store. They wanted to play with Mr. Bear. Mr. Bear was happy. Bear. Bear made a new toy. They played together and had lots of fun. Lily was happy too."
+    },
+    {
+      "strategy": "Nucleus (T=0.85, Top-P=0.90)",
+      "temperature": 0.85,
+      "top_k": null,
+      "top_p": 0.9,
+      "generated_tokens": 128,
+      "text": "Once upon a time, a little girl named Lily found a big box in her room. She had never seen before, but it was not her.\nOne day, Lily went to the park with her mom. She saw a big box with a box. Lily opened the box and found a toy. She was very happy. Lily took the toy and played with it all day. She made it even more fun.\nBut when Lily opened the box, she saw that the toy was gone! She was very sad and knew that she had to get the toy. She looked at the box and saw that she was sad. She knew she had to be patient and not be lost."
+    },
+    {
+      "strategy": "High-Temp (T=1.25, Top-P=0.95)",
+      "temperature": 1.25,
+      "top_k": null,
+      "top_p": 0.95,
+      "generated_tokens": 82,
+      "text": "Once upon a time, a little girl named Lily found the station that everyone could play. Lily had a secret secret place to reach she could find.\nOne sunny day, her mom looked sad. She worried what she was in class. Lily wanted to help the big party. She found a hidden candy coin hanging from her door. She used the toy whip to blow down! The big pr directions were happy to talk to the different job in the show."
+    }
+  ]
+}

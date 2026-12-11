@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "min_count": 2,
+  "vocab_size": 67,
+  "alpha": 0.1,
+  "tiny": {
+    "initial_ce": 1.0986123085021973,
+    "final_ce": 0.8814220428466797,
+    "optimal_ce": 0.8814219490426486,
+    "max_probability_error": 3.948807716369629e-07
+  },
+  "full_max_probability_error": 2.980232238769531e-07,
+  "scores": {
+    "train": {
+      "count_nll": 2.4530820846557617,
+      "neural_ce": 2.453082051419343,
+      "difference": 3.323641850627723e-08,
+      "perplexity": 11.624117695355267,
+      "tokens": 875013
+    },
+    "val": {
+      "count_nll": 2.454993963241577,
+      "neural_ce": 2.4549942094814328,
+      "difference": 2.462398556168921e-07,
+      "perplexity": 11.646366110185014,
+      "tokens": 117056
+    },
+    "test": {
+      "count_nll": 2.4562184810638428,
+      "neural_ce": 2.456218756611467,
+      "difference": 2.7554762427328683e-07,
+      "perplexity": 11.660636369900153,
+      "tokens": 116098
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "min_count": 2,
+  "alpha": 0.1,
+  "temperature": 0.8,
+  "vocab_size": 67,
+  "scores": {
+    "train": {
+      "loss": 2.4530820846557617,
+      "perplexity": 11.624118081699313,
+      "tokens": 875013
+    },
+    "val": {
+      "loss": 2.454993963241577,
+      "perplexity": 11.646363242385858,
+      "tokens": 117056
+    },
+    "test": {
+      "loss": 2.4562184810638428,
+      "perplexity": 11.660633156839946,
+      "tokens": 116098
+    }
+  },
+  "format": {
+    "structured_blocks": 0,
+    "samples": 20
+  }
+}

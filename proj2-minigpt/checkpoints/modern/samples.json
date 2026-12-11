@@ -1,0 +1,37 @@
+{
+  "prompt": "Once upon a time, a little girl named Lily",
+  "samples": [
+    {
+      "strategy": "Greedy (T=0.0)",
+      "temperature": 0.0,
+      "top_k": null,
+      "top_p": null,
+      "generated_tokens": 160,
+      "text": "Once upon a time, a little girl named Lily went to the park with her mom. They saw a big tree with a pretty flower. Lily wanted to pick the flower, but her mom said, \"No, Lily. It is not safe.\"\nLily was sad, but she wanted to help. She thought of a plan. She found a big, red ball and a small, yellow ball. She put the ball in the tree and waited for it to come down.\nWhen the ball got close, Lily saw a little girl named Lily. Lily was sad because she lost her ball. Lily wanted to help her mom. She said, \"Don't worry, Lily. I will help you find your ball.\"\nLily and Lily looked for the ball together. They looked under the tree, behind the tree, and behind the"
+    },
+    {
+      "strategy": "Conservative (T=0.7, Top-K=40)",
+      "temperature": 0.7,
+      "top_k": 40,
+      "top_p": null,
+      "generated_tokens": 160,
+      "text": "Once upon a time, a little girl named Lily went to the store with her mom. They had a big party with big colorful balloons. Lily liked to play with her friends, but they had no friends. One day, Lily saw a big, red ball. She wanted to play with it, but her mom said, \"No, Lily. It is not safe.\"\nLily was sad, but she remembered the big, red ball. She decided to clean it up. Then, she put the ball in the oven to clean it. Lily took the ball, and she played with it. The ball made a big mess. Lily was happy that she helped her mom.\nIn the end, Lily learned that sometimes it's better to play with her friends than to play with things. The moral of the story is to be kind and"
+    },
+    {
+      "strategy": "Nucleus (T=0.85, Top-P=0.90)",
+      "temperature": 0.85,
+      "top_k": null,
+      "top_p": 0.9,
+      "generated_tokens": 160,
+      "text": "Once upon a time, a little girl named Lily went to the store with her mom. They had a fun day at the store. Lily saw a big jar on the ground. She wanted to put the jar in the jar.\nLily asked her mom, \"Can I help you open the jar, Mom?\" Her mom said, \"Yes, you can. But remember, your help will help you.\" So, Lily and her mom went to the jar. Lily was very excited.\nWhen they got to the jar, they found a big jar of yummy cookies. Lily and her mom sat on the table and waited for the jar. But, they did not want to eat the cookies. They tried to do what they did. When the jar was not, Lily had an idea. She said, \"Let's make some cookies"
+    },
+    {
+      "strategy": "High-Temp (T=1.25, Top-P=0.95)",
+      "temperature": 1.25,
+      "top_k": null,
+      "top_p": 0.95,
+      "generated_tokens": 127,
+      "text": "Once upon a time, a little girl named Lily found a message that she liked to chew on it. One day, Lily took she toy cake with her mom when she demanded her toast, but this year? The message was fragile and not good.\nLily took the flashlight and put it back on her presents. She put out her glad dress, something magical in theDr spicy Kim make the flashlight. Everyone clapped and cheered for Lily for the symbol.\n guessed the rightubby stranger was done. Ann smiled and knew that she could always get the fairy. She happily spent the day playing stories and exploring with the fake style box and couldn't enjoy it were together again."
+    }
+  ]
+}

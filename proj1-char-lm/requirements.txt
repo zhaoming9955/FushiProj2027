@@ -1,0 +1,6 @@
+# PyTorch 负责张量、自动求导和模型训练。
+torch==2.9.1
+# Matplotlib 负责生成热力图和 Loss 曲线。
+matplotlib==3.10.6
+# Matplotlib 的字体解析依赖。在这版 Matplotlib 下固定到没有旧接口警告的版本。
+pyparsing==3.2.5

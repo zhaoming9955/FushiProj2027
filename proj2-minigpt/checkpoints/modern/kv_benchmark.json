@@ -1,0 +1,35 @@
+{
+  "arch_mode": "modern",
+  "device": "cpu",
+  "prompt_tokens": 13,
+  "repeats": 3,
+  "rows": [
+    {
+      "new_tokens": 64,
+      "exact_match": true,
+      "no_cache_ms": 2539.19,
+      "kv_cache_ms": 899.8,
+      "no_cache_tok_s": 25.2,
+      "kv_cache_tok_s": 71.1,
+      "speedup": 2.82
+    },
+    {
+      "new_tokens": 128,
+      "exact_match": true,
+      "no_cache_ms": 5767.81,
+      "kv_cache_ms": 1772.28,
+      "no_cache_tok_s": 22.2,
+      "kv_cache_tok_s": 72.2,
+      "speedup": 3.25
+    },
+    {
+      "new_tokens": 220,
+      "exact_match": true,
+      "no_cache_ms": 11449.46,
+      "kv_cache_ms": 3086.11,
+      "no_cache_tok_s": 19.2,
+      "kv_cache_tok_s": 71.3,
+      "speedup": 3.71
+    }
+  ]
+}

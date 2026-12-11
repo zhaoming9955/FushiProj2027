@@ -1,0 +1,32 @@
+# Python 环境与缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# 内部商业文书与付费课堂脚手架（严禁入公开库）
+BUSINESS_PLAN*
+CAMPUS_AGENT_PLAN*
+HANDOFF*
+**/starter/
+TEACHER_GUIDE.md
+
+# 本地大体量训练数据与第三方题库
+proj0-408-classifier/data/
+proj2-minigpt/data/
+**/*.db
+**/*.bin
+
+# 模型权重与临时运行目录（保留参考图表与指标 JSON）
+**/*.pth
+proj2-minigpt/checkpoints/**/*.pt
+proj0-408-classifier/checkpoints/**/vocab.json
+proj0-408-classifier/checkpoints/**/bad_cases.json
+**/runs/
+**/.run-*/
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db

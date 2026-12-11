@@ -1,0 +1,16 @@
+# 本地语料与预处理二进制文件（避免提交大体量数据集）
+data/raw/
+data/*.txt
+data/*.bin
+data/*.json
+
+# 模型权重与断点文件（保留曲线图与精简指标 JSON 供 README 展示）
+checkpoints/**/*.pth
+checkpoints/**/*.pt
+checkpoints/**/.run-*/
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

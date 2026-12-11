@@ -1,0 +1,20 @@
+MIT License (Code) & CC BY-NC-SA 4.0 (Course Documentation)
+
+Copyright (c) 2026-2027 临岸学社 (Lin'an Academy)
+
+1. Source Code License (MIT)
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the software source code files (.py) in this repository, to deal in the
+Software without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, subject to the standard MIT License conditions.
+
+2. Documentation & Pedagogical Materials Notice (CC BY-NC-SA 4.0)
+All accompanying tutorials, file-by-file walkthroughs (docs/*.md), architecture
+maps (DEVELOPMENT.md, PREREQUISITES.md, BIGRAM_MATH.md), and experimental figures
+are provided freely for personal study, postgraduate exam preparation, and
+non-commercial academic sharing under Creative Commons Attribution-NonCommercial-
+ShareAlike 4.0 International (CC BY-NC-SA 4.0). Unauthorized commercial
+repackaging or resale of these teaching documents is prohibited.
+
+THE SOFTWARE AND DOCUMENTATION ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
