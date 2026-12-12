@@ -108,21 +108,115 @@
 
 ## 三、 已开源核心项目实测效果预览
 
-### 1. `proj2-minigpt`：Base GPT vs Modern GPT（RoPE + RMSNorm）双架构消融与 KV Cache 加速
+### Proj 2 · 让 miniGPT 续写故事
 
-在完全相同的随机种子、数据划分（TinyStories 158 万 BPE Tokens）与超参数（6 层、4 头、256 维、17.6M 参数、3,000 步 `bfloat16` 混合精度）下：
-* **架构升级收益**：将传统绝对位置编码 + `LayerNorm` 升级为现代主流的 **`RoPE`（旋转位置编码）+ `RMSNorm`** 后，验证集困惑度（PPL）由 `9.45` 降至 **`8.88`**，测试集 PPL 降至 **`9.16`**；
-* **KV Cache 推理加速**：在严格通过“全序列前向 vs 增量缓存解码 **100% 数值等价**”单元测试的前提下，生成 220 tokens 时取得 **3.71x**（CPU 算力受限场景）实测加速比。
+给这个从零训练的 1,760 万参数模型同一个故事开头。每次都选概率最高的词，Lily 去了**公园**。从前 40 个候选词中抽样，她走进了**商店**，还赶上一场派对。
 
-| Base GPT vs Modern GPT 训练收敛对比 | KV Cache 增量解码加速实测 |
-| :---: | :---: |
-| ![双架构对比曲线](proj2-minigpt/checkpoints/comparison_curve.png) | ![KV Cache 加速比](proj2-minigpt/checkpoints/kv_cache_speedup.png) |
+![miniGPT 续写同一个故事开头。Greedy 写出公园里的花，Top-K 写出商店里的气球派对。](assets/minigpt-story.gif)
 
-### 2. `proj0-408-classifier` & `proj1-char-lm`：步步为营的底层直觉构建
+<details>
+<summary>继续读下去，看看模型在哪儿露了馅</summary>
 
-| Proj 0：为什么关键词分类任务上极简 Mean 优于高维 Flatten？ | Proj 1：字符转移概率热力图与 Bengio MLP 窗口消融 |
-| :---: | :---: |
-| ![Proj 0 学习曲线](proj0-408-classifier/checkpoints/learning_curve.png) | ![Proj 1 Bigram 热力图](proj1-char-lm/reference/bigram_count/heatmap.png) |
+公园里，Lily 等着球落下来，却又遇见了一个 Lily。
+
+> When the ball got close, Lily saw a little girl named Lily.
+
+商店里，Lily 想把球洗干净，模型让她把球塞进了烤箱。
+
+> Then, she put the ball in the oven to clean it.
+
+模型已经学会了英文故事的句式，维持人物关系和运用生活常识仍有困难。两段续写都来自 Modern GPT，随机种子为 42。贪心解码取 `T=0`，Top-K 采样取 `K=40`、`T=0.7`。
+
+[读完四种策略生成的故事](proj2-minigpt/checkpoints/modern/samples.json) · [自己运行 miniGPT](proj2-minigpt/README.md)
+
+</details>
+
+**同样生成 220 个 token，开启 KV Cache 能省多少时间？** 这次 CPU 测试中，两次贪心解码输出逐个 token 一致，开启缓存后少等了 **8.36 秒**。
+
+![CPU 生成 220 个 token 的实测耗时。关闭 KV Cache 用时 11.45 秒，开启后用时 3.09 秒，速度达到原来的 3.71 倍。](assets/kv-cache.gif)
+
+<details>
+<summary>复试追问：为什么 CPU 上加速 3.71 倍，换到 RTX 5060 上只有 1.13 倍？</summary>
+
+生成下一个 token 时，KV Cache 复用前文已经算出的键和值。在这次 CPU 测试中，重复计算占了很大一部分时间。在 RTX 5060 上，模型小、每次只生成一条序列，逐步启动 GPU 计算任务的开销仍然存在，耗时从 4.49 秒降到 3.99 秒。
+
+![不同生成长度下的 KV Cache 耗时与加速比](proj2-minigpt/checkpoints/kv_cache_speedup.png)
+
+[查看 CPU 测速记录](proj2-minigpt/checkpoints/modern/kv_benchmark.json) · [对照两种设备的实测数据](proj2-minigpt/README.md) · [读懂增量解码](proj2-minigpt/docs/07_generate.md)
+
+</details>
+
+<details>
+<summary>训练对照：把绝对位置编码和 LayerNorm 换成 RoPE 和 RMSNorm，效果如何？</summary>
+
+两种架构使用相同的 TinyStories 数据划分和随机种子，各训练 3,000 步。在同一份数据和分词方式下，困惑度（PPL）越低，模型对下一个 token 的预测表现越好。
+
+| 架构 | 验证集 PPL | 测试集 PPL |
+| :--- | ---: | ---: |
+| [Base GPT](proj2-minigpt/checkpoints/gpt2/metrics.json) | 9.45 | 9.78 |
+| [Modern GPT](proj2-minigpt/checkpoints/modern/metrics.json) | **8.88** | **9.16** |
+
+![Base GPT 与 Modern GPT 的收敛曲线](proj2-minigpt/checkpoints/comparison_curve.png)
+
+</details>
+
+### Proj 0 · 看题干，猜 408 科目
+
+输入四条熟悉的考点，看看 Flatten 分类器把它们分到哪一科。右侧的百分比是模型给这次预测的概率。
+
+![Flatten 模型把页表淘汰、二叉树遍历、滑动窗口协议、Cache 地址映射依次分到操作系统、数据结构、计算机网络、计算机组成原理。](assets/408-classification.gif)
+
+**轮到你了。** 一道题让你区分「中继器与集线器」，你会把它分到哪一科？
+
+<details>
+<summary>点开揭晓答案，看看模型猜对了吗？</summary>
+
+正确答案是**计算机网络**。Flatten 却以 **96.57%** 的概率选了计算机组成原理。这道题只给出了设备名称，缺少「物理层」「信号传输」等提示。即使模型给出了很高的概率，也可能答错。
+
+[查看这道题和另外两次误判](proj0-408-classifier/README.md#终端验收与误判分析)
+
+</details>
+
+把模型换成更简单的 Mean + Linear，在相同的 249 道测试题上，反而**多分对了 27 道**。
+
+| 分类模型 | 分对题数 | 准确率 |
+| :--- | ---: | ---: |
+| [Flatten + MLP](proj0-408-classifier/checkpoints/metrics.json) | 205 | 82.33% |
+| [Mean + Linear](proj0-408-classifier/checkpoints/mean/metrics.json) | **232** | **93.17%** |
+
+<details>
+<summary>复试追问：换一下语序，哪个模型会改变判断？</summary>
+
+把「路由表按最长前缀匹配」换成「按最长前缀匹配路由表」。两句话用了相同的字，每个字出现的次数也相同。Mean 取平均后得到相同的向量，四科概率都没变。Flatten 保留了位置信息，单科概率的最大变化约为 **32.26 个百分点**。
+
+![Flatten 训练与验证曲线](proj0-408-classifier/checkpoints/learning_curve.png)
+
+![Mean 训练与验证曲线](proj0-408-classifier/checkpoints/mean/learning_curve.png)
+
+[运行分类器和语序实验](proj0-408-classifier/README.md)
+
+</details>
+
+### Proj 1 · 模型何时学会了剧本格式？
+
+只学会猜下一个字符，能写出剧本吗？两个模型都读过同一份莎士比亚剧本。下面是它们各自第 10 个生成样本的前 45 个字符。留意第二段的第一行。
+
+![Bigram 生成连续的字母片段。回看 16 个字符的 MLP 写出了 ROMEO、冒号和换行，验证集困惑度从 11.65 降至 6.83。](assets/char-lm.gif)
+
+**`ROMEO:` 后面紧跟着换行。** 台词里还有不少拼写错误，角色名和对白的格式已经出现了。把上下文从 1 个字符扩展到 16 个字符，换用 MLP 后，验证集困惑度从 **11.65 降至 6.83**。
+
+<details>
+<summary>复试追问：把窗口再扩大到 32 个字符，预测会更准吗？</summary>
+
+同样开启 BatchNorm、训练 3,600 步，窗口从 16 扩大到 32 后，参数量从 76,707 增到 142,243，验证集困惑度却从 6.83 升至 **7.34**。在这个拼接模型里，窗口每多一个位置，第一层就要多学一组权重。
+
+![Bigram 字符转移热力图](proj1-char-lm/reference/bigram_count/heatmap.png)
+
+[查看 Bigram 的 20 条样本](proj1-char-lm/reference/bigram_count/samples.txt) · [查看 MLP 的 20 条样本](proj1-char-lm/reference/mlp/samples.txt) · [复现窗口对照实验](proj1-char-lm/README.md)
+
+</details>
+
+> 以上动图根据仓库保存的生成样本、分类结果和测速记录制作。文字按演示节奏回放，耗时条按实测比例缩放。
 
 ---
 
