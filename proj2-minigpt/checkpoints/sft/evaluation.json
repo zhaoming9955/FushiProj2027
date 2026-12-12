@@ -1,0 +1,129 @@
+{
+  "base_sha256": "8b960b01ecfb65f4cf4b63365a313b0bf9812df44515b9e80b3de47478a5c96e",
+  "sft_sha256": "ac827520cd3cda3b79a79c3433dc53215d2deb45514c754215a9d051929d4452",
+  "story_sha256": "b6b29a82cf66486f3eb816f971a68bb5f07cdab4ac652c1f99deb329a78b411c",
+  "max_new_tokens": 8,
+  "qa_sha256": {
+    "test": "1dd5bdc8194014be19eb4bed93c54dd62e66fee142b4a1be9f41b64951cfed12",
+    "rephrased": "99c15d8c8969da8a92aafa2e64193066e29200a792da496209be44b356beae4a"
+  },
+  "greedy": true,
+  "best_step": 3200,
+  "story_tokens_scored": 77568,
+  "before": {
+    "story_loss": 2.642777723841148,
+    "story_ppl": 14.052182528762168,
+    "test": {
+      "who": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "where": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "color": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "what": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "all": {
+        "correct": 0,
+        "total": 400,
+        "accuracy": 0.0
+      }
+    },
+    "rephrased": {
+      "who": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "where": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "color": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "what": {
+        "correct": 0,
+        "total": 100,
+        "accuracy": 0.0
+      },
+      "all": {
+        "correct": 0,
+        "total": 400,
+        "accuracy": 0.0
+      }
+    }
+  },
+  "after": {
+    "story_loss": 3.42468259279484,
+    "story_ppl": 30.71289481011403,
+    "test": {
+      "who": {
+        "correct": 100,
+        "total": 100,
+        "accuracy": 1.0
+      },
+      "where": {
+        "correct": 100,
+        "total": 100,
+        "accuracy": 1.0
+      },
+      "color": {
+        "correct": 100,
+        "total": 100,
+        "accuracy": 1.0
+      },
+      "what": {
+        "correct": 100,
+        "total": 100,
+        "accuracy": 1.0
+      },
+      "all": {
+        "correct": 400,
+        "total": 400,
+        "accuracy": 1.0
+      }
+    },
+    "rephrased": {
+      "who": {
+        "correct": 100,
+        "total": 100,
+        "accuracy": 1.0
+      },
+      "where": {
+        "correct": 15,
+        "total": 100,
+        "accuracy": 0.15
+      },
+      "color": {
+        "correct": 56,
+        "total": 100,
+        "accuracy": 0.56
+      },
+      "what": {
+        "correct": 63,
+        "total": 100,
+        "accuracy": 0.63
+      },
+      "all": {
+        "correct": 234,
+        "total": 400,
+        "accuracy": 0.585
+      }
+    }
+  }
+}

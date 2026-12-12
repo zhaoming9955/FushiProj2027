@@ -1,0 +1,110 @@
+{
+  "replay_tokens": 32,
+  "story_train_sha256": "10053f1b52b6152135e5fbefd0224c66366873561969c81051996116b6d94475",
+  "base": "checkpoints/modern/demo-1500.pth",
+  "base_sha256": "8b960b01ecfb65f4cf4b63365a313b0bf9812df44515b9e80b3de47478a5c96e",
+  "sft_sha256": "ac827520cd3cda3b79a79c3433dc53215d2deb45514c754215a9d051929d4452",
+  "train_sha256": "9f4658dbbde23c6b30638794ac7165024fe3a535ca5b91fd68fe0072636b05dc",
+  "val_sha256": "005f766ef85e9e6a6eace41aa10119f1fd4d66f2245069078dea7fe4a4ccc4c0",
+  "parameters": 17587712,
+  "train_size": 12000,
+  "val_size": 400,
+  "probe_size": 256,
+  "seed": 42,
+  "steps": 3200,
+  "batch_size": 32,
+  "lr": 0.0002,
+  "interval": 200,
+  "best_step": 3200,
+  "best_val_loss": 0.002010683915785302,
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "dtype": "torch.bfloat16",
+  "seconds": 131.46,
+  "history": [
+    {
+      "step": 0,
+      "train_loss": 10.005576050719625,
+      "val_loss": 9.991795851452515
+    },
+    {
+      "step": 200,
+      "train_loss": 0.7831852662032992,
+      "val_loss": 0.7947109054663394
+    },
+    {
+      "step": 400,
+      "train_loss": 0.5501993484723038,
+      "val_loss": 0.6151153150909018
+    },
+    {
+      "step": 600,
+      "train_loss": 0.46339193735869755,
+      "val_loss": 0.49302365350546223
+    },
+    {
+      "step": 800,
+      "train_loss": 0.3965015189444765,
+      "val_loss": 0.4325966059718982
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.24777527265899185,
+      "val_loss": 0.2846309339055921
+    },
+    {
+      "step": 1200,
+      "train_loss": 0.13030585609160264,
+      "val_loss": 0.1559826954738191
+    },
+    {
+      "step": 1400,
+      "train_loss": 0.06531241968475873,
+      "val_loss": 0.11197454746960118
+    },
+    {
+      "step": 1600,
+      "train_loss": 0.0471800129853434,
+      "val_loss": 0.0495314439528133
+    },
+    {
+      "step": 1800,
+      "train_loss": 0.022765487299176435,
+      "val_loss": 0.026543640517768
+    },
+    {
+      "step": 2000,
+      "train_loss": 0.009014121780975414,
+      "val_loss": 0.011126046863126356
+    },
+    {
+      "step": 2200,
+      "train_loss": 0.0050362219711553085,
+      "val_loss": 0.005161097061723507
+    },
+    {
+      "step": 2400,
+      "train_loss": 0.003494788652981273,
+      "val_loss": 0.003718451677768556
+    },
+    {
+      "step": 2600,
+      "train_loss": 0.0026258893974838737,
+      "val_loss": 0.0027182249575369243
+    },
+    {
+      "step": 2800,
+      "train_loss": 0.0024839164961644625,
+      "val_loss": 0.0025682834493996817
+    },
+    {
+      "step": 3000,
+      "train_loss": 0.0021804794684913537,
+      "val_loss": 0.0022932768976292803
+    },
+    {
+      "step": 3200,
+      "train_loss": 0.0019288750219463265,
+      "val_loss": 0.002010683915785302
+    }
+  ]
+}

@@ -8,6 +8,9 @@ const projects = {
   story: ['PROJ 2  /  MINIGPT', '故事开头', '续写故事', '生成的故事', '用英文写下故事开头'],
 };
 let config;
+let mode = 'story';
+const question = el('question');
+const isQA = () => mode === 'reading' || mode === 'compare';
 let revision = 0;
 
 function drawWave() {
@@ -29,19 +32,21 @@ function message(text) {
   el('message').textContent = text;
   el('message').hidden = !text;
   el('meta').textContent = '';
-  for (const id of ['classification', 'generation', 'copy']) el(id).hidden = true;
+  for (const id of ['classification', 'generation', 'copy', 'answers']) el(id).hidden = true;
 }
 
 function update() {
   revision++;
   el('count').textContent = Array.from(input.value).length + ' 字符';
   el('tempValue').textContent = el('temperature').value;
-  el('weight').textContent = '权重文件  ·  ' + config.models[model.value];
+  el('weight').textContent = isQA() ? '' : '权重文件  ·  ' + config.models[model.value];
   for (const [i, button] of Array.from(el('examples').children).entries()) {
-    button.classList.toggle('active', input.value === config.examples[i]);
+    button.classList.toggle('active', isQA()
+      ? input.value === config.reading.story && question.value === config.reading.questions[i][1]
+      : input.value === config.examples[i]);
   }
   el('error').hidden = true;
-  message('点击「' + projects[config.kind][2] + '」查看结果');
+  message('点击「' + el('submit').textContent + '」查看结果');
 }
 
 function showScores(data) {
@@ -95,8 +100,13 @@ async function run(event) {
     input.focus();
     return;
   }
+  if (isQA() && !question.value.trim()) {
+    showError('请先输入英文问题。');
+    question.focus();
+    return;
+  }
   const current = revision;
-  const params = {model: model.value, text: input.value,
+  const params = {mode, question: question.value, model: model.value, text: input.value,
     temperature: el('temperature').valueAsNumber, seed: el('seed').valueAsNumber,
     length: el('length').valueAsNumber, strategy: el('strategy').value, cache: el('cache').checked};
   el('error').hidden = true;
@@ -116,6 +126,7 @@ async function run(event) {
     }
     message('');
     if (config.kind === 'classify') showScores(data);
+    else if (isQA()) showAnswers(data);
     else showText(data);
     if (event && window.innerWidth <= 850) el('result').scrollIntoView({block:'nearest'});
   } catch {
@@ -132,12 +143,7 @@ function setup() {
   document.title = config.title + ' · 临岸学社';
   el('title').textContent = config.title;
   drawWave();
-  const [category, label, action, output, placeholder] = projects[kind];
-  el('category').textContent = category;
-  el('inputLabel').textContent = label;
-  el('submit').textContent = action;
-  el('resultTitle').textContent = output;
-  input.placeholder = placeholder;
+  el('category').textContent = projects[kind][0];
   for (const key of Object.keys(config.models)) model.add(new Option(key, key));
   if (!model.length) {
     el('status').textContent = '等待训练';
@@ -147,7 +153,6 @@ function setup() {
   el('status').textContent = '本地推理';
   el('status').className = 'ready';
   el('panels').hidden = false;
-  el('options').hidden = kind === 'classify';
   el('storyOptions').hidden = kind !== 'story';
   el('heat').hidden = kind !== 'play';
   el('lengthLabel').textContent = kind === 'play' ? '最多字符' : '最多 token';
@@ -157,19 +162,9 @@ function setup() {
     el('strategy').value = 'Top-K';
     el('length').value = '75';
   }
-  for (const sample of config.examples) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = sample;
-    button.onclick = () => {
-      input.value = sample;
-      update();
-      input.focus();
-    };
-    el('examples').append(button);
-  }
   el('clear').onclick = () => {
     input.value = '';
+    if (isQA()) question.value = '';
     update();
     input.focus();
   };
@@ -183,9 +178,74 @@ function setup() {
   };
   form.addEventListener('input', update);
   form.addEventListener('submit', run);
-  input.value = config.examples[0];
+  if (config.reading) {
+    el('modes').hidden = false;
+    for (const button of el('modes').children) {
+      button.onclick = () => { location.hash = button.dataset.mode; };
+    }
+    window.addEventListener('hashchange', selectMode);
+  }
+  selectMode();
+}
+
+const drafts = {};
+function selectMode() {
+  const key = () => isQA() ? 'reading' : 'story';
+  if (revision) drafts[key()] = [input.value, question.value];
+  const hash = location.hash.slice(1);
+  mode = config.reading && ['reading','compare'].includes(hash) ? hash : 'story';
+  const qa = isQA();
+  for (const b of el('modes').children) {
+    b.setAttribute('aria-pressed', b.dataset.mode === mode);
+  }
+  el('qa').hidden = !qa;
+  el('modelRow').hidden = qa;
+  el('options').hidden = qa || config.kind === 'classify';
+  for (const control of el('options').querySelectorAll('input, select')) control.disabled = qa;
+  const [, label, action, output, placeholder] = projects[config.kind];
+  el('inputLabel').textContent = qa ? '英文故事' : label;
+  el('submit').textContent = qa ? (mode === 'compare' ? '对比两个模型' : '回答问题') : action;
+  el('resultTitle').textContent = qa ? (mode === 'compare' ? '同一道题，两次回答' : '微调后的回答') : output;
+  input.placeholder = qa ? '输入两句英文短故事' : placeholder;
+  const samples = qa ? config.reading.questions : config.examples;
+  const example = i => qa ? [config.reading.story, samples[i][1]] : [samples[i], ''];
+  el('examples').replaceChildren();
+  samples.forEach((sample, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = qa ? sample[0] : sample;
+    button.onclick = () => {
+      [input.value, question.value] = example(i);
+      update();
+      input.focus();
+    };
+    el('examples').append(button);
+  });
+  [input.value, question.value] = drafts[key()] || example(0);
   update();
-  run();
+  if (input.value.trim() && (!qa || question.value.trim())) run();
+}
+
+function showAnswers(data) {
+  const box = el('answers');
+  box.replaceChildren();
+  for (const answer of data.answers) {
+    const card = document.createElement('div');
+    card.className = 'answer';
+    card.innerHTML = '<div class="row"><strong></strong><span></span></div><p></p>';
+    card.querySelector('strong').textContent = answer.label;
+    const badge = card.querySelector('span');
+    badge.textContent = answer.correct === null ? '未评分' : answer.correct ? '匹配' : '未匹配';
+    badge.className = answer.correct === null ? '' : answer.correct ? 'right' : 'wrong';
+    card.querySelector('p').textContent = answer.text || '（直接结束）';
+    box.append(card);
+  }
+  const note = document.createElement('p');
+  note.textContent = data.reference ? '参考答案  ·  ' + data.reference : '自定义题，请根据故事核对回答。';
+  box.append(note);
+  box.hidden = false;
+  el('weight').textContent = data.answers.map(a => a.weight).join('   →   ');
+  el('meta').textContent = '贪心解码  ·  最多 ' + data.limit + ' tokens  ·  SFT 第 ' + data.step + ' 步';
 }
 
 fetch('/config').then(r => r.json()).then(settings => {

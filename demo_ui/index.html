@@ -21,6 +21,11 @@
     <div id="category"></div>
     <h1 id="title"></h1>
   </div>
+  <nav id="modes" aria-label="实验模式" hidden>
+    <button data-mode="story">故事续写</button>
+    <button data-mode="reading">阅读问答</button>
+    <button data-mode="compare">微调前后对比</button>
+  </nav>
   <p id="error" role="alert" hidden></p>
   <div id="panels" hidden>
     <form id="form">
@@ -30,7 +35,12 @@
         <span id="count"></span>
       </div>
       <div id="examples"></div>
-      <div class="row field"><label for="model">模型权重</label><select id="model"></select></div>
+      <div id="qa" hidden>
+        <label for="question">英文问题</label>
+        <input id="question" type="text" maxlength="300" placeholder="Where did Emma go?">
+        <p>试试交换两个人的地点。自定义题只展示模型回答。</p>
+      </div>
+      <div class="row field" id="modelRow"><label for="model">模型权重</label><select id="model"></select></div>
       <div id="options">
         <div id="storyOptions">
           <div class="row field"><label for="strategy">解码策略</label><select id="strategy"></select></div>
@@ -65,6 +75,7 @@
         <div id="paper"><span id="prefix"></span><span id="suffix"></span></div>
         <div id="legend"><span>输入</span><span>模型续写</span></div>
       </div>
+      <div id="answers" hidden></div>
       <div id="meta"></div>
     </section>
   </div>

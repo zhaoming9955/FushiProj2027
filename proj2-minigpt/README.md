@@ -1,8 +1,8 @@
-# Proj 2 · 从零手搓 miniGPT（Transformer 解码器与现代架构升级）
+# Proj 2 · 从零手搓 miniGPT（预训练、现代架构与全参数 SFT）
 
-使用纯 Python + PyTorch 从零手写一个 **17.6M 参数的 Decoder-only 语言模型（miniGPT）**，在单卡 GPU 上基于 TinyStories 英文短故事完成预训练，并系统对比 **Base GPT（绝对位置编码 + LayerNorm）vs Modern GPT（RoPE + RMSNorm）** 架构消融、**KV Cache 推理加速**与 **Temperature / Top-K / Top-P** 四种解码策略。
+使用纯 Python + PyTorch 从零手写一个 **17.6M 参数的 Decoder-only 语言模型（miniGPT）**，在单卡 GPU 上基于 TinyStories 英文短故事完成预训练，并系统对比 **Base GPT（绝对位置编码 + LayerNorm）vs Modern GPT（RoPE + RMSNorm）** 架构消融、**KV Cache 推理加速**与 **Temperature / Top-K / Top-P** 四种解码策略。接着做[全参数 SFT 阅读问答实验](#全参数-sft-阅读问答实验)，用同一篇故事检查微调前后模型的回答。
 
-> **开源仓库说明**：本项目为**简历 1 号硬核项目**（第 3–4 周 Day 15–28，70h），完整公开数据下载清洗、手写因果多头注意力、RoPE + RMSNorm 现代架构、AMP 混合精度与断点续训、KV Cache 测速、5 项单元测试及 7 篇逐文件精读讲义。建议阅读讲义后自行手写核心模块（尤其是 `attention.py` 前向计算切勿让 AI 代写）。
+> **开源仓库说明**：本项目为**简历 1 号硬核项目**（Day 11–19，34 小时），完整公开数据下载清洗、手写因果多头注意力、RoPE + RMSNorm 现代架构、AMP 混合精度与断点续训、KV Cache 测速、全参数 SFT、11 项单元测试及 11 篇逐文件精读讲义。建议阅读讲义后自行手写核心模块（尤其是 `attention.py` 前向计算切勿让 AI 代写）。
 
 ---
 
@@ -12,9 +12,18 @@
 
 在本项目目录激活虚拟环境，运行 `python demo.py`，浏览器会自动打开本机页面。输入英文故事开头，切换 Greedy、Top-K、Top-P 或高温采样。选 Greedy 并固定长度，分别开关 KV Cache，观察输出和本机耗时。
 
+完成[全参数 SFT 阅读问答实验](#全参数-sft-阅读问答实验)后，切换到「阅读问答」可选题或改写故事和问题。「微调前后对比」按文件指纹找回本轮基座，同题实时推理。示例会对照参考答案，自定义题由你判断。试试「地点」和「地点改写」，并解释为什么第二次回答错了。
+
+![同一道阅读题的预训练与微调回答](sft-demo.png)
+
+<details>
+<summary>展开故事续写界面</summary>
+
 ![项目交互演示截图](demo.png)
 
 截图使用本机训练 1,500 步的 Modern GPT 演示权重。页面显示本次生成的实际耗时，正式测速使用下文的基准命令。
+
+</details>
 
 页面共用仓库根目录的 [demo_ui](../demo_ui/)，请保留该目录。运行时保持终端开启，按 Ctrl+C 停止。若新增权重，重启演示即可。端口占用时可用 `python demo.py --port 0` 自动选择空闲端口。
 
@@ -74,6 +83,39 @@ python -m src.generate --checkpoint checkpoints/modern/best_model.pth
 
 ---
 
+## 全参数 SFT 阅读问答实验
+
+第 7 步的模型擅长往下写。第 8–11 步继续用这个解码器，教它读两句英文，回答人物、地点、颜色、物品四类问题。**监督微调（SFT）** 用带参考答案的题目示范怎样回答。**全参数** 表示模型所有可训练参数都交给优化器，包括词嵌入、注意力、MLP 和归一化层。
+
+先完成 `python -m src.prepare_data` 与 `python -m src.train --arch modern`。下列命令默认读取 `checkpoints/modern/best_model.pth`，另存 `checkpoints/sft/best_model.pth`。公开仓库保留实测图表和逐题记录，训练权重由本机生成。请先备份需要保留的旧实验目录。
+
+```bash
+python -m src.prepare_sft
+python -m src.sft_dataset
+python -m unittest discover -s tests -v
+python -m src.sft_train
+python -m src.evaluate_sft
+python demo.py
+```
+
+**课堂实测配置**　这次沿用本地演示基座，预训练参数为 `--arch modern --max-steps 1500 --batch-size 16`。复现实验可在新目录按此参数预训练，接着按上面默认命令运行。若使用演示文件 `checkpoints/modern/demo-1500.pth`，给训练和评测两条命令都追加 `--checkpoint checkpoints/modern/demo-1500.pth`。下文双架构消融使用另一轮 3,000 步预训练，两组 PPL 要分开读。
+
+12,000 道训练题，每批 32 题加一段 32 token 的 TinyStories 训练片段。问答行只监督答案和结束符，原故事行保留连续预测目标。全量 **17,587,712** 个参数，AdamW 峰值学习率 `2e-4`，种子 42。RTX 5060 Laptop GPU 上用 BF16 跑完 3,200 步，训练循环用时 **131.46 秒**。每 200 步用 400 道验证题选优，最低答案损失为 **0.00201**，出现在第 3,200 步。
+
+| 同一对权重 | 微调前 | 微调后 | 怎么读 |
+| --- | ---: | ---: | --- |
+| 原问法完全匹配 | 0/400 | **400/400** | 新事实组合，沿用训练问法 |
+| 改写后完全匹配 | 0/400 | **234/400** | 同题换问法，人物、地点、颜色、物品各答对 100、15、56、63 题 |
+| TinyStories 测试 PPL ↓ | 14.05 | **30.71** | 续写预测变差，保留原权重便于回测 |
+
+![微调问答表现、损失、分题型改写对照与 TinyStories 回测](checkpoints/sft/performance.png)
+
+每篇测试故事出四题，共 100 篇。贪心生成最多 8 个 token，忽略大小写、首尾空白和句末 `.!?` 后比较整个回答。**固定模板下的满分不能代表开放域阅读能力**。点开[逐题结果](checkpoints/sft/predictions.json)，找一条答错的地点题，试着解释模型为什么会答成人名。
+
+[训练日志](checkpoints/sft/metrics.json) · [评测明细](checkpoints/sft/evaluation.json) · [首轮失败与复盘](docs/11_evaluate_sft.md) · [标签与优化器单测](tests/test_sft.py)
+
+---
+
 ## 准备数据
 
 运行 `python -m src.prepare_data` 会自动流式拉取开源英文短故事集 [`roneneldan/TinyStories`](https://huggingface.co/datasets/roneneldan/TinyStories)（`TinyStoriesV2-GPT4-valid.txt` 前 `6.50 MB`，优先国内 `hf-mirror.com`，失败自动切官方源），执行**首尾残句拦截 -> 文档级归一化去重 -> 按篇 90% / 5% / 5% 防泄漏划分 -> `tiktoken` (`gpt2`, `V = 50257`) 编码并篇末拼接 `<|endoftext|>` -> `np.uint16` 二进制落盘**（原始文本与 `.bin` 均由 `.gitignore` 排除，避免上传大数据集）。也支持通过 `--input <你的UTF-8文本>` 替换任意自定义语料。
@@ -91,7 +133,7 @@ python -m src.generate --checkpoint checkpoints/modern/best_model.pth
 ## 学习路径与配套文档
 
 * **开工前必读**：[PREREQUISITES.md](PREREQUISITES.md)（Self-Attention 直觉、$\sqrt{d_k}$ 方差推导、全程张量形状表与新解锁语法）
-* **开发路线图**：[DEVELOPMENT.md](DEVELOPMENT.md)（项目地图、Day 15–28 排期、接口口径与复试高频追问）
+* **开发路线图**：[DEVELOPMENT.md](DEVELOPMENT.md)（项目地图、Day 11–19 排期、接口口径与复试高频追问）
 
 | 阶段 | 参考代码 | 逐文件精读讲义 | 观察重点 |
 | --- | --- | --- | --- |
@@ -102,6 +144,10 @@ python -m src.generate --checkpoint checkpoints/modern/best_model.pth
 | Step 5 | [src/model.py](src/model.py) | [docs/05_model.md](docs/05_model.md) | `RMSNorm`、Pre-LN Block、权重共享、残差缩放初始化与 AdamW 2D/1D 分组。 |
 | Step 6 | [src/train.py](src/train.py) | [docs/06_train.md](docs/06_train.md) | Cosine LR Warmup、AMP（BF16/FP16）、梯度裁剪、断点续训与双曲线对比。 |
 | Step 7 | [src/generate.py](src/generate.py) | [docs/07_generate.md](docs/07_generate.md) | Greedy / Temp / Top-K / Top-P 解码与 KV Cache 等价性及加速实测。 |
+| Step 8 | [src/prepare_sft.py](src/prepare_sft.py) | [08 · 出阅读题](docs/08_prepare_sft.md) | 按事实拆分数据，同题改写。 |
+| Step 9 | [src/sft_dataset.py](src/sft_dataset.py) | [09 · 监督标签](docs/09_sft_dataset.md) | 手算错位，保留第一个答案 token 与 EOS。 |
+| Step 10 | [src/sft_train.py](src/sft_train.py) | [10 · 全参数微调](docs/10_sft_train.md) | 检查参数覆盖、按有效标签算损失、复习原故事。 |
+| Step 11 | [src/evaluate_sft.py](src/evaluate_sft.py) | [11 · 微调评测](docs/11_evaluate_sft.md) | 自由生成判分，比较问法、题型和原故事 PPL。 |
 
 ---
 
@@ -164,6 +210,8 @@ python -m src.generate --checkpoint checkpoints/modern/best_model.pth
 ---
 
 ## 常见排错
+
+* 微调提示权重不匹配时，核对 `checkpoints/sft/metrics.json` 的 `base` 字段和训练时指定的文件。替换模型后重新评测，并重启演示。若显存不足，给微调命令加 `--batch-size 8`，同时注意每批复习片段的相对占比会上升。
 
 * 出现 `No module named src`：确认终端位于 `proj2-minigpt/` 根目录，并用 `python -m src.<模块名>` 运行。
 * 出现 `RuntimeError: view size is not compatible with input tensor's size and stride`：多头合并 `out.transpose(1, 2)` 后漏了 `.contiguous()`，请改为 `out.transpose(1, 2).contiguous().view(B, T, C)`。

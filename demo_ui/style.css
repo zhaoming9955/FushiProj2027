@@ -90,3 +90,16 @@ button:disabled { opacity: .6; cursor: wait; }
   #examples button { font-size: 13px; }
   #paper { padding: 14px; }
 }
+
+#modes { display: flex; gap: 5px; margin-bottom: 20px; }
+#modes button { font-weight: 600; padding: 9px clamp(8px, 2vw, 20px); border-radius: 9px; }
+#modes [aria-pressed=true] { color: white; background: var(--accent); }
+#qa label { font-weight: 600; }
+#question { display: block; width: 100%; cursor: text; margin-top: 8px; padding: 12px 15px; font-size: 17px; border: 1px solid #ced5e4; border-radius: 10px; background: #fbfcff; }
+#qa p { color: var(--muted); font-size: 13px; margin: 10px 0 20px; }
+.answer { margin: 18px 0; padding: 16px 20px; background: #f4f6fa; border-radius: 12px; }
+.answer:last-of-type { background: var(--tint); color: var(--accent); }
+.answer p { margin: 9px 0 0; font: 24px/1.45 Georgia, serif; overflow-wrap: anywhere; white-space: pre-wrap; }
+.answer span { font-size: 13px; color: var(--muted); }
+.answer .right { color: var(--accent); }
+.answer .wrong { color: #a14327; }

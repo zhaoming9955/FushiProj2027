@@ -1,3 +1,4 @@
+import json
 import sys
 import time
 from pathlib import Path
@@ -23,7 +24,56 @@ strategies = {
 }
 
 
+STORY = "John went to the school with a yellow hat. Rose went to the park with a white book."
+READING = [
+    ["人物", "Who went to the park?", "Rose"],
+    ["地点", "Where did John go?", "school"],
+    ["颜色", "What color was Rose's book?", "white"],
+    ["物品", "What did Rose bring?", "book"],
+    ["地点改写", "Which place did John visit?", "school"],
+]
+
+
+def reading(text, params):
+    from src.evaluate_sft import ANSWER_LIMIT, answer_question, exact_match
+    from src.sft_train import fingerprint
+
+    question = params.get("question")
+    if not isinstance(question, str) or not 1 <= len(question.strip()) <= 300:
+        raise ValueError("请填写英文问题，最多 300 个字符")
+    folder = ROOT / "checkpoints/sft"
+    tuned = folder / "best_model.pth"
+    log = folder / "metrics.json"
+    if not tuned.is_file() or not log.is_file():
+        raise ValueError("请先运行 python -m src.prepare_sft 和 python -m src.sft_train，再试一次。")
+    metrics = json.loads(log.read_text(encoding="utf-8"))
+    if fingerprint(tuned) != metrics["sft_sha256"]:
+        raise ValueError("微调权重与训练记录不匹配，请检查 checkpoints/sft")
+    paths = [("全参数 SFT", tuned)]
+    if params["mode"] == "compare":
+        base = next((f for f in weights.values()
+                     if f.is_file() and fingerprint(f) == metrics["base_sha256"]), None)
+        if base is None:
+            raise ValueError("未找到本轮对应的预训练权重，请将原文件放回 checkpoints/modern/demo-base.pth 并重启。")
+        paths.insert(0, ("预训练", base))
+
+    gold = next((a for _, q, a in READING if text.strip() == STORY and question.strip() == q), None)
+    enc = tiktoken.get_encoding("gpt2")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    answers = []
+    for label, path in paths:
+        model = load_model_from_checkpoint(path, device)
+        prediction = answer_question(model, enc, text, question)
+        answers.append({"label": label, "text": prediction,
+                        "correct": exact_match(prediction, gold) if gold else None,
+                        "weight": path.relative_to(ROOT).as_posix()})
+        del model
+    return {"answers": answers, "reference": gold, "limit": ANSWER_LIMIT, "step": metrics["best_step"]}
+
+
 def predict(text, params):
+    if params.get("mode") in ("reading", "compare"):
+        return reading(text, params)
     length = integer(params.get("length"), 1, 220)
     seed = integer(params.get("seed"), 0, 999999)
     if params.get("strategy") not in strategies or type(params.get("cache")) is not bool:
@@ -47,7 +97,8 @@ if __name__ == "__main__":
     torch.set_num_threads(2)
     serve({
         "kind": "story",
-        "title": "miniGPT 故事生成器",
+        "title": "miniGPT 故事与问答",
+        "reading": {"story": STORY, "questions": [[label, q] for label, q, _ in READING]},
         "models": {name: str(path.relative_to(ROOT)) for name, path in weights.items() if path.is_file()},
         "examples": ["Once upon a time, a little girl named Lily",
                      "One morning, a tiny bird", "Tom opened the magic box and"],

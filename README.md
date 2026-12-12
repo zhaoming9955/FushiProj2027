@@ -101,7 +101,7 @@
 | **零基础破冰** | Day 1–5（18 小时） | 命令行快速破冰、VS Code 开发流、面向 C 语言考生的 Python 面向对象迁移、张量形状与反向传播原理 | 打通机试与深度学习编程底座 | 公开课连载中 |
 | **[proj0-408-classifier](proj0-408-classifier/)** | Day 6–7（8 小时） | 基于 408 中文题干的四科分类器（字符词表 + `Embedding` + `Mean Pooling` vs `Flatten MLP` 过拟合与语序盲区对照） | 新手村通关（跑通 PyTorch 标准训练五步曲，不写入简历） | ✅ **已完整开源** |
 | **[proj1-char-lm](proj1-char-lm/)** | Day 8–10（12 小时） | 从统计计数 `Bigram` $\rightarrow$ 单层神经网络等价验证 $\rightarrow$ `Bengio MLP` 字符级自回归语言模型（含 NLL/困惑度数学推导与 9 项手算单测） | 语言模型启蒙（完成从“判别分类”到“逐字采样生成”跃迁） | ✅ **已完整开源** |
-| **[proj2-minigpt](proj2-minigpt/)** | Day 11–19（34 小时） | 从零手写 **17.6M 参数 miniGPT**：`tiktoken` BPE、`np.memmap` 零拷贝数据流、手撕 `CausalSelfAttention`（含前后向因果零泄漏单测）、**Base GPT vs Modern GPT (`RoPE` + `RMSNorm`)** 消融对照、`AMP` 混合精度与 **KV Cache** 推理加速实测 | ⭐ **简历 1 号核心项目**<br>衔接 **408 组成原理**（IEEE 754 浮点精度 BF16/FP16、存储层次局部性与访存带宽瓶颈） | ✅ **已完整开源** |
+| **[proj2-minigpt](proj2-minigpt/)** | Day 11–19（34 小时） | 从零手写 **17.6M 参数 miniGPT**：`tiktoken` BPE、`np.memmap` 零拷贝数据流、手撕 `CausalSelfAttention`（含前后向因果零泄漏单测）、**Base GPT vs Modern GPT (`RoPE` + `RMSNorm`)** 消融对照、`AMP` 混合精度与 **KV Cache** 推理加速实测，再完成 **全参数 SFT**、阅读问答和遗忘评测 | ⭐ **简历 1 号核心项目**<br>衔接 **408 组成原理**（IEEE 754 浮点精度 BF16/FP16、存储层次局部性与访存带宽瓶颈） | ✅ **已完整开源** |
 | **proj3-408-lora-sft** | Day 20–28（34 小时） | 基于魔搭社区与开源基座构造 **SFT** 指令数据集（混入通用数据防灾难性遗忘），用代码（`peft` / `ms-swift`）完成 **LoRA** 垂直微调、显存精算、微调前后量化对比评测、权重合并与 **FastAPI / Gradio** 部署 | ⭐ **简历 2 号核心项目**<br>衔接 **408 计算机网络**（HTTP 报文、REST API 接口设计与序列化通信） | 🚧 按排期开源更新 |
 | **proj4-code-agent** | Day 29–37（34 小时） | 拒绝黑盒框架，纯 Python 手写 **ReAct** 状态机搭建具备 **Self-Debug** 能力的 **Code Agent**；基于 `subprocess` + 临时隔离目录 + 超时控制构建本地安全沙盒，实现 `Traceback` 自动修复、15 题基准 **Pass Rate** 评测与 **Streamlit** 可视化 | ⭐ **简历 3 号核心项目**<br>衔接 **408 操作系统**（父子进程控制、匿名管道 Pipe、标准流重定向与超时中断） | 🚧 按排期开源更新 |
 | **复试冲刺** | Day 38–40（10 小时） | GitHub 个人作品集规范化、STAR 法则重构高分简历、408 四科 × 三大项目双向应答话术与全真高压模拟面试 | 将工程代码直接转化为复试考场高分表现 | 🚧 按排期更新 |
@@ -112,9 +112,23 @@
 
 在对应项目目录运行 `python demo.py`，浏览器就会打开本地演示。Proj 1 附带参考权重，Proj 0 和 Proj 2 加载你训练好的模型。
 
-[408 题干分类](proj0-408-classifier/README.md#本地交互演示) · [剧本续写](proj1-char-lm/README.md#本地交互演示) · [miniGPT 故事生成](proj2-minigpt/README.md#本地交互演示)
+[408 题干分类](proj0-408-classifier/README.md#本地交互演示) · [剧本续写](proj1-char-lm/README.md#本地交互演示) · [miniGPT 续写与阅读问答](proj2-minigpt/README.md#本地交互演示)
 
-### Proj 2 · 让 miniGPT 续写故事
+### Proj 2 · 从续写故事到回答问题
+
+**谁去了公园？** John 去了学校，Rose 去了公园。把同一段英文和问题交给两个模型，预训练的 miniGPT 接着编起了对白，全参数微调后只写了一个词 **Rose**。
+
+![在微调前后对比页面，两个模型分别生成对白和人名 Rose](proj2-minigpt/sft-demo.png)
+
+**换个问法，模型还会吗？** 试试页面里的「地点」和「地点改写」。同一篇故事，问 `Where did John go?` 得到 `school`，换成 `Which place did John visit?`，它却答成了 `Rose`。
+
+用 **1,500 步 Modern GPT** 做起点，开放全部 **17,587,712** 个参数，训练 **3,200 步**。在 100 篇未见过的双人合成故事上，原问法的短答完全匹配从 **0/400 提升到 400/400**。同一批题改写后只答对 **234/400（58.5%）**，其中地点题仅答对 **15/100**。原故事测试集困惑度从 **14.05 升至 30.71**，说明续写能力也有损失。
+
+![原问法与改写题得分、问答损失、四类问题表现及原故事测试困惑度](proj2-minigpt/checkpoints/sft/performance.png)
+
+[跟着跑全参数 SFT](proj2-minigpt/README.md#全参数-sft-阅读问答实验) · [训练曲线数据](proj2-minigpt/checkpoints/sft/metrics.json) · [评测指标](proj2-minigpt/checkpoints/sft/evaluation.json) · [逐题核对](proj2-minigpt/checkpoints/sft/predictions.json) · [看懂标签掩码](proj2-minigpt/docs/09_sft_dataset.md)
+
+#### 回到预训练，看看它怎样续写故事
 
 输入 `Once upon a time, a little girl named Lily`，模型把 Lily 带到了公园。截图使用本机训练 **1,500 步**的 Modern GPT，选择 Top-K 采样，生成了 75 个 token。
 
@@ -278,10 +292,10 @@ FushiProj2027/
 │   └── reference/                  # 预跑热力图、Loss 曲线、生成样张与轻量参考权重
 └── proj2-minigpt/                  # [Day 11–19] 简历 1 号项目：从零手搓 17.6M miniGPT
     ├── README.md / PREREQUISITES.md / DEVELOPMENT.md
-    ├── docs/                       # 01_config.md ~ 07_generate.md 逐文件精读讲义
-    ├── src/                        # config / prepare_data / dataset / attention / model / train / generate
-    ├── tests/                      # 前后向因果零泄漏、RoPE 相对位置不变性与 KV Cache 等价单测
-    └── checkpoints/                # Base GPT vs Modern GPT 消融曲线与 KV Cache 测速基准
+    ├── docs/                       # 01_config.md ~ 11_evaluate_sft.md 逐文件精读讲义
+    ├── src/                        # 从 BPE、Attention、预训练、生成到全参数 SFT 和评测
+    ├── tests/                      # 因果性、RoPE、KV Cache、监督标签、参数更新与生成评分
+    └── checkpoints/                # 架构消融、KV Cache 测速、问答逐题记录与遗忘评测
 ```
 
 ---
