@@ -108,6 +108,10 @@
 
 ## 三、 已开源核心项目实测效果预览
 
+在各项目目录里运行 `python demo.py`，就能在浏览器里操作自己的模型。Proj 1 附带参考权重，Proj 0 和 Proj 2 用你训练好的权重。
+
+[408 题干分类](proj0-408-classifier/README.md#本地交互演示) · [剧本续写](proj1-char-lm/README.md#本地交互演示) · [miniGPT 故事生成](proj2-minigpt/README.md#本地交互演示)
+
 ### Proj 2 · 让 miniGPT 续写故事
 
 给这个从零训练的 1,760 万参数模型同一个故事开头。每次都选概率最高的词，Lily 去了**公园**。从前 40 个候选词中抽样，她走进了**商店**，还赶上一场派对。

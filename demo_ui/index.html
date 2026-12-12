@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>临岸学社 · 模型实验室</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <strong>临岸学社</strong><span class="lab">模型实验室</span>
+    <span id="status">连接中</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <canvas aria-hidden="true" id="wave" width="1000" height="300"></canvas>
+    <div id="category"></div>
+    <h1 id="title"></h1>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <div id="panels" hidden>
+    <form id="form">
+      <div class="row"><h2><label id="inputLabel" for="text"></label></h2><button id="clear" type="button">清空</button></div>
+      <div class="editor">
+        <textarea id="text" maxlength="1000"></textarea>
+        <span id="count"></span>
+      </div>
+      <div id="examples"></div>
+      <div class="row field"><label for="model">模型权重</label><select id="model"></select></div>
+      <div id="options">
+        <div id="storyOptions">
+          <div class="row field"><label for="strategy">解码策略</label><select id="strategy"></select></div>
+          <div class="row field"><label for="cache">KV Cache</label><input type="checkbox" id="cache" checked></div>
+        </div>
+        <div class="row field" id="heat">
+          <label for="temperature">采样温度</label>
+          <input id="temperature" type="range" min="0.1" max="2" step="0.1" value="0.8"><output for="temperature" id="tempValue">0.8</output>
+        </div>
+        <div class="row field">
+          <label for="length" id="lengthLabel"></label><input type="number" id="length" min="1" value="120" required>
+          <label for="seed">随机种子</label><input type="number" id="seed" value="42" required min="0" max="999999">
+        </div>
+      </div>
+      <button id="submit" type="submit"></button>
+    </form>
+    <section aria-live="polite" aria-busy="false" id="result">
+      <div class="row">
+        <h2 id="resultTitle"></h2>
+        <button type="button" id="copy" hidden>复制全文</button>
+      </div>
+      <p id="message"></p>
+      <div id="classification" hidden>
+        <div class="prediction">
+          <div><span>预测科目</span><strong id="winner"></strong></div>
+          <b id="confidence"></b>
+        </div>
+        <h3>四科概率分布</h3>
+        <div id="scores"></div>
+      </div>
+      <div id="generation" hidden>
+        <div id="paper"><span id="prefix"></span><span id="suffix"></span></div>
+        <div id="legend"><span>输入</span><span>模型续写</span></div>
+      </div>
+      <div id="meta"></div>
+    </section>
+  </div>
+  <div id="weight"></div>
+</main>
+</body>
+</html>

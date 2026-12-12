@@ -6,6 +6,18 @@
 
 ---
 
+## 本地交互演示
+
+先按下文准备数据，训练至少一种架构。页面读取 `checkpoints/modern/best_model.pth` 或 `checkpoints/gpt2/best_model.pth`。首次使用 GPT-2 分词器时可能需要联网。
+
+在本项目目录激活虚拟环境，运行 `python demo.py`，浏览器会自动打开本机页面。输入英文故事开头，切换 Greedy、Top-K、Top-P 或高温采样。选 Greedy 并固定长度，分别开关 KV Cache，观察输出和本机耗时。
+
+![项目交互演示截图](demo.png)
+
+截图使用本机训练 1,500 步的 Modern GPT 演示权重。页面显示本次生成的实际耗时，正式测速使用下文的基准命令。
+
+页面共用仓库根目录的 [demo_ui](../demo_ui/)，请保留该目录。运行时保持终端开启，按 Ctrl+C 停止。若新增权重，重启演示即可。端口占用时可用 `python demo.py --port 0` 自动选择空闲端口。
+
 ## 环境准备与运行（统一使用本地 `.venv`）
 
 在 `proj2-minigpt/` 根目录打开终端（Windows PowerShell 或云端魔搭 PAI-DSW / AutoDL Linux 均可），在项目目录下创建并激活专属 `.venv` 虚拟环境（支持 Python 3.9–3.12）：

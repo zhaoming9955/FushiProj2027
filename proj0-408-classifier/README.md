@@ -6,6 +6,16 @@
 
 ---
 
+## 本地交互演示
+
+先按下文准备 408 数据，运行 `python -m src.train` 或 `python -m src.train --mode mean`。页面读取 `checkpoints/` 或 `checkpoints/mean/` 中同一轮训练的 `best_model.pth` 与 `vocab.json`。
+
+在本项目目录激活虚拟环境，运行 `python demo.py`，浏览器会自动打开本机页面。选一道示例题或输入自己的题干，点「开始分类」查看四科概率。切换模型，比较它们对同一道题的判断。
+
+![项目交互演示截图](demo.png)
+
+页面共用仓库根目录的 [demo_ui](../demo_ui/)，请保留该目录。运行时保持终端开启，按 Ctrl+C 停止。若新增权重，重启演示即可。端口占用时可用 `python demo.py --port 0` 自动选择空闲端口。
+
 ## 环境准备与运行（统一使用本地 `.venv`）
 
 从 `proj0-408-classifier/` 根目录打开 VS Code 终端（Windows PowerShell / macOS / Linux 均可），在项目目录下创建并激活专属 `.venv` 虚拟环境（支持 Python 3.9–3.12）：
