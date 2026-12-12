@@ -16,6 +16,12 @@
 >
 > 有一定工程基础的同学，仅凭本仓库文档与代码即可 100% 独立复现全部实验。
 
+<p align="center">
+  <a href="assets/408-poster.png">
+    <img src="assets/408-poster.png" width="480" alt="临岸学社 2027 考研 408 复试课程海报：从 Python 和 PyTorch 入门到大模型微调与 Agent 开发">
+  </a>
+</p>
+
 ---
 
 ## 一、 为什么要做这套项目？（告别复试“商城增删改查”重灾区）
