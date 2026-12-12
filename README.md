@@ -18,7 +18,11 @@
 
 <p align="center">
   <a href="assets/408-poster.png">
-    <img src="assets/408-poster.png" width="480" alt="临岸学社 2027 考研 408 复试课程海报：从 Python 和 PyTorch 入门到大模型微调与 Agent 开发">
+    <picture>
+      <source media="(max-width: 480px)" srcset="assets/408-poster.png" width="85%">
+      <source media="(max-height: 800px)" srcset="assets/408-poster.png" width="300">
+      <img src="assets/408-poster.png" width="360" alt="临岸学社 2027 考研 408 复试课程海报：从 Python 和 PyTorch 入门到大模型微调与 Agent 开发">
+    </picture>
   </a>
 </p>
 
