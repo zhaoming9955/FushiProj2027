@@ -88,21 +88,23 @@
 
 ---
 
-本课程以 **40 天 × 每天 5 小时** 为基准，通过 **2 个前导破冰项目 + 3 个简历核心项目**，带你从第一行 Python 与张量形状开始，亲手搭出经得起复试导师逐行追问的大模型全栈作品集
+课程共 **40 天、150 小时**，平均每天 **3 小时 45 分钟**。你将从 Python 和 PyTorch 入门，先用 **2 个热身项目** 练习建模和训练，再完成 **3 个核心项目**，最后整理作品集并练习复试答辩。
 
 ---
 
-## 二、 60 天（300 小时）五大递进项目全景路线图
+## 二、40 天（150 小时）五大递进项目路线图
+
+下表按训练营的学习进度安排。各项目开发文档中的 Day 编号保留原有顺序，跟学时请按项目名称和任务顺序对照。
 
 | 阶段 / 目录 | 周期与学时 | 核心技术实现 | 简历定位 & 408 核心考点衔接 | 当前状态 |
 | :--- | :--- | :--- | :--- | :---: |
-| **Week 1 · 零基础破冰** | Day 1–7 (35h) | 命令行快速破冰、VS Code 开发流、面向 C 语言考生的 Python 面向对象迁移、张量形状与反向传播原理 | 打通机试与深度学习编程底座 | 公开课连载中 |
-| **[proj0-408-classifier](proj0-408-classifier/)** | Week 2<br>Day 8–9 (10h) | 基于 408 中文题干的四科分类器（字符词表 + `Embedding` + `Mean Pooling` vs `Flatten MLP` 过拟合与语序盲区对照） | 新手村通关（跑通 PyTorch 标准训练五步曲，不写入简历） | ✅ **已完整开源** |
-| **[proj1-char-lm](proj1-char-lm/)** | Week 2<br>Day 10–14 (25h) | 从统计计数 `Bigram` $\rightarrow$ 单层神经网络等价验证 $\rightarrow$ `Bengio MLP` 字符级自回归语言模型（含 NLL/困惑度数学推导与 9 项手算单测） | 语言模型启蒙（完成从“判别分类”到“逐字采样生成”跃迁） | ✅ **已完整开源** |
-| **[proj2-minigpt](proj2-minigpt/)** | Week 3–4<br>Day 15–28 (70h) | 从零手写 **17.6M 参数 miniGPT**：`tiktoken` BPE、`np.memmap` 零拷贝数据流、手撕 `CausalSelfAttention`（含前后向因果零泄漏单测）、**Base GPT vs Modern GPT (`RoPE` + `RMSNorm`)** 消融对照、`AMP` 混合精度与 **KV Cache** 推理加速实测 | ⭐ **简历 1 号核心项目**<br>衔接 **408 组成原理**（IEEE 754 浮点精度 BF16/FP16、存储层次局部性与访存带宽瓶颈） | ✅ **已完整开源** |
-| **proj3-408-lora-sft** | Week 5–6<br>Day 29–42 (70h) | 基于魔搭社区与开源基座构造 **SFT** 指令数据集（混入通用数据防灾难性遗忘），用代码（`peft` / `ms-swift`）完成 **LoRA** 垂直微调、显存精算、微调前后量化对比评测、权重合并与 **FastAPI / Gradio** 部署 | ⭐ **简历 2 号核心项目**<br>衔接 **408 计算机网络**（HTTP 报文、REST API 接口设计与序列化通信） | 🚧 按排期开源更新 |
-| **proj4-code-agent** | Week 7–8<br>Day 43–56 (70h) | 拒绝黑盒框架，纯 Python 手写 **ReAct** 状态机搭建具备 **Self-Debug** 能力的 **Code Agent**；基于 `subprocess` + 临时隔离目录 + 超时控制构建本地安全沙盒，实现 `Traceback` 自动修复、15 题基准 **Pass Rate** 评测与 **Streamlit** 可视化 | ⭐ **简历 3 号核心项目**<br>衔接 **408 操作系统**（父子进程控制、匿名管道 Pipe、标准流重定向与超时中断） | 🚧 按排期开源更新 |
-| **Week 9 · 复试冲刺** | Day 57–60 (20h) | GitHub 个人作品集规范化、STAR 法则重构高分简历、408 四科 × 三大项目双向应答话术与全真高压模拟面试 | 将工程代码直接转化为复试考场高分表现 | 🚧 按排期更新 |
+| **零基础破冰** | Day 1–5（18 小时） | 命令行快速破冰、VS Code 开发流、面向 C 语言考生的 Python 面向对象迁移、张量形状与反向传播原理 | 打通机试与深度学习编程底座 | 公开课连载中 |
+| **[proj0-408-classifier](proj0-408-classifier/)** | Day 6–7（8 小时） | 基于 408 中文题干的四科分类器（字符词表 + `Embedding` + `Mean Pooling` vs `Flatten MLP` 过拟合与语序盲区对照） | 新手村通关（跑通 PyTorch 标准训练五步曲，不写入简历） | ✅ **已完整开源** |
+| **[proj1-char-lm](proj1-char-lm/)** | Day 8–10（12 小时） | 从统计计数 `Bigram` $\rightarrow$ 单层神经网络等价验证 $\rightarrow$ `Bengio MLP` 字符级自回归语言模型（含 NLL/困惑度数学推导与 9 项手算单测） | 语言模型启蒙（完成从“判别分类”到“逐字采样生成”跃迁） | ✅ **已完整开源** |
+| **[proj2-minigpt](proj2-minigpt/)** | Day 11–19（34 小时） | 从零手写 **17.6M 参数 miniGPT**：`tiktoken` BPE、`np.memmap` 零拷贝数据流、手撕 `CausalSelfAttention`（含前后向因果零泄漏单测）、**Base GPT vs Modern GPT (`RoPE` + `RMSNorm`)** 消融对照、`AMP` 混合精度与 **KV Cache** 推理加速实测 | ⭐ **简历 1 号核心项目**<br>衔接 **408 组成原理**（IEEE 754 浮点精度 BF16/FP16、存储层次局部性与访存带宽瓶颈） | ✅ **已完整开源** |
+| **proj3-408-lora-sft** | Day 20–28（34 小时） | 基于魔搭社区与开源基座构造 **SFT** 指令数据集（混入通用数据防灾难性遗忘），用代码（`peft` / `ms-swift`）完成 **LoRA** 垂直微调、显存精算、微调前后量化对比评测、权重合并与 **FastAPI / Gradio** 部署 | ⭐ **简历 2 号核心项目**<br>衔接 **408 计算机网络**（HTTP 报文、REST API 接口设计与序列化通信） | 🚧 按排期开源更新 |
+| **proj4-code-agent** | Day 29–37（34 小时） | 拒绝黑盒框架，纯 Python 手写 **ReAct** 状态机搭建具备 **Self-Debug** 能力的 **Code Agent**；基于 `subprocess` + 临时隔离目录 + 超时控制构建本地安全沙盒，实现 `Traceback` 自动修复、15 题基准 **Pass Rate** 评测与 **Streamlit** 可视化 | ⭐ **简历 3 号核心项目**<br>衔接 **408 操作系统**（父子进程控制、匿名管道 Pipe、标准流重定向与超时中断） | 🚧 按排期开源更新 |
+| **复试冲刺** | Day 38–40（10 小时） | GitHub 个人作品集规范化、STAR 法则重构高分简历、408 四科 × 三大项目双向应答话术与全真高压模拟面试 | 将工程代码直接转化为复试考场高分表现 | 🚧 按排期更新 |
 
 ---
 
@@ -258,23 +260,23 @@
 
 ```text
 FushiProj2027/
-├── README.md                       # 课程总览、60 天路线图与自学复现指南
+├── README.md                       # 课程总览、40 天路线图与自学复现指南
 ├── LICENSE                         # 代码 MIT 开源协议 & 教学讲义 CC BY-NC-SA 4.0 声明
 ├── assets/
 │   └── tensor_dim_overview.png     # 文本到张量维度流转全景图
-├── proj0-408-classifier/           # [Day 8–9]  408 中文题干四分类（Mean vs Flatten 对照）
+├── proj0-408-classifier/           # [Day 6–7]  408 中文题干四分类（Mean vs Flatten 对照）
 │   ├── README.md / PREREQUISITES.md / DEVELOPMENT.md
 │   ├── docs/                       # 01_vocab.md ~ 06_predict.md 逐文件精读讲义
 │   ├── src/                        # vocab / prepare_data / dataset / model / train / predict
 │   └── checkpoints/                # 实验学习曲线与评估指标参考
-├── proj1-char-lm/                  # [Day 10–14] 统计 Bigram -> 神经 Bigram -> Bengio MLP 语言模型
+├── proj1-char-lm/                  # [Day 8–10] 统计 Bigram -> 神经 Bigram -> Bengio MLP 语言模型
 │   ├── README.md / BIGRAM_MATH.md / DEVELOPMENT.md
 │   ├── data/                       # TinyShakespeare 纯 ASCII 剧本语料与授权文件
 │   ├── docs/                       # 01_lm_data.md ~ 06_tests.md 逐文件精读讲义
 │   ├── src/                        # lm_data / bigram_count / bigram_nn / mlp_lm / app
 │   ├── tests/                      # 9 项纯 ASCII 手算对齐单元测试
 │   └── reference/                  # 预跑热力图、Loss 曲线、生成样张与轻量参考权重
-└── proj2-minigpt/                  # [Day 15–28] 简历 1 号项目：从零手搓 17.6M miniGPT
+└── proj2-minigpt/                  # [Day 11–19] 简历 1 号项目：从零手搓 17.6M miniGPT
     ├── README.md / PREREQUISITES.md / DEVELOPMENT.md
     ├── docs/                       # 01_config.md ~ 07_generate.md 逐文件精读讲义
     ├── src/                        # config / prepare_data / dataset / attention / model / train / generate
