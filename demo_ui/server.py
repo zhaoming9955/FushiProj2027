@@ -9,7 +9,9 @@ from pathlib import Path
 
 STATIC = Path(__file__).resolve().parent
 FILES = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
-         "/app.js": ("app.js", "text/javascript")}
+         "/app.js": ("app.js", "text/javascript"),
+         "/fonts/dm-sans-latin-400-normal.woff2": ("fonts/dm-sans-latin-400-normal.woff2", "font/woff2"),
+         "/fonts/bodoni-moda-latin-600-italic.woff2": ("fonts/bodoni-moda-latin-600-italic.woff2", "font/woff2")}
 
 
 def integer(value, minimum, maximum):
@@ -30,7 +32,7 @@ def serve(config, predict, port):
             if kind == "application/json":
                 body = json.dumps(body, ensure_ascii=False, allow_nan=False).encode()
             self.send_response(status)
-            self.send_header("Content-Type", kind + "; charset=utf-8")
+            self.send_header("Content-Type", kind if kind == "font/woff2" else kind + "; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")

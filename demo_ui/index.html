@@ -7,26 +7,70 @@
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
-<body>
+<body data-mode="0">
 <header>
-  <div class="wrap nav">
-    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
-    <strong>临岸学社</strong><span class="lab">模型实验室</span>
-    <span id="status">连接中</span>
-  </div>
+  <a class="brand" href="/" aria-label="临岸学社演示首页"><span class="fullbrand">Lin<span class="accent">’</span>an</span><span class="smallbrand">la</span></a>
+  <span class="tagline">临岸学社 · Open Source</span>
+  <div class="mood">Mood <button data-theme="0" aria-label="蓝白" aria-pressed="true">💥</button><button data-theme="1" aria-label="黑白">🔬</button><button data-theme="2" aria-label="夜间">🌚</button></div>
+  <nav class="links" aria-label="主导航">
+    <a data-link="all">← 全部项目</a>
+    <a data-link="docs">开发文档</a>
+    <a data-link="repo">GitHub ↗</a>
+    <button id="menu" aria-label="打开菜单" aria-haspopup="dialog" aria-controls="drawer"><span>Menu</span><i></i></button>
+  </nav>
 </header>
-<main class="wrap">
+<dialog id="drawer" aria-label="导航菜单">
+  <div class="row"><span class="brand">Lin<span class="accent">’</span>an</span><button id="close" aria-label="关闭菜单" autofocus>×</button></div>
+  <nav>
+    <a data-link="all">全部项目 <span>↗</span></a>
+    <a data-link="docs">开发文档 <span>↗</span></a>
+    <a data-link="code">查看实现 <span>↗</span></a>
+    <a data-link="repo">GitHub <span>↗</span></a>
+  </nav>
+  <div id="menuTheme"></div>
+</dialog>
+<main>
   <div class="hero">
-    <canvas aria-hidden="true" id="wave" width="1000" height="300"></canvas>
-    <div id="category"></div>
-    <h1 id="title"></h1>
+    <span id="category"></span>
+    <div><h1 id="title"></h1><p id="intro"></p></div>
+    <div class="poster" aria-hidden="true">
+<svg class="classify-art" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1200" height="650" fill="#c3d7ff"/>
+<defs><clipPath id="slice"><path d="M0 0H1200V130L0 425Z M0 490L1200 195V650H0Z"/></clipPath>
+<g id="number" fill="none" stroke="#103fff" stroke-width="82">
+<path d="M302 548V103H279L87 399H408"/>
+<ellipse cx="554" cy="321" rx="123" ry="201"/>
+<ellipse cx="889" cy="207" rx="122" ry="94"/><ellipse cx="889" cy="420" rx="154" ry="113"/>
+</g></defs>
+<g transform="rotate(-8 600 325)">
+<g clip-path="url(#slice)"><use href="#number"/></g>
+<path fill="#fff" d="M-100 449L1300 105V170L-100 514Z"/>
+<clipPath id="strip"><path d="M-100 449L1300 105V170L-100 514Z"/></clipPath>
+<g clip-path="url(#strip)"><use href="#number" x="39" y="-6"/></g></g>
+<g class="accent" transform="translate(796 452) rotate(20)"><path id="spark" d="M-24-118H24V-45L83-86L110-47L45 0L110 47L83 86L24 45V118H-24V45L-83 86L-110 47L-45 0L-110-47L-83-86L-24-45Z"/></g>
+
+</svg>
+<svg class="play-art" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1200" height="650" fill="#163efd"/>
+<g transform="rotate(-12 600 325)" fill="#fff" font-size="425" letter-spacing="-.07em"><text x="86" y="405">Aa</text><text x="614" y="585">Bb</text></g>
+<path d="M0 532L1200 130" stroke="#9abaff" stroke-width="56"/>
+<path d="M675 56L566 617" stroke="#fff" stroke-width="7"/>
+<use href="#spark" transform="translate(590 326) scale(.92)" class="accent"/>
+</svg>
+<svg class="story-art" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1200" height="650" fill="#e7efff"/>
+<path fill="#94afff" d="M0 0H700L0 650ZM1200 650H440L1200 0Z"/>
+<g fill="#1138ec" font-size="500" text-anchor="middle" letter-spacing="-.07em" transform="rotate(9 585 338)"><text x="575" y="482">GPT</text></g>
+<g transform="rotate(-20 600 325)"><rect x="406" y="212" width="386" height="201" rx="101" class="accent"/><text x="590" y="373" text-anchor="middle" font-size="178" letter-spacing="-.07em" fill="#fff">mini</text></g>
+</svg>
+    </div>
   </div>
+  <p id="setup" role="status">正在连接本地服务…</p>
   <nav id="modes" aria-label="实验模式" hidden>
     <button data-mode="story">故事续写</button>
     <button data-mode="reading">阅读问答</button>
     <button data-mode="compare">微调前后对比</button>
   </nav>
-  <p id="error" role="alert" hidden></p>
   <div id="panels" hidden>
     <form id="form">
       <div class="row"><h2><label id="inputLabel" for="text"></label></h2><button id="clear" type="button">清空</button></div>
@@ -34,11 +78,11 @@
         <textarea id="text" maxlength="1000"></textarea>
         <span id="count"></span>
       </div>
-      <div id="examples"></div>
+      <div id="examples" role="group" aria-label="选择示例"></div>
       <div id="qa" hidden>
         <label for="question">英文问题</label>
-        <input id="question" type="text" maxlength="300" placeholder="Where did Emma go?">
-        <p>试试交换两个人的地点。自定义题只展示模型回答。</p>
+        <input id="question" lang="en" type="text" maxlength="300" placeholder="Where did John go?">
+        <p>可改写故事和问题。自定义题由你判断对错。</p>
       </div>
       <div class="row field" id="modelRow"><label for="model">模型权重</label><select id="model"></select></div>
       <div id="options">
@@ -50,14 +94,15 @@
           <label for="temperature">采样温度</label>
           <input id="temperature" type="range" min="0.1" max="2" step="0.1" value="0.8"><output for="temperature" id="tempValue">0.8</output>
         </div>
-        <div class="row field">
+        <div class="row field numbers">
           <label for="length" id="lengthLabel"></label><input type="number" id="length" min="1" value="120" required>
           <label for="seed">随机种子</label><input type="number" id="seed" value="42" required min="0" max="999999">
         </div>
       </div>
+      <p id="error" role="alert" hidden></p>
       <button id="submit" type="submit"></button>
     </form>
-    <section aria-live="polite" aria-busy="false" id="result">
+    <section aria-live="polite" aria-busy="false" id="result" aria-labelledby="resultTitle">
       <div class="row">
         <h2 id="resultTitle"></h2>
         <button type="button" id="copy" hidden>复制全文</button>
@@ -65,21 +110,30 @@
       <p id="message"></p>
       <div id="classification" hidden>
         <div class="prediction">
-          <div><span>预测科目</span><strong id="winner"></strong></div>
+          <strong id="winner"></strong>
           <b id="confidence"></b>
         </div>
-        <h3>四科概率分布</h3>
+        <h3>四科预测概率</h3>
         <div id="scores"></div>
       </div>
       <div id="generation" hidden>
-        <div id="paper"><span id="prefix"></span><span id="suffix"></span></div>
+        <div id="paper" lang="en"><span id="prefix"></span><span id="suffix"></span></div>
         <div id="legend"><span>输入</span><span>模型续写</span></div>
       </div>
       <div id="answers" hidden></div>
       <div id="meta"></div>
     </section>
   </div>
-  <div id="weight"></div>
+  <details id="method" hidden>
+    <summary>实验说明与运行条件</summary>
+    <p id="guide"></p>
+    <p id="weight"></p>
+  </details>
+  <footer>
+    <a data-link="code">查看实现 ↗</a>
+    <span id="status">连接中</span>
+    <a data-link="next" id="next"></a>
+  </footer>
 </main>
 </body>
 </html>
