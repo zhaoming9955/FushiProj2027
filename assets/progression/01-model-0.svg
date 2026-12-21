@@ -1,0 +1,86 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="356" viewBox="0 0 1000 356" role="img" aria-labelledby="title">
+<title id="title">题干经过分类器，四科中操作系统得分最高。</title>
+<style>
+text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion: no-preference){
+.feed{animation:feed 5.8s linear -3.65s infinite;}
+@keyframes feed{0%,5%{stroke-dashoffset:100}19%,90%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:-100}}
+.pulse0{animation:pulse0 5.8s linear -3.65s infinite;}
+@keyframes pulse0{0%,18%,33%,100%{opacity:0}21%,27%{opacity:1}}
+.pulse1{animation:pulse1 5.8s linear -3.65s infinite;}
+@keyframes pulse1{0%,24%,39%,100%{opacity:0}27%,33%{opacity:1}}
+.pulse2{animation:pulse2 5.8s linear -3.65s infinite;}
+@keyframes pulse2{0%,30%,45%,100%{opacity:0}33%,39%{opacity:1}}
+.pick{animation:pick 5.8s linear -3.65s infinite;}
+@keyframes pick{0%,37%{stroke-dashoffset:100}50%,90%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:-100}}
+.chosen{animation:chosen 5.8s linear -3.65s infinite;}
+@keyframes chosen{0%,48%,98%,100%{opacity:0}54%,90%{opacity:1}}
+}
+svg:target *{animation:none!important}
+</style>
+<rect width="1000" height="356" rx="25" fill="#f5f9ff"/>
+<path d="M263 178H373" fill="none" stroke="#9eb8ed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M263 178H373" fill="none" stroke="#305ccc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" class="feed"/>
+<g transform="translate(353 178) scale(1)">
+<path d="M10 0L-8 12V-12Z" fill="#305ccc"/>
+</g>
+<rect x="47" y="139" width="62" height="78" rx="12" fill="#dce8ff"/>
+<text x="78" y="194.43" font-size="48" fill="#305ccc" text-anchor="middle">L</text>
+<rect x="119" y="139" width="62" height="78" rx="12" fill="#dce8ff"/>
+<text x="150" y="194.43" font-size="48" fill="#305ccc" text-anchor="middle">R</text>
+<rect x="191" y="139" width="62" height="78" rx="12" fill="#dce8ff"/>
+<text x="222" y="194.43" font-size="48" fill="#305ccc" text-anchor="middle">U</text>
+<g transform="translate(477 178) scale(1)">
+<rect x="-110" y="-102" width="220" height="204" rx="41" fill="#305ccc"/>
+<path d="M-69 -49L0 -68M-69 -49L0 -23M-69 -49L0 23M-69 -49L0 68M-69 0L0 -68M-69 0L0 -23M-69 0L0 23M-69 0L0 68M-69 49L0 -68M-69 49L0 -23M-69 49L0 23M-69 49L0 68" fill="none" stroke="#9eb8ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -68L69 -49M0 -68L69 0M0 -68L69 49M0 -23L69 -49M0 -23L69 0M0 -23L69 49M0 23L69 -49M0 23L69 0M0 23L69 49M0 68L69 -49M0 68L69 0M0 68L69 49" fill="none" stroke="#9eb8ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-69" cy="-49" r="12" fill="#ffffff"/>
+<circle cx="-69" cy="0" r="12" fill="#ffffff"/>
+<circle cx="-69" cy="49" r="12" fill="#ffffff"/>
+<g class="pulse0" opacity="0">
+<circle cx="-69" cy="-49" r="16" fill="#ffbb84"/>
+<circle cx="-69" cy="0" r="16" fill="#ffbb84"/>
+<circle cx="-69" cy="49" r="16" fill="#ffbb84"/>
+</g>
+<circle cx="0" cy="-68" r="12" fill="#ffffff"/>
+<circle cx="0" cy="-23" r="12" fill="#ffffff"/>
+<circle cx="0" cy="23" r="12" fill="#ffffff"/>
+<circle cx="0" cy="68" r="12" fill="#ffffff"/>
+<g class="pulse1" opacity="0">
+<circle cx="0" cy="-68" r="16" fill="#ffbb84"/>
+<circle cx="0" cy="-23" r="16" fill="#ffbb84"/>
+<circle cx="0" cy="23" r="16" fill="#ffbb84"/>
+<circle cx="0" cy="68" r="16" fill="#ffbb84"/>
+</g>
+<circle cx="69" cy="-49" r="12" fill="#ffffff"/>
+<circle cx="69" cy="0" r="12" fill="#ffffff"/>
+<circle cx="69" cy="49" r="12" fill="#ffffff"/>
+<g class="pulse2" opacity="0">
+<circle cx="69" cy="-49" r="16" fill="#ffbb84"/>
+<circle cx="69" cy="0" r="16" fill="#ffbb84"/>
+<circle cx="69" cy="49" r="16" fill="#ffbb84"/>
+</g>
+</g>
+<path d="M587 178C656 178 628 58 714 58" fill="none" stroke="#9eb8ed" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="719" cy="58" r="18" fill="#dce8ff"/>
+<text x="762" y="72" font-size="39" fill="#1d3557" text-anchor="start">数据结构</text>
+<path d="M587 178C656 178 628 138 714 138" fill="none" stroke="#9eb8ed" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="719" cy="138" r="18" fill="#dce8ff"/>
+<text x="762" y="152" font-size="39" fill="#1d3557" text-anchor="start">组成原理</text>
+<path d="M587 178C656 178 628 218 714 218" fill="none" stroke="#9eb8ed" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="719" cy="218" r="18" fill="#dce8ff"/>
+<text x="762" y="232" font-size="39" fill="#1d3557" text-anchor="start">操作系统</text>
+<path d="M587 178C656 178 628 218 714 218" fill="none" stroke="#bf480e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" class="pick"/>
+<g class="chosen">
+<rect x="743" y="184" width="199" height="67" rx="14" fill="#ffe5d4"/>
+<text x="762" y="232" font-size="39" fill="#ad3c0c" text-anchor="start">操作系统</text>
+<circle cx="719" cy="218" r="23" fill="#bf480e"/>
+<g transform="translate(719 218) scale(1.12)">
+<path d="M-10 0l7 7 14-15" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<path d="M587 178C656 178 628 298 714 298" fill="none" stroke="#9eb8ed" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="719" cy="298" r="18" fill="#dce8ff"/>
+<text x="762" y="312" font-size="39" fill="#1d3557" text-anchor="start">计算机网络</text>
+</svg>

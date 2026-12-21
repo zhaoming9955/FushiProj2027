@@ -1,0 +1,176 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="416" viewBox="0 0 1000 416" role="img" aria-labelledby="title">
+<title id="title">问题里的 park 对应 Rose。六层 Transformer 根据前文生成回答。</title>
+<style>
+text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion: no-preference){
+.loop{animation:loop 7.5s linear -6.56s infinite;}
+@keyframes loop{0%,64%{stroke-dashoffset:100}87%,90%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:-100}}
+.pair{animation:pair 7.5s linear -6.56s infinite;}
+@keyframes pair{0%,4%,97%,100%{opacity:0}11%,88%{opacity:1}}
+.context{animation:context 7.5s linear -6.56s infinite;}
+@keyframes context{0%,11%{stroke-dashoffset:100}21%,90%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:-100}}
+.row0{animation:row0 7.5s linear -6.56s infinite;}
+@keyframes row0{0%,20%,29%,100%{opacity:0}23%,26%{opacity:1}}
+.row1{animation:row1 7.5s linear -6.56s infinite;}
+@keyframes row1{0%,24%,33%,100%{opacity:0}27%,30%{opacity:1}}
+.row2{animation:row2 7.5s linear -6.56s infinite;}
+@keyframes row2{0%,28%,37%,100%{opacity:0}31%,34%{opacity:1}}
+.row3{animation:row3 7.5s linear -6.56s infinite;}
+@keyframes row3{0%,32%,41%,100%{opacity:0}35%,38%{opacity:1}}
+.row4{animation:row4 7.5s linear -6.56s infinite;}
+@keyframes row4{0%,36%,45%,100%{opacity:0}39%,42%{opacity:1}}
+.row5{animation:row5 7.5s linear -6.56s infinite;}
+@keyframes row5{0%,40%,49%,100%{opacity:0}43%,46%{opacity:1}}
+.readout{animation:readout 7.5s linear -6.56s infinite;}
+@keyframes readout{0%,46%{stroke-dashoffset:100}53%,90%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:-100}}
+.append{animation:append 7.5s linear -6.56s infinite;}
+@keyframes append{0%,85%,98%,100%{opacity:0}88%,94%{opacity:1}}
+.answer{animation:answer 7.5s linear -6.56s infinite;}
+@keyframes answer{0%,51%,99%,100%{opacity:0}57%,92%{opacity:1}}
+}
+svg:target *{animation:none!important}
+</style>
+<rect width="1000" height="416" rx="25" fill="#f5f9ff"/>
+<path d="M347 102C403 102 398 73.5 455 73.5M347 208C420 208 390 73.5 455 73.5" fill="none" stroke="#9eb8ed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M703 288.5C763 288.5 712 181 760 181" fill="none" stroke="#9eb8ed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M871 234V302Q871 374 799 374H355Q312 374 312 333" fill="none" stroke="#ffe5d4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M871 234V302Q871 374 799 374H355Q312 374 312 333" fill="none" stroke="#bf480e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" class="loop"/>
+<g transform="translate(312 333) scale(1.25)">
+<path d="M0 -10L12 8H-12Z" fill="#bf480e"/>
+</g>
+<rect x="40" y="42" width="316" height="102" rx="22" fill="#dce8ff"/>
+<rect x="40" y="154" width="316" height="102" rx="22" fill="#dce8ff"/>
+<text x="158" y="111" font-size="49" fill="#1d3557" text-anchor="middle">John</text>
+<text x="158" y="222" font-size="49" fill="#1d3557" text-anchor="middle">Rose</text>
+<g transform="translate(287 94) scale(1)">
+<path d="M-39 -12L0 -37 39 -12V-7H-39Z" fill="#305ccc"/>
+<circle cx="0" cy="-19" r="6" fill="#ffffff"/>
+<rect x="-31" y="-2" width="9" height="27" rx="1" fill="#305ccc"/>
+<rect x="-13" y="-2" width="9" height="27" rx="1" fill="#305ccc"/>
+<rect x="5" y="-2" width="9" height="27" rx="1" fill="#305ccc"/>
+<rect x="23" y="-2" width="9" height="27" rx="1" fill="#305ccc"/>
+<rect x="-38" y="28" width="77" height="7" rx="2" fill="#305ccc"/>
+</g>
+<g transform="translate(288 205) scale(1)">
+<rect x="-21" y="5" width="7" height="30" rx="3" fill="#1d3557"/>
+<circle cx="-17" cy="-10" r="24" fill="#305ccc"/>
+<circle cx="-8" cy="-25" r="14" fill="#305ccc"/>
+<path d="M8 34V22H42V34M9 11H41" fill="none" stroke="#1d3557" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="159" y="310" font-size="46" fill="#305ccc" text-anchor="middle">park?</text>
+<rect x="279" y="273" width="66" height="43" rx="10" stroke="#bf480e" stroke-width="3" stroke-dasharray="7 6" fill="#ffe5d4"/>
+<rect class="append" opacity="0" x="279" y="273" width="66" height="43" rx="10" fill="#bf480e"/>
+<g class="pair">
+<rect x="40" y="154" width="316" height="102" rx="22" fill="none" stroke="#bf480e" stroke-width="6"/>
+<path d="M233 294Q255 291 255 266" fill="none" stroke="#bf480e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(255 267) scale(0.75)">
+<path d="M0 -10L12 8H-12Z" fill="#bf480e"/>
+</g>
+</g>
+<path d="M356 208C420 208 390 73.5 455 73.5" fill="none" stroke="#305ccc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" class="context"/>
+<g transform="translate(579 181) scale(1)">
+<rect x="-124" y="-125.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<path d="M-81 -89.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-81" cy="-107.5" r="10" fill="#ffffff"/>
+<path d="M-27 -89.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-27" cy="-107.5" r="10" fill="#ffffff"/>
+<path d="M27 -89.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="-107.5" r="10" fill="#ffffff"/>
+<path d="M81 -89.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="-107.5" r="10" fill="#ffffff"/>
+<g class="row0" opacity="0">
+<rect x="-124" y="-125.5" width="248" height="36" rx="11" fill="#bf480e"/>
+<circle cx="-81" cy="-107.5" r="10" fill="#ffffff"/>
+<circle cx="-27" cy="-107.5" r="10" fill="#ffffff"/>
+<circle cx="27" cy="-107.5" r="10" fill="#ffffff"/>
+<circle cx="81" cy="-107.5" r="10" fill="#ffffff"/>
+</g>
+<rect x="-124" y="-82.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<path d="M-81 -46.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-81" cy="-64.5" r="10" fill="#ffffff"/>
+<path d="M-27 -46.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-27" cy="-64.5" r="10" fill="#ffffff"/>
+<path d="M27 -46.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="-64.5" r="10" fill="#ffffff"/>
+<path d="M81 -46.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="-64.5" r="10" fill="#ffffff"/>
+<g class="row1" opacity="0">
+<rect x="-124" y="-82.5" width="248" height="36" rx="11" fill="#bf480e"/>
+<circle cx="-81" cy="-64.5" r="10" fill="#ffffff"/>
+<circle cx="-27" cy="-64.5" r="10" fill="#ffffff"/>
+<circle cx="27" cy="-64.5" r="10" fill="#ffffff"/>
+<circle cx="81" cy="-64.5" r="10" fill="#ffffff"/>
+</g>
+<rect x="-124" y="-39.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<path d="M-81 -3.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-81" cy="-21.5" r="10" fill="#ffffff"/>
+<path d="M-27 -3.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-27" cy="-21.5" r="10" fill="#ffffff"/>
+<path d="M27 -3.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="-21.5" r="10" fill="#ffffff"/>
+<path d="M81 -3.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="-21.5" r="10" fill="#ffffff"/>
+<g class="row2" opacity="0">
+<rect x="-124" y="-39.5" width="248" height="36" rx="11" fill="#bf480e"/>
+<circle cx="-81" cy="-21.5" r="10" fill="#ffffff"/>
+<circle cx="-27" cy="-21.5" r="10" fill="#ffffff"/>
+<circle cx="27" cy="-21.5" r="10" fill="#ffffff"/>
+<circle cx="81" cy="-21.5" r="10" fill="#ffffff"/>
+</g>
+<rect x="-124" y="3.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<path d="M-81 39.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-81" cy="21.5" r="10" fill="#ffffff"/>
+<path d="M-27 39.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-27" cy="21.5" r="10" fill="#ffffff"/>
+<path d="M27 39.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="21.5" r="10" fill="#ffffff"/>
+<path d="M81 39.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="21.5" r="10" fill="#ffffff"/>
+<g class="row3" opacity="0">
+<rect x="-124" y="3.5" width="248" height="36" rx="11" fill="#bf480e"/>
+<circle cx="-81" cy="21.5" r="10" fill="#ffffff"/>
+<circle cx="-27" cy="21.5" r="10" fill="#ffffff"/>
+<circle cx="27" cy="21.5" r="10" fill="#ffffff"/>
+<circle cx="81" cy="21.5" r="10" fill="#ffffff"/>
+</g>
+<rect x="-124" y="46.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<path d="M-81 82.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-81" cy="64.5" r="10" fill="#ffffff"/>
+<path d="M-27 82.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-27" cy="64.5" r="10" fill="#ffffff"/>
+<path d="M27 82.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="64.5" r="10" fill="#ffffff"/>
+<path d="M81 82.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="64.5" r="10" fill="#ffffff"/>
+<g class="row4" opacity="0">
+<rect x="-124" y="46.5" width="248" height="36" rx="11" fill="#bf480e"/>
+<circle cx="-81" cy="64.5" r="10" fill="#ffffff"/>
+<circle cx="-27" cy="64.5" r="10" fill="#ffffff"/>
+<circle cx="27" cy="64.5" r="10" fill="#ffffff"/>
+<circle cx="81" cy="64.5" r="10" fill="#ffffff"/>
+</g>
+<rect x="-124" y="89.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<circle cx="-81" cy="107.5" r="10" fill="#ffffff"/>
+<circle cx="-27" cy="107.5" r="10" fill="#ffffff"/>
+<circle cx="27" cy="107.5" r="10" fill="#ffffff"/>
+<circle cx="81" cy="107.5" r="10" fill="#ffffff"/>
+<g class="row5" opacity="0">
+<rect x="-124" y="89.5" width="248" height="36" rx="11" fill="#bf480e"/>
+<circle cx="-81" cy="107.5" r="10" fill="#ffffff"/>
+<circle cx="-27" cy="107.5" r="10" fill="#ffffff"/>
+<circle cx="27" cy="107.5" r="10" fill="#ffffff"/>
+<circle cx="81" cy="107.5" r="10" fill="#ffffff"/>
+</g>
+</g>
+<path d="M703 288.5C763 288.5 712 181 760 181" fill="none" stroke="#305ccc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" class="readout"/>
+<g transform="translate(765 181) scale(1)">
+<path d="M10 0L-8 12V-12Z" fill="#305ccc"/>
+</g>
+<rect x="777" y="131" width="190" height="100" rx="25" fill="#ffe5d4"/>
+<text x="872" y="200" font-size="56" fill="#ad3c0c" text-anchor="middle">…</text>
+<g class="answer">
+<rect x="777" y="131" width="190" height="100" rx="25" fill="#bf480e"/>
+<text x="872" y="199" font-size="53" fill="#ffffff" text-anchor="middle">Rose</text>
+</g>
+</svg>

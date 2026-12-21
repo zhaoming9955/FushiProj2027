@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="356" viewBox="0 0 1020 356" role="img" aria-labelledby="title">
+<title id="title">分类只预测一次。续写和问答把生成的内容接回输入。</title>
+<style>
+text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+<rect width="1020" height="356" rx="25" fill="#f5f9ff"/>
+<g transform="translate(180 139) scale(1)">
+<path d="M165 -91V171" fill="none" stroke="#dce8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 10"/>
+<path d="M-86 0H86" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 0) scale(0.52)">
+<rect x="-110" y="-102" width="220" height="204" rx="41" fill="#305ccc"/>
+<path d="M-69 -49L0 -68M-69 -49L0 -23M-69 -49L0 23M-69 -49L0 68M-69 0L0 -68M-69 0L0 -23M-69 0L0 23M-69 0L0 68M-69 49L0 -68M-69 49L0 -23M-69 49L0 23M-69 49L0 68" fill="none" stroke="#9eb8ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -68L69 -49M0 -68L69 0M0 -68L69 49M0 -23L69 -49M0 -23L69 0M0 -23L69 49M0 23L69 -49M0 23L69 0M0 23L69 49M0 68L69 -49M0 68L69 0M0 68L69 49" fill="none" stroke="#9eb8ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-69" cy="-49" r="12" fill="#ffffff"/>
+<circle cx="-69" cy="0" r="12" fill="#ffffff"/>
+<circle cx="-69" cy="49" r="12" fill="#ffffff"/>
+<circle cx="0" cy="-68" r="12" fill="#ffffff"/>
+<circle cx="0" cy="-23" r="12" fill="#ffffff"/>
+<circle cx="0" cy="23" r="12" fill="#ffffff"/>
+<circle cx="0" cy="68" r="12" fill="#ffffff"/>
+<circle cx="69" cy="-49" r="12" fill="#ffffff"/>
+<circle cx="69" cy="0" r="12" fill="#ffffff"/>
+<circle cx="69" cy="49" r="12" fill="#ffffff"/>
+</g>
+<rect x="-136" y="-36" width="59" height="72" rx="9" fill="#dce8ff"/>
+<path d="M-122 -17h30m-30 17h30m-30 17h16" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 0C85 0 82 -54 111 -54" fill="none" stroke="#305ccc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="114" cy="-54" r="13" fill="#305ccc"/>
+<path d="M60 0C85 0 82 -18 111 -18" fill="none" stroke="#305ccc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="114" cy="-18" r="13" fill="#305ccc"/>
+<path d="M60 0C85 0 82 18 111 18" fill="none" stroke="#bf480e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="114" cy="18" r="13" fill="#bf480e"/>
+<path d="M60 0C85 0 82 54 111 54" fill="none" stroke="#305ccc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="114" cy="54" r="13" fill="#305ccc"/>
+<g transform="translate(114 18) scale(0.75)">
+<path d="M-10 0l7 7 14-15" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="0" y="171" font-size="56" fill="#1d3557" text-anchor="middle">分类</text>
+</g>
+<g transform="translate(510 139) scale(1)">
+<path d="M165 -91V171" fill="none" stroke="#dce8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 10"/>
+<path d="M-86 0H86" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 0) scale(0.52)">
+<rect x="-110" y="-102" width="220" height="204" rx="41" fill="#305ccc"/>
+<path d="M-69 -49L0 -68M-69 -49L0 -23M-69 -49L0 23M-69 -49L0 68M-69 0L0 -68M-69 0L0 -23M-69 0L0 23M-69 0L0 68M-69 49L0 -68M-69 49L0 -23M-69 49L0 23M-69 49L0 68" fill="none" stroke="#9eb8ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -68L69 -49M0 -68L69 0M0 -68L69 49M0 -23L69 -49M0 -23L69 0M0 -23L69 49M0 23L69 -49M0 23L69 0M0 23L69 49M0 68L69 -49M0 68L69 0M0 68L69 49" fill="none" stroke="#9eb8ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-69" cy="-49" r="12" fill="#ffffff"/>
+<circle cx="-69" cy="0" r="12" fill="#ffffff"/>
+<circle cx="-69" cy="49" r="12" fill="#ffffff"/>
+<circle cx="0" cy="-68" r="12" fill="#ffffff"/>
+<circle cx="0" cy="-23" r="12" fill="#ffffff"/>
+<circle cx="0" cy="23" r="12" fill="#ffffff"/>
+<circle cx="0" cy="68" r="12" fill="#ffffff"/>
+<circle cx="69" cy="-49" r="12" fill="#ffffff"/>
+<circle cx="69" cy="0" r="12" fill="#ffffff"/>
+<circle cx="69" cy="49" r="12" fill="#ffffff"/>
+</g>
+<rect x="-137" y="-34.5" width="58" height="69" rx="11" fill="#dce8ff"/>
+<text x="-108" y="15.370000000000001" font-size="45" fill="#305ccc" text-anchor="middle">R</text>
+<rect x="79" y="-34.5" width="58" height="69" rx="11" fill="#bf480e"/>
+<circle cx="108" cy="-13" r="7" fill="#ffffff"/>
+<circle cx="108" cy="13" r="7" fill="#ffffff"/>
+<path d="M110 44V64Q110 90 84 90H-84Q-110 90 -110 64V53" fill="none" stroke="#bf480e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-110 48) scale(0.9166666666666666)">
+<path d="M0 -10L12 8H-12Z" fill="#bf480e"/>
+</g>
+<text x="0" y="171" font-size="56" fill="#1d3557" text-anchor="middle">续写</text>
+</g>
+<g transform="translate(840 139) scale(1)">
+<path d="M-81 0C-62 0 -79 -52 -59 -52M59 52C81 52 65 0 86 0" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 0) scale(0.485)">
+<rect x="-124" y="-125.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<path d="M-81 -89.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-81" cy="-107.5" r="10" fill="#ffffff"/>
+<path d="M-27 -89.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-27" cy="-107.5" r="10" fill="#ffffff"/>
+<path d="M27 -89.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="-107.5" r="10" fill="#ffffff"/>
+<path d="M81 -89.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="-107.5" r="10" fill="#ffffff"/>
+<rect x="-124" y="-82.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<path d="M-81 -46.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-81" cy="-64.5" r="10" fill="#ffffff"/>
+<path d="M-27 -46.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-27" cy="-64.5" r="10" fill="#ffffff"/>
+<path d="M27 -46.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="-64.5" r="10" fill="#ffffff"/>
+<path d="M81 -46.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="-64.5" r="10" fill="#ffffff"/>
+<rect x="-124" y="-39.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<path d="M-81 -3.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-81" cy="-21.5" r="10" fill="#ffffff"/>
+<path d="M-27 -3.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-27" cy="-21.5" r="10" fill="#ffffff"/>
+<path d="M27 -3.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="-21.5" r="10" fill="#ffffff"/>
+<path d="M81 -3.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="-21.5" r="10" fill="#ffffff"/>
+<rect x="-124" y="3.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<path d="M-81 39.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-81" cy="21.5" r="10" fill="#ffffff"/>
+<path d="M-27 39.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-27" cy="21.5" r="10" fill="#ffffff"/>
+<path d="M27 39.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="21.5" r="10" fill="#ffffff"/>
+<path d="M81 39.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="21.5" r="10" fill="#ffffff"/>
+<rect x="-124" y="46.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<path d="M-81 82.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-81" cy="64.5" r="10" fill="#ffffff"/>
+<path d="M-27 82.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-27" cy="64.5" r="10" fill="#ffffff"/>
+<path d="M27 82.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="27" cy="64.5" r="10" fill="#ffffff"/>
+<path d="M81 82.5v7" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="64.5" r="10" fill="#ffffff"/>
+<rect x="-124" y="89.5" width="248" height="36" rx="11" fill="#305ccc"/>
+<circle cx="-81" cy="107.5" r="10" fill="#ffffff"/>
+<circle cx="-27" cy="107.5" r="10" fill="#ffffff"/>
+<circle cx="27" cy="107.5" r="10" fill="#ffffff"/>
+<circle cx="81" cy="107.5" r="10" fill="#ffffff"/>
+</g>
+<g transform="translate(-110 0) scale(0.81)">
+<g transform="translate(0 0) scale(1)">
+<path d="M0 32Q-22 16 -44 22V-31Q-25 -36 0 -21Q25 -36 44 -31V22Q22 16 0 32" fill="#305ccc"/>
+<path d="M0 -20V28" fill="none" stroke="#f5f9ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-33 -15l19 5M-33 -2l19 5M14 -10l19 -5M14 3l19 -5" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<rect x="80" y="-29" width="62" height="54" rx="15" fill="#bf480e"/>
+<path d="M93 18v22l23-22" fill="#bf480e"/>
+<g transform="translate(111 -2) scale(1.3)">
+<path d="M-10 0l7 7 14-15" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M110 44V64Q110 90 84 90H-84Q-110 90 -110 64V53" fill="none" stroke="#bf480e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-110 48) scale(0.9166666666666666)">
+<path d="M0 -10L12 8H-12Z" fill="#bf480e"/>
+</g>
+<text x="0" y="171" font-size="56" fill="#1d3557" text-anchor="middle">问答</text>
+</g>
+</svg>

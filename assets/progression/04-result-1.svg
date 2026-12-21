@@ -1,0 +1,89 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1140" height="334" viewBox="0 0 1140 334" role="img" aria-labelledby="title">
+<title id="title">TinyShakespeare 第 10 条样本的开头与验证集困惑度</title>
+<style>text {font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: no-preference){
+.c0{animation:show0 7.2s linear -4.5s infinite}
+@keyframes show0{0%,3%,100%{opacity:0}7%,93%{opacity:1}}
+.c1{animation:show1 7.2s linear -4.5s infinite}
+@keyframes show1{0%,11%,100%{opacity:0}15%,93%{opacity:1}}
+.c2{animation:show2 7.2s linear -4.5s infinite}
+@keyframes show2{0%,19%,100%{opacity:0}23%,93%{opacity:1}}
+.c3{animation:show3 7.2s linear -4.5s infinite}
+@keyframes show3{0%,27%,100%{opacity:0}31%,93%{opacity:1}}
+.c4{animation:show4 7.2s linear -4.5s infinite}
+@keyframes show4{0%,35%,100%{opacity:0}39%,93%{opacity:1}}
+.c5{animation:show5 7.2s linear -4.5s infinite}
+@keyframes show5{0%,43%,100%{opacity:0}47%,93%{opacity:1}}
+}
+svg:target *{animation:none!important}
+</style>
+
+<rect width="100%" height="100%" rx="28" fill="#f5f9ff"/>
+<rect x="569" y="42" width="2" height="250" rx="0" fill="#9eb8ed"/>
+<text x="49" y="78" font-size="41" text-anchor="start" fill="#305ccc">Bigram</text>
+<rect x="49" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c0">
+<rect x="49" y="113" width="69" height="69" rx="11" fill="#ffffff"/>
+<text x="83.5" y="166.82" font-size="51" text-anchor="middle" fill="#1d3557">D</text>
+</g>
+<rect x="130" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c1">
+<rect x="130" y="113" width="69" height="69" rx="11" fill="#ffffff"/>
+<text x="164.5" y="166.82" font-size="51" text-anchor="middle" fill="#1d3557">O</text>
+</g>
+<rect x="211" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c2">
+<rect x="211" y="113" width="69" height="69" rx="11" fill="#ffffff"/>
+<text x="245.5" y="166.82" font-size="51" text-anchor="middle" fill="#1d3557">L</text>
+</g>
+<rect x="292" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c3">
+<rect x="292" y="113" width="69" height="69" rx="11" fill="#ffffff"/>
+<text x="326.5" y="166.82" font-size="51" text-anchor="middle" fill="#1d3557">A</text>
+</g>
+<rect x="373" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c4">
+<rect x="373" y="113" width="69" height="69" rx="11" fill="#ffffff"/>
+<text x="407.5" y="166.82" font-size="51" text-anchor="middle" fill="#1d3557">g</text>
+</g>
+<rect x="454" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c5">
+<rect x="454" y="113" width="69" height="69" rx="11" fill="#ffffff"/>
+<text x="488.5" y="166.82" font-size="51" text-anchor="middle" fill="#1d3557">r</text>
+</g>
+<text x="49" y="276" font-size="40" text-anchor="start" fill="#1d3557">PPL</text>
+<text x="523" y="276" font-size="64" text-anchor="end" fill="#1d3557">11.65</text>
+<text x="619" y="78" font-size="41" text-anchor="start" fill="#305ccc">MLP</text>
+<rect x="619" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c0">
+<rect x="619" y="113" width="69" height="69" rx="11" fill="#ffffff"/>
+<text x="653.5" y="166.82" font-size="51" text-anchor="middle" fill="#1d3557">R</text>
+</g>
+<rect x="700" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c1">
+<rect x="700" y="113" width="69" height="69" rx="11" fill="#ffffff"/>
+<text x="734.5" y="166.82" font-size="51" text-anchor="middle" fill="#1d3557">O</text>
+</g>
+<rect x="781" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c2">
+<rect x="781" y="113" width="69" height="69" rx="11" fill="#ffffff"/>
+<text x="815.5" y="166.82" font-size="51" text-anchor="middle" fill="#1d3557">M</text>
+</g>
+<rect x="862" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c3">
+<rect x="862" y="113" width="69" height="69" rx="11" fill="#ffffff"/>
+<text x="896.5" y="166.82" font-size="51" text-anchor="middle" fill="#1d3557">E</text>
+</g>
+<rect x="943" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c4">
+<rect x="943" y="113" width="69" height="69" rx="11" fill="#ffffff"/>
+<text x="977.5" y="166.82" font-size="51" text-anchor="middle" fill="#1d3557">O</text>
+</g>
+<rect x="1024" y="113" width="69" height="69" rx="11" fill="#dce8ff"/>
+<g class="glyph c5">
+<rect x="1024" y="113" width="69" height="69" rx="11" fill="#bf480e"/>
+<text x="1058.5" y="166.82" font-size="51" text-anchor="middle" fill="#ffffff">:</text>
+</g>
+<text x="619" y="276" font-size="40" text-anchor="start" fill="#1d3557">PPL</text>
+<text x="1093" y="276" font-size="64" text-anchor="end" fill="#ad3c0c">6.83</text>
+</svg>

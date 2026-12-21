@@ -1,0 +1,108 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="349" viewBox="0 0 1000 349" role="img" aria-labelledby="title">
+<title id="title">ROMEO 后生成冒号。把冒号接回窗口，下一步生成换行。</title>
+<style>
+text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion: no-preference){
+.back{animation:back 8.4s linear -2.57s infinite;}
+@keyframes back{0%,32%{stroke-dashoffset:100}57%,90%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:-100}}
+.in{animation:in 8.4s linear -2.57s infinite;}
+@keyframes in{0%,3%{stroke-dashoffset:100}12%,90%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:-100}}
+.next{animation:next 8.4s linear -2.57s infinite;}
+@keyframes next{0%,20%{stroke-dashoffset:100}26%,90%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:-100}}
+.pulse0{animation:pulse0 8.4s linear -2.57s infinite;}
+@keyframes pulse0{0%,11%,18%,65%,72%,100%{opacity:0}14%,68%{opacity:1}}
+.pulse1{animation:pulse1 8.4s linear -2.57s infinite;}
+@keyframes pulse1{0%,14%,21%,68%,75%,100%{opacity:0}17%,71%{opacity:1}}
+.pulse2{animation:pulse2 8.4s linear -2.57s infinite;}
+@keyframes pulse2{0%,17%,24%,71%,78%,100%{opacity:0}20%,74%{opacity:1}}
+.colon{animation:colon 8.4s linear -2.57s infinite;}
+@keyframes colon{0%,24%,60%,100%{opacity:0}29%,55%{opacity:1}}
+.appended{animation:appended 8.4s linear -2.57s infinite;}
+@keyframes appended{0%,56%,99%,100%{opacity:0}59%,93%{opacity:1}}
+.packet{animation:packet 8.4s linear -2.57s infinite;}
+@keyframes packet{0%,31%,57%,100%{opacity:0}33%,54%{opacity:1}31%{transform:translate(870px,195px)}35%{transform:translate(870px,240px)}37%{transform:translate(856px,277px)}39%{transform:translate(819px,291px)}50%{transform:translate(448px,291px)}52%{transform:translate(411px,277px)}54%{transform:translate(397px,240px)}57%{transform:translate(397px,202px)}}
+.newline{animation:newline 8.4s linear -2.57s infinite;}
+@keyframes newline{0%,74%,99%,100%{opacity:0}78%,94%{opacity:1}}
+}
+svg:target *{animation:none!important}
+</style>
+<rect width="1000" height="349" rx="25" fill="#f5f9ff"/>
+<path d="M870 195V240Q870 291 819 291H448Q397 291 397 240V202" fill="none" stroke="#ffe5d4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M870 195V240Q870 291 819 291H448Q397 291 397 240V202" fill="none" stroke="#bf480e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" class="back"/>
+<g transform="translate(397 195) scale(1.1666666666666667)">
+<path d="M0 -10L12 8H-12Z" fill="#bf480e"/>
+</g>
+<path d="M440 137H528M698 137H814" fill="none" stroke="#9eb8ed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 137H528" fill="none" stroke="#305ccc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" class="in"/>
+<path d="M698 137H814" fill="none" stroke="#305ccc" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" class="next"/>
+<g transform="translate(498 137) scale(1)">
+<path d="M10 0L-8 12V-12Z" fill="#305ccc"/>
+</g>
+<g transform="translate(794 137) scale(1)">
+<path d="M10 0L-8 12V-12Z" fill="#305ccc"/>
+</g>
+<rect x="33.5" y="99" width="59" height="76" rx="11" fill="#dce8ff"/>
+<text x="63" y="152.635" font-size="45" fill="#305ccc" text-anchor="middle">R</text>
+<rect x="100.5" y="99" width="59" height="76" rx="11" fill="#dce8ff"/>
+<text x="130" y="152.635" font-size="45" fill="#305ccc" text-anchor="middle">O</text>
+<rect x="167.5" y="99" width="59" height="76" rx="11" fill="#dce8ff"/>
+<text x="197" y="152.635" font-size="45" fill="#305ccc" text-anchor="middle">M</text>
+<rect x="234.5" y="99" width="59" height="76" rx="11" fill="#dce8ff"/>
+<text x="264" y="152.635" font-size="45" fill="#305ccc" text-anchor="middle">E</text>
+<rect x="301.5" y="99" width="59" height="76" rx="11" fill="#dce8ff"/>
+<text x="331" y="152.635" font-size="45" fill="#305ccc" text-anchor="middle">O</text>
+<rect x="368" y="99" width="59" height="76" rx="11" fill="#ffe5d4" stroke="#bf480e" stroke-width="3" stroke-dasharray="6 7"/>
+<g transform="translate(608 137) scale(0.92)">
+<rect x="-110" y="-102" width="220" height="204" rx="41" fill="#305ccc"/>
+<path d="M-69 -49L0 -68M-69 -49L0 -23M-69 -49L0 23M-69 -49L0 68M-69 0L0 -68M-69 0L0 -23M-69 0L0 23M-69 0L0 68M-69 49L0 -68M-69 49L0 -23M-69 49L0 23M-69 49L0 68" fill="none" stroke="#9eb8ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -68L69 -49M0 -68L69 0M0 -68L69 49M0 -23L69 -49M0 -23L69 0M0 -23L69 49M0 23L69 -49M0 23L69 0M0 23L69 49M0 68L69 -49M0 68L69 0M0 68L69 49" fill="none" stroke="#9eb8ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-69" cy="-49" r="12" fill="#ffffff"/>
+<circle cx="-69" cy="0" r="12" fill="#ffffff"/>
+<circle cx="-69" cy="49" r="12" fill="#ffffff"/>
+<g class="pulse0" opacity="0">
+<circle cx="-69" cy="-49" r="16" fill="#ffbb84"/>
+<circle cx="-69" cy="0" r="16" fill="#ffbb84"/>
+<circle cx="-69" cy="49" r="16" fill="#ffbb84"/>
+</g>
+<circle cx="0" cy="-68" r="12" fill="#ffffff"/>
+<circle cx="0" cy="-23" r="12" fill="#ffffff"/>
+<circle cx="0" cy="23" r="12" fill="#ffffff"/>
+<circle cx="0" cy="68" r="12" fill="#ffffff"/>
+<g class="pulse1" opacity="0">
+<circle cx="0" cy="-68" r="16" fill="#ffbb84"/>
+<circle cx="0" cy="-23" r="16" fill="#ffbb84"/>
+<circle cx="0" cy="23" r="16" fill="#ffbb84"/>
+<circle cx="0" cy="68" r="16" fill="#ffbb84"/>
+</g>
+<circle cx="69" cy="-49" r="12" fill="#ffffff"/>
+<circle cx="69" cy="0" r="12" fill="#ffffff"/>
+<circle cx="69" cy="49" r="12" fill="#ffffff"/>
+<g class="pulse2" opacity="0">
+<circle cx="69" cy="-49" r="16" fill="#ffbb84"/>
+<circle cx="69" cy="0" r="16" fill="#ffbb84"/>
+<circle cx="69" cy="49" r="16" fill="#ffbb84"/>
+</g>
+</g>
+<rect x="815" y="82" width="110" height="110" rx="24" fill="#ffe5d4"/>
+<text x="870" y="157" font-size="58" fill="#ad3c0c" text-anchor="middle">…</text>
+<g class="colon">
+<rect x="815" y="82" width="110" height="110" rx="24" fill="#bf480e"/>
+<circle cx="870" cy="117" r="10" fill="#ffffff"/>
+<circle cx="870" cy="157" r="10" fill="#ffffff"/>
+</g>
+<g class="appended" opacity="0">
+<rect x="367.5" y="99" width="59" height="76" rx="11" fill="#bf480e"/>
+<circle cx="397" cy="124" r="7" fill="#ffffff"/>
+<circle cx="397" cy="150" r="7" fill="#ffffff"/>
+</g>
+<g class="packet" opacity="0">
+<circle cx="0" cy="0" r="21" fill="#bf480e"/>
+<circle cx="0" cy="-7" r="4" fill="#ffffff"/>
+<circle cx="0" cy="7" r="4" fill="#ffffff"/>
+</g>
+<g class="newline" opacity="0">
+<rect x="815" y="82" width="110" height="110" rx="24" fill="#bf480e"/>
+<path d="M897 113v30h-52m17 -17 -17 17 17 17" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,10 +1,34 @@
 # Proj 2 · 从零手搓 miniGPT（预训练、现代架构与全参数 SFT）
 
-使用纯 Python + PyTorch 从零手写一个 **17.6M 参数的 Decoder-only 语言模型（miniGPT）**，在单卡 GPU 上基于 TinyStories 英文短故事完成预训练，并系统对比 **Base GPT（绝对位置编码 + LayerNorm）vs Modern GPT（RoPE + RMSNorm）** 架构消融、**KV Cache 推理加速**与 **Temperature / Top-K / Top-P** 四种解码策略。接着做[全参数 SFT 阅读问答实验](#全参数-sft-阅读问答实验)，用同一篇故事检查微调前后模型的回答。
+用 Python 和 PyTorch 写一个只有解码器的 GPT，约 1760 万个参数。先在单卡 GPU 上用 TinyStories 训练它续写英文故事，再做[全参数 SFT 阅读问答实验](#全参数-sft-阅读问答实验)。
 
-> **开源仓库说明**：本项目为**简历 1 号硬核项目**（Day 11–19，34 小时），完整公开数据下载清洗、手写因果多头注意力、RoPE + RMSNorm 现代架构、AMP 混合精度与断点续训、KV Cache 测速、全参数 SFT、11 项单元测试及 11 篇逐文件精读讲义。建议阅读讲义后自行手写核心模块（尤其是 `attention.py` 前向计算切勿让 AI 代写）。
+这是第一个简历项目，安排在 Day 11–19，共 34 小时。11 篇讲义从数据清洗讲到 AMP 训练、断点续训和问答评测，另有 11 项单元测试。
 
----
+实验对比 Base GPT（绝对位置编码、LayerNorm）和 Modern GPT（RoPE、RMSNorm），也会测 KV Cache 的速度，比较贪心解码、Temperature、Top-K 和 Top-P 的续写结果。
+
+建议自己写一遍 `attention.py` 的前向计算，试着解释每个位置为什么看不到后文。
+
+## 从固定窗口到因果自注意力
+
+John 去了学校，Rose 去了公园。面对 `Who went to the park?`，预训练模型接着编起了对白。用故事和问答做完监督微调（SFT），再给它同一道题，模型只写了 **Rose**。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/progression/05-model-2.svg#still">
+  <img width="100%" src="../assets/progression/05-model-2.svg" alt="John 去学校，Rose 去公园。问谁去了公园，六层 miniGPT 回答 Rose。橙色回路表示新词元接回输入。">
+</picture>
+
+Proj 1 把最近 16 个字符拼成一个长向量。这里先用 BPE 把文本切成词元，再送进六层 Transformer，最多一次读入 256 个词元。每层的四个注意力头都只能看当前位置和前文，接着由 MLP 分别处理各个位置。两次计算都通过残差连接加回各自的输入。
+
+生成时，新词元仍然要接回输入。打开 KV Cache，模型就能复用前文的键和值。图中从 `park` 指向 `Rose` 的箭头标出了故事里的线索。这次实验没有测量注意力权重。
+
+测试集有 100 篇双人合成故事，每篇出 4 道题。保持故事和答案不变，再把这 400 道题各改写一次。图中每个实色方格代表一道答对的题。评分时先忽略大小写、首尾空白和末尾的英文句号、问号、叹号，再比对整个答案。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="../assets/progression/06-result-2-mobile.svg">
+  <img width="100%" src="../assets/progression/06-result-2.svg" alt="微调后，400 道原题全部答对，改写后答对 234 道。">
+</picture>
+
+微调前，两组题都得了零分。微调后，沿用训练时的问法，模型答对了全部 400 道题。换一种问法后，只答对了 234 道。
 
 ## 本地交互演示
 
@@ -98,7 +122,7 @@ python -m src.evaluate_sft
 python demo.py
 ```
 
-**课堂实测配置**　这次沿用本地演示基座，预训练参数为 `--arch modern --max-steps 1500 --batch-size 16`。复现实验可在新目录按此参数预训练，接着按上面默认命令运行。若使用演示文件 `checkpoints/modern/demo-1500.pth`，给训练和评测两条命令都追加 `--checkpoint checkpoints/modern/demo-1500.pth`。下文双架构消融使用另一轮 3,000 步预训练，两组 PPL 要分开读。
+**课堂实测配置**　这次沿用本地演示基座，预训练参数为 `--arch modern --max-steps 1500 --batch-size 16`。复现实验可在新目录按此参数预训练，接着按上面默认命令运行。若使用演示文件 `checkpoints/modern/demo-1500.pth`，给训练和评测两条命令都追加 `--checkpoint checkpoints/modern/demo-1500.pth`。下文的架构对比使用另一轮 3,000 步预训练，两组 PPL 要分开读。
 
 12,000 道训练题，每批 32 题加一段 32 token 的 TinyStories 训练片段。问答行只监督答案和结束符，原故事行保留连续预测目标。全量 **17,587,712** 个参数，AdamW 峰值学习率 `2e-4`，种子 42。RTX 5060 Laptop GPU 上用 BF16 跑完 3,200 步，训练循环用时 **131.46 秒**。每 200 步用 400 道验证题选优，最低答案损失为 **0.00201**，出现在第 3,200 步。
 
@@ -110,7 +134,7 @@ python demo.py
 
 ![微调问答表现、损失、分题型改写对照与 TinyStories 回测](checkpoints/sft/performance.png)
 
-每篇测试故事出四题，共 100 篇。贪心生成最多 8 个 token，忽略大小写、首尾空白和句末 `.!?` 后比较整个回答。**固定模板下的满分不能代表开放域阅读能力**。点开[逐题结果](checkpoints/sft/predictions.json)，找一条答错的地点题，试着解释模型为什么会答成人名。
+评测用贪心解码，每题最多生成 8 个词元。100 道地点题里，原问法全对，改写后只答对 15 道。打开[逐题结果](checkpoints/sft/predictions.json)，能看到模型把一些地点答成了人名。
 
 [训练日志](checkpoints/sft/metrics.json) · [评测明细](checkpoints/sft/evaluation.json) · [首轮失败与复盘](docs/11_evaluate_sft.md) · [标签与优化器单测](tests/test_sft.py)
 
@@ -139,7 +163,7 @@ python demo.py
 | --- | --- | --- | --- |
 | Step 1 | [src/config.py](src/config.py) | [docs/01_config.md](docs/01_config.md) | `@dataclass` 配置校验与 $12 L d^2 + V d$ 参数量估算。 |
 | Step 2 | [src/prepare_data.py](src/prepare_data.py) | [docs/02_prepare_data.md](docs/02_prepare_data.md) | 过滤残句、去重防泄漏、`tiktoken` BPE 与 `uint16` 落盘。 |
-| Step 3 | [src/dataset.py](src/dataset.py) | [docs/03_dataset.md](docs/03_dataset.md) | `np.memmap` 零拷贝与 `(x, y)` 错位 1 步批次构造。 |
+| Step 3 | [src/dataset.py](src/dataset.py) | [docs/03_dataset.md](docs/03_dataset.md) | 用 `np.memmap` 按需读取，分批转换类型。目标 `y` 比输入 `x` 向后错一位。 |
 | Step 4 | [src/attention.py](src/attention.py) + [tests/test_attention.py](tests/test_attention.py) | [docs/04_attention.md](docs/04_attention.md) | **禁 AI 代写**：显式 `q/k/v/o_proj`、多头拆合、因果零泄漏双单测、RoPE 与 KV Cache。 |
 | Step 5 | [src/model.py](src/model.py) | [docs/05_model.md](docs/05_model.md) | `RMSNorm`、Pre-LN Block、权重共享、残差缩放初始化与 AdamW 2D/1D 分组。 |
 | Step 6 | [src/train.py](src/train.py) | [docs/06_train.md](docs/06_train.md) | Cosine LR Warmup、AMP（BF16/FP16）、梯度裁剪、断点续训与双曲线对比。 |
@@ -155,57 +179,56 @@ python demo.py
 
 实测环境：Python 3.9.25、PyTorch 2.8.0+cu128、NumPy 2.0.2、tiktoken 0.14.0、Matplotlib 3.9.4，显卡 **NVIDIA GeForce RTX 5060 Laptop GPU（8 GB）**。两组架构共用种子 `42`、上下文 `block_size=256`、`n_layer=6`、`n_head=4`、`n_embd=256`（`head_dim=64`）、`batch_size=32`（每步 `8,192` tokens）、`max_steps=3000`（总计 `24.58M` token 更新）、`lr=6e-4 -> 6e-5`（Warmup `150` 步）、`weight_decay=0.1`、`grad_clip=1.0`、`AMP bfloat16`。
 
-### 1. 双架构消融对照：Base GPT vs Modern GPT（RoPE + RMSNorm）
+### 1. Base GPT 与 Modern GPT 的架构对比
 
 | 架构模式 | 总参数量（主体） | 初始 Val Loss | Step 300 Val PPL | 最佳 Val Loss (PPL) | **最终 Test Loss (PPL)** | 训练耗时 | 峰值显存 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Base GPT (`gpt2`: AbsPos + LayerNorm) | 17.65M (4.72M) | 10.8983 | 34.83 | 2.2461 (`9.45`) | 2.2801 (`9.78`) | 753.1 s | 5,084.5 MB |
-| **Modern GPT (`modern`: RoPE + RMSNorm)** | **17.59M (4.72M)** | **10.8662** | **24.70** | **2.1836 (`8.88`)** | **2.2143 (`9.16`)** | 801.1 s | 5,162.6 MB |
+| Base GPT (`gpt2`: AbsPos + LayerNorm) | 17.65M (4.72M) | 10.8983 | 34.83 | 2.2461 (`9.45`) | 2.2801 (`9.78`) | 753.1 s | 5,084.5 MiB |
+| **Modern GPT (`modern`: RoPE + RMSNorm)** | **17.59M (4.72M)** | **10.8662** | **24.70** | **2.1836 (`8.88`)** | **2.2143 (`9.16`)** | 801.1 s | 5,162.6 MiB |
 
 ![Base GPT 与 Modern GPT 验证对比曲线](checkpoints/comparison_curve.png)
 
 ![Modern GPT 训练损失与学习率曲线](checkpoints/modern/learning_curve.png)
 
-### 2. KV Cache 推理加速基准（`Modern GPT`，贪心输出 100% 数值等价）
+### 2. Modern GPT 开关 KV Cache 的贪心解码测速
 
-| 运行设备 | 生成长度 | 无 Cache 耗时 | 有 Cache 耗时 | 无 Cache 吞吐 | 有 Cache 吞吐 | 加速比 | 数值一致 |
+| 运行设备 | 生成长度 | 无 Cache 耗时 | 有 Cache 耗时 | 无 Cache 吞吐 | 有 Cache 吞吐 | 加速比 | 输出词元序列一致 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| CPU（算力受限） | 64 tokens | 2,539.19 ms | 899.80 ms | 25.2 tok/s | 71.1 tok/s | **2.82x** | 是 |
-| CPU（算力受限） | 128 tokens | 5,767.81 ms | 1,772.28 ms | 22.2 tok/s | 72.2 tok/s | **3.25x** | 是 |
-| CPU（算力受限） | 220 tokens | 11,449.46 ms | 3,086.11 ms | 19.2 tok/s | **71.3 tok/s** | **3.71x** | 是 |
+| CPU（B=1） | 64 tokens | 2,539.19 ms | 899.80 ms | 25.2 tok/s | 71.1 tok/s | **2.82x** | 是 |
+| CPU（B=1） | 128 tokens | 5,767.81 ms | 1,772.28 ms | 22.2 tok/s | 72.2 tok/s | **3.25x** | 是 |
+| CPU（B=1） | 220 tokens | 11,449.46 ms | 3,086.11 ms | 19.2 tok/s | **71.3 tok/s** | **3.71x** | 是 |
 | RTX 5060 GPU（B=1） | 64 tokens | 1,139.49 ms | 1,125.15 ms | 56.2 tok/s | 56.9 tok/s | 1.01x | 是 |
 | RTX 5060 GPU（B=1） | 128 tokens | 2,331.53 ms | 2,084.94 ms | 54.9 tok/s | 61.4 tok/s | 1.12x | 是 |
 | RTX 5060 GPU（B=1） | 220 tokens | 4,491.90 ms | 3,990.32 ms | 49.0 tok/s | 55.1 tok/s | 1.13x | 是 |
 
 ![KV Cache 延迟与加速比柱状图](checkpoints/kv_cache_speedup.png)
 
-### 3. 四个必讲的课堂深度观察点
+### 3. 从实验记录读出四个细节
 
-1. **为什么 `Modern GPT` 参数更少（减少 65,536 个 `wpe` 参数），反而收敛更快、Test PPL 低了 6.3%？**
-   * 绝对位置编码 `wpe` 让模型必须从零死记“第 17 位和第 21 位有什么关系”，在 142 万 token 的小语料上泛化慢；
-   * **RoPE** 直接通过旋转把**相对距离 $m - n$** 作为归纳偏置写进每一层注意力的 $Q \cdot K$ 点积，因此仅训到第 300 步就把 Val PPL 从 `34.83` 压到 **`24.70`**（领先 29%），并在全部 3,000 步全程压制基线。
-2. **为什么 17.6M 小模型（权重仅 71 MB）训练峰值显存却达到 5.1 GB？**
-   * `wte` 与 `lm_head` 共享的词表高达 `50,257`，单批 `(32, 256, 50257)` 的 logits 及交叉熵反向缓冲就占去超过 3 GB 激活显存。若显存紧张，改用 `--batch-size 16 --grad-accum-steps 2` 即可在不改变有效批大小的前提下显存减半——直接呼应 **Proj 3 显存精算与梯度累积**。
-3. **为什么 KV Cache 在 CPU 上提速 `3.71x`，在单条 GPU 上仅 `1.13x`？（408 计组硬核洞察）**
-   * CPU 属于算力受限，KV Cache 将生成复杂度从 $O(N^3)$ 压到 $O(N^2)$，吞吐稳锁 `71+ tok/s`；
-   * 17.6M 小模型在 `batch_size=1, T≤256` 的 GPU 上属于 **Kernel Launch 受限**（每步几十个微小 CUDA Kernel 的调度延迟远大于矩阵乘本身），揭示了生产推理引擎必须结合 **KV Cache + Batching + CUDA Graph** 的底层原因（详见 [docs/07_generate.md](docs/07_generate.md)）。
-4. **自然衔接 Proj 3（LoRA 微调 Qwen2.5）**：
-   * 本项目每层注意力中的 `q_proj`、`k_proj`、`v_proj`、`o_proj`（共 `1.57M`）和 MLP 中的 `fc_up`/`fc_down`（共 `3.15M`）与真实开源大模型一一对应；下一阶段我们将在魔搭平台对 `Qwen2.5` 的这些投影层挂接 LoRA 适配器，打造“408 考研错题解析助手”。
+1. **训练步数和耗时要分开看。** 第 300 步，Base 的验证集 PPL 为 `34.83`，Modern 为 `24.70`。训练 3,000 步后，Modern 的测试集 PPL 低约 6.3%，整次训练却多用了 48 秒。
+   Modern 用 RoPE 把相对位置信息引入注意力计算，省去了绝对位置表 `wpe` 的 65,536 个参数。它还把 LayerNorm 换成了 RMSNorm。要单独测出 RoPE 的贡献，还需要固定归一化方式再做对照。
+
+2. **训练时，显存里还要放梯度、优化器状态和中间结果。** 默认设置下，输出分数张量的形状为 `(32, 256, 50257)`，分别对应批大小、序列长度和词表大小。Modern 本次训练的峰值显存为 5,162.6 MiB。
+
+3. **开关缓存，生成的词元逐个相同。** 生成 220 个词元时，CPU 和 RTX 5060 的加速比分别为 `3.71×` 和 `1.13×`。表中比较了生成耗时和输出序列，无法据此判断每一步的浮点计算是否完全相同。
+   [增量解码讲义](docs/07_generate.md)里可以看到，生成下一个词元时，模型只需为新位置计算键和值，前文的部分可以复用。
+
+4. **六层中的投影参数合计约 472 万个。** 注意力的 `q_proj`、`k_proj`、`v_proj`、`o_proj` 共约 157 万个参数，MLP 的 `fc_up` 和 `fc_down` 共约 315 万个。Proj 3 计划在开源模型的投影层上练习 LoRA 微调。
 
 ---
 
 ## 真实生成样张与局限性分析
 
-以下均为 `checkpoints/modern/best_model.pth` 在同一提示词 `"Once upon a time, a little girl named Lily"`（种子 `42`）下的真实输出（完整记录见 [checkpoints/modern/samples.json](checkpoints/modern/samples.json)）：
+下面四段都来自预训练 3,000 步的 Modern GPT，开头都是 `Once upon a time, a little girl named Lily`，随机种子为 `42`。[查看完整生成记录](checkpoints/modern/samples.json)
 
 | 解码策略 | 真实生成节选 | 教学观察 |
 | --- | --- | --- |
-| **Greedy (`T=0.0`)** | `Once upon a time, a little girl named Lily went to the park with her mom. They saw a big tree with a pretty flower. Lily wanted to pick the flower, but her mom said, "No, Lily. It is not safe." ... When the ball got close, Lily saw a little girl named Lily... Lily and Lily looked for the ball together.` | 前半段语法与双引号对话极稳，但后半段出现典型的贪心复读（`Lily saw a little girl named Lily`）。 |
-| **Conservative (`T=0.7, Top-K=40`)** | `Once upon a time, a little girl named Lily went to the store with her mom. ... Lily saw a big, red ball. She wanted to play with it, but her mom said, "No, Lily. It is not safe." ... In the end, Lily learned that sometimes it's better to play with her friends than to play with things. The moral of the story is to be kind and` | 句式丰富、段落完整、具备故事寓意收尾；但也暴露了 17.6M 小模型的常识短板（中段写了 `put the ball in the oven to clean it`）。 |
-| **Nucleus (`T=0.85, Top-P=0.90`)** | `Once upon a time, a little girl named Lily went to the store with her mom. They had a fun day at the store. ... Lily asked her mom, "Can I help you open the jar, Mom?" Her mom said, "Yes, you can."` | 对话流畅度高，但仍出现局部逻辑重复（`put the jar in the jar`）。 |
-| **High-Temp (`T=1.25, Top-P=0.95`)** | `...something magical in theDr spicy Kim make the flashlight... guessed the rightubby stranger was done.` | 温度过高拉平长尾分布，把低概率子词碎片抽入，导致拼词与语法断裂——直观展示为何工业推理很少把温度设到 `1.2` 以上。 |
+| **Greedy (`T=0.0`)** | `Lily saw a little girl named Lily. … Lily and Lily looked for the ball together.` | 公园里出现了第二个同名的小女孩。后面两个人一起找球。 |
+| **Conservative (`T=0.7, Top-K=40`)** | `Then, she put the ball in the oven to clean it. … The moral of the story is to be kind and` | Lily 把球放进烤箱清洗。结尾写到 `and` 就停了。 |
+| **Nucleus (`T=0.85, Top-P=0.90`)** | `She wanted to put the jar in the jar. … Her mom said, "Yes, you can. But remember, your help will help you."` | 前面写了把罐子放进罐子里，后面又出现了 `your help will help you`。 |
+| **High-Temp (`T=1.25, Top-P=0.95`)** | `something magical in theDr spicy Kim make the flashlight. … guessed the rightubby stranger was done.` | `theDr` 和 `rightubby` 里都能看到不自然的拼接。这组还改了 Top-P，无法单独判断温度的影响。 |
 
-> **诚实的模型能力边界**：在仅 1.42M tokens 上从零预训练 13 分钟的 17.6M 模型，已经掌握了流畅的英文语法、对话引号配对和三段式故事骨架，但还不具备真实世界常识推理能力——这也说明了为何大模型必须依赖**海量预训练语料 + 参数规模扩展（Scaling Law）**，并在垂直场景中通过 **Proj 3 的预训练底座 + LoRA 微调** 获取专业知识。
+读样本时，可以先看人物有没有换、动作合不合理，再看末句是否写完。前三段都生成了 160 个词元，最后一句都没有写完。
 
 ---
 
@@ -215,6 +238,6 @@ python demo.py
 
 * 出现 `No module named src`：确认终端位于 `proj2-minigpt/` 根目录，并用 `python -m src.<模块名>` 运行。
 * 出现 `RuntimeError: view size is not compatible with input tensor's size and stride`：多头合并 `out.transpose(1, 2)` 后漏了 `.contiguous()`，请改为 `out.transpose(1, 2).contiguous().view(B, T, C)`。
-* GPU 训练报显存 OOM：默认 `batch_size=32` 峰值约 `5.1 GB`；改为 `python -m src.train --arch modern --batch-size 16 --grad-accum-steps 2` 即可显存减半且保持完全等价的有效批大小。
+* 预训练时显存不足，可以试试 `python -m src.train --arch modern --batch-size 16 --grad-accum-steps 2`。每批处理 16 条序列，累积两批梯度再更新一次参数，有效批大小仍为 32。权重和优化器状态仍占显存，实际能省多少要看新的峰值记录。
 * 魔搭 / 国内环境拉取 `tiktoken` 或 TinyStories 超时：`prepare_data.py` 已内置 `hf-mirror.com` 自动切换；若 `tiktoken` 首次缓存下载慢，可提前配置环境变量 `TIKTOKEN_CACHE_DIR` 或由讲师统一分发缓存目录。
 * 提交前确认语料与权重未入库：运行 `git check-ignore data/train.bin checkpoints/modern/best_model.pth` 并用 `git status` 复核。
