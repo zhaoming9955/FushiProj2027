@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="619" viewBox="0 0 1200 619" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><defs><marker id="arr" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#41566C"/></marker></defs>
+<rect x="0" y="0" width="1200" height="619" rx="20" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<rect x="36" y="31" width="80" height="58" rx="14" fill="#394AC3" stroke="none" stroke-width="2"/>
+<text x="76" y="69.88" text-anchor="middle" fill="white" font-size="32" font-weight="600">06</text>
+<text x="140" y="73.28" text-anchor="start" fill="#162D46" font-size="42" font-weight="700">三个阶段的工具调用评测目标</text>
+<rect x="36" y="121" width="276" height="82" rx="12" fill="#162D46" stroke="none" stroke-width="2"/>
+<text x="174" y="172.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">评测维度</text>
+<rect x="320" y="121" width="276" height="82" rx="12" fill="#41566C" stroke="none" stroke-width="2"/>
+<text x="458" y="172.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">微调前基线</text>
+<rect x="604" y="121" width="276" height="82" rx="12" fill="#394AC3" stroke="none" stroke-width="2"/>
+<text x="742" y="172.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">LoRA SFT</text>
+<rect x="888" y="121" width="276" height="82" rx="12" fill="#00776B" stroke="none" stroke-width="2"/>
+<text x="1026" y="172.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">SFT + DPO</text>
+<rect x="36" y="212" width="276" height="86" rx="12" fill="#E9EFF6" stroke="none" stroke-width="2"/>
+<text x="174" y="264.52" text-anchor="middle" fill="#162D46" font-size="28" font-weight="600">输出格式</text>
+<rect x="320" y="212" width="276" height="86" rx="12" fill="white" stroke="none" stroke-width="2"/>
+<text x="458" y="264.52" text-anchor="middle" fill="#41566C" font-size="28" font-weight="600">检查标签闭合</text>
+<rect x="604" y="212" width="276" height="86" rx="12" fill="#E8ECFF" stroke="none" stroke-width="2"/>
+<text x="742" y="264.52" text-anchor="middle" fill="#394AC3" font-size="28" font-weight="600">调用后停止</text>
+<rect x="888" y="212" width="276" height="86" rx="12" fill="#D8F4ED" stroke="none" stroke-width="2"/>
+<text x="1026" y="264.52" text-anchor="middle" fill="#00776B" font-size="28" font-weight="600">保持格式正确</text>
+<rect x="36" y="306" width="276" height="86" rx="12" fill="#E9EFF6" stroke="none" stroke-width="2"/>
+<text x="174" y="358.52" text-anchor="middle" fill="#162D46" font-size="28" font-weight="600">工具选择</text>
+<rect x="320" y="306" width="276" height="86" rx="12" fill="white" stroke="none" stroke-width="2"/>
+<text x="458" y="358.52" text-anchor="middle" fill="#41566C" font-size="28" font-weight="600">统计错调漏调</text>
+<rect x="604" y="306" width="276" height="86" rx="12" fill="#E8ECFF" stroke="none" stroke-width="2"/>
+<text x="742" y="358.52" text-anchor="middle" fill="#394AC3" font-size="28" font-weight="600">完成并行与多轮</text>
+<rect x="888" y="306" width="276" height="86" rx="12" fill="#D8F4ED" stroke="none" stroke-width="2"/>
+<text x="1026" y="358.52" text-anchor="middle" fill="#00776B" font-size="28" font-weight="600">减少冗余调用</text>
+<rect x="36" y="400" width="276" height="86" rx="12" fill="#E9EFF6" stroke="none" stroke-width="2"/>
+<text x="174" y="452.52" text-anchor="middle" fill="#162D46" font-size="28" font-weight="600">参数合规</text>
+<rect x="320" y="400" width="276" height="86" rx="12" fill="white" stroke="none" stroke-width="2"/>
+<text x="458" y="452.52" text-anchor="middle" fill="#41566C" font-size="28" font-weight="600">核查类型与取值</text>
+<rect x="604" y="400" width="276" height="86" rx="12" fill="#E8ECFF" stroke="none" stroke-width="2"/>
+<text x="742" y="452.52" text-anchor="middle" fill="#394AC3" font-size="28" font-weight="600">正确映射枚举</text>
+<rect x="888" y="400" width="276" height="86" rx="12" fill="#D8F4ED" stroke="none" stroke-width="2"/>
+<text x="1026" y="452.52" text-anchor="middle" fill="#00776B" font-size="28" font-weight="600">减少参数错误</text>
+<rect x="36" y="494" width="276" height="86" rx="12" fill="#E9EFF6" stroke="none" stroke-width="2"/>
+<text x="174" y="546.52" text-anchor="middle" fill="#162D46" font-size="28" font-weight="600">调用边界</text>
+<rect x="320" y="494" width="276" height="86" rx="12" fill="white" stroke="none" stroke-width="2"/>
+<text x="458" y="546.52" text-anchor="middle" fill="#41566C" font-size="28" font-weight="600">记录误触与猜测</text>
+<rect x="604" y="494" width="276" height="86" rx="12" fill="#E8ECFF" stroke="none" stroke-width="2"/>
+<text x="742" y="546.52" text-anchor="middle" fill="#394AC3" font-size="28" font-weight="600">缺参时追问</text>
+<rect x="888" y="494" width="276" height="86" rx="12" fill="#D8F4ED" stroke="none" stroke-width="2"/>
+<text x="1026" y="546.52" text-anchor="middle" fill="#00776B" font-size="28" font-weight="600">减少无依据调用</text>
+</svg>

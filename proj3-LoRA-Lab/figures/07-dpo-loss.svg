@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="580" rx="20" fill="#F7F9FD"/>
+<rect x="36" y="31" width="80" height="58" rx="14" fill="#394AC3"/>
+<text x="76" y="69.88" text-anchor="middle" fill="white" font-size="32" font-weight="600">07</text>
+<text x="140" y="73.28" text-anchor="start" fill="#162D46" font-size="40" font-weight="700">DPO 损失函数与梯度权重</text>
+<text x="140" y="114" text-anchor="start" fill="#41566C" font-size="22" font-weight="500">奖励边际 M = β · [ (log π(正例) − log π_ref(正例)) − (log π(负例) − log π_ref(负例)) ]</text>
+<path d="M178 158 h60" fill="none" stroke="#394AC3" stroke-width="6" stroke-linecap="round"/>
+<text x="256" y="167.5" text-anchor="start" fill="#394AC3" font-size="26" font-weight="600">损失 −log σ(M)</text>
+<path d="M620 158 h60" fill="none" stroke="#B83854" stroke-width="6" stroke-linecap="round"/>
+<text x="698" y="167.5" text-anchor="start" fill="#B83854" font-size="26" font-weight="600">梯度权重 σ(−M)</text>
+<path d="M110 460 H1134" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="73" y="469" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">0</text>
+<path d="M110 399 H1134" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="73" y="408" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">1</text>
+<path d="M110 338 H1134" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="73" y="347" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">2</text>
+<path d="M110 277 H1134" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="73" y="286" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">3</text>
+<path d="M110 216 H1134" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="73" y="225" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">4</text>
+<path d="M110 216 V460" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="110" y="504" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">-4</text>
+<path d="M238 216 V460" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="238" y="504" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">-3</text>
+<path d="M366 216 V460" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="366" y="504" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">-2</text>
+<path d="M494 216 V460" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="494" y="504" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">-1</text>
+<path d="M622 216 V460" fill="none" stroke="#41566C" stroke-width="2"/>
+<text x="622" y="504" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">0</text>
+<path d="M750 216 V460" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="750" y="504" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">1</text>
+<path d="M878 216 V460" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="878" y="504" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">2</text>
+<path d="M1006 216 V460" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="1006" y="504" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">3</text>
+<path d="M1134 216 V460" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="1134" y="504" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">4</text>
+<path d="M110.00 214.89 L117.31 218.31 L124.63 221.73 L131.94 225.15 L139.26 228.55 L146.57 231.96 L153.89 235.36 L161.20 238.76 L168.51 242.15 L175.83 245.53 L183.14 248.91 L190.46 252.28 L197.77 255.65 L205.09 259.01 L212.40 262.36 L219.71 265.71 L227.03 269.05 L234.34 272.37 L241.66 275.70 L248.97 279.01 L256.29 282.31 L263.60 285.60 L270.91 288.88 L278.23 292.15 L285.54 295.41 L292.86 298.65 L300.17 301.88 L307.49 305.10 L314.80 308.30 L322.11 311.49 L329.43 314.66 L336.74 317.82 L344.06 320.96 L351.37 324.08 L358.69 327.18 L366.00 330.26 L373.31 333.32 L380.63 336.35 L387.94 339.37 L395.26 342.36 L402.57 345.33 L409.89 348.27 L417.20 351.18 L424.51 354.07 L431.83 356.93 L439.14 359.75 L446.46 362.55 L453.77 365.31 L461.09 368.04 L468.40 370.74 L475.71 373.40 L483.03 376.03 L490.34 378.61 L497.66 381.16 L504.97 383.67 L512.29 386.14 L519.60 388.56 L526.91 390.95 L534.23 393.29 L541.54 395.58 L548.86 397.83 L556.17 400.04 L563.49 402.20 L570.80 404.31 L578.11 406.37 L585.43 408.38 L592.74 410.35 L600.06 412.27 L607.37 414.13 L614.69 415.95 L622.00 417.72 L629.31 419.44 L636.63 421.10 L643.94 422.72 L651.26 424.29 L658.57 425.81 L665.89 427.28 L673.20 428.71 L680.51 430.08 L687.83 431.41 L695.14 432.69 L702.46 433.93 L709.77 435.12 L717.09 436.26 L724.40 437.36 L731.71 438.42 L739.03 439.44 L746.34 440.42 L753.66 441.35 L760.97 442.25 L768.29 443.12 L775.60 443.94 L782.91 444.73 L790.23 445.48 L797.54 446.21 L804.86 446.90 L812.17 447.55 L819.49 448.18 L826.80 448.78 L834.11 449.35 L841.43 449.90 L848.74 450.42 L856.06 450.91 L863.37 451.38 L870.69 451.83 L878.00 452.26 L885.31 452.66 L892.63 453.05 L899.94 453.41 L907.26 453.76 L914.57 454.09 L921.89 454.41 L929.20 454.70 L936.51 454.99 L943.83 455.25 L951.14 455.51 L958.46 455.75 L965.77 455.98 L973.09 456.19 L980.40 456.40 L987.71 456.59 L995.03 456.78 L1002.34 456.95 L1009.66 457.12 L1016.97 457.27 L1024.29 457.42 L1031.60 457.56 L1038.91 457.70 L1046.23 457.82 L1053.54 457.94 L1060.86 458.05 L1068.17 458.16 L1075.49 458.26 L1082.80 458.36 L1090.11 458.45 L1097.43 458.53 L1104.74 458.61 L1112.06 458.69 L1119.37 458.76 L1126.69 458.83 L1134.00 458.89" fill="none" stroke="#394AC3" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110.00 400.10 L117.31 400.16 L124.63 400.23 L131.94 400.30 L139.26 400.37 L146.57 400.45 L153.89 400.53 L161.20 400.62 L168.51 400.72 L175.83 400.81 L183.14 400.92 L190.46 401.03 L197.77 401.14 L205.09 401.26 L212.40 401.39 L219.71 401.52 L227.03 401.67 L234.34 401.82 L241.66 401.97 L248.97 402.14 L256.29 402.31 L263.60 402.50 L270.91 402.69 L278.23 402.89 L285.54 403.11 L292.86 403.33 L300.17 403.57 L307.49 403.81 L314.80 404.07 L322.11 404.35 L329.43 404.63 L336.74 404.93 L344.06 405.24 L351.37 405.57 L358.69 405.91 L366.00 406.27 L373.31 406.65 L380.63 407.04 L387.94 407.44 L395.26 407.87 L402.57 408.31 L409.89 408.77 L417.20 409.25 L424.51 409.74 L431.83 410.26 L439.14 410.79 L446.46 411.35 L453.77 411.92 L461.09 412.51 L468.40 413.12 L475.71 413.75 L483.03 414.40 L490.34 415.07 L497.66 415.75 L504.97 416.45 L512.29 417.17 L519.60 417.91 L526.91 418.67 L534.23 419.43 L541.54 420.22 L548.86 421.02 L556.17 421.83 L563.49 422.65 L570.80 423.48 L578.11 424.32 L585.43 425.17 L592.74 426.03 L600.06 426.89 L607.37 427.76 L614.69 428.63 L622.00 429.50 L629.31 430.37 L636.63 431.24 L643.94 432.11 L651.26 432.97 L658.57 433.83 L665.89 434.68 L673.20 435.52 L680.51 436.35 L687.83 437.17 L695.14 437.98 L702.46 438.78 L709.77 439.57 L717.09 440.33 L724.40 441.09 L731.71 441.83 L739.03 442.55 L746.34 443.25 L753.66 443.93 L760.97 444.60 L768.29 445.25 L775.60 445.88 L782.91 446.49 L790.23 447.08 L797.54 447.65 L804.86 448.21 L812.17 448.74 L819.49 449.26 L826.80 449.75 L834.11 450.23 L841.43 450.69 L848.74 451.13 L856.06 451.56 L863.37 451.96 L870.69 452.35 L878.00 452.73 L885.31 453.09 L892.63 453.43 L899.94 453.76 L907.26 454.07 L914.57 454.37 L921.89 454.65 L929.20 454.93 L936.51 455.19 L943.83 455.43 L951.14 455.67 L958.46 455.89 L965.77 456.11 L973.09 456.31 L980.40 456.50 L987.71 456.69 L995.03 456.86 L1002.34 457.03 L1009.66 457.18 L1016.97 457.33 L1024.29 457.48 L1031.60 457.61 L1038.91 457.74 L1046.23 457.86 L1053.54 457.97 L1060.86 458.08 L1068.17 458.19 L1075.49 458.28 L1082.80 458.38 L1090.11 458.47 L1097.43 458.55 L1104.74 458.63 L1112.06 458.70 L1119.37 458.77 L1126.69 458.84 L1134.00 458.90" fill="none" stroke="#B83854" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="622" cy="417.72" r="7" fill="#394AC3"/>
+<rect x="644" y="346" width="320" height="44" rx="10" fill="#E8ECFF"/>
+<text x="804" y="376" text-anchor="middle" fill="#394AC3" font-size="21" font-weight="600">初始 M = 0：损失 = ln 2 ≈ 0.6931</text>
+<text x="330" y="256" text-anchor="middle" fill="#B83854" font-size="21" font-weight="600">M &lt; 0：相对参考模型，偏向负例</text>
+<text x="900" y="256" text-anchor="middle" fill="#00776B" font-size="21" font-weight="600">M &gt; 0：相对参考模型，偏向正例</text>
+<text x="622" y="552" text-anchor="middle" fill="#162D46" font-size="28" font-weight="600">奖励边际 M</text>
+</svg>

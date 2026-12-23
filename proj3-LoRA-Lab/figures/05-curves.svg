@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="632" viewBox="0 0 1200 632" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="632" rx="20" fill="#F7F9FD"/>
+<rect x="36" y="31" width="80" height="58" rx="14" fill="#394AC3"/>
+<text x="76" y="69.88" text-anchor="middle" fill="white" font-size="32" font-weight="600">05</text>
+<text x="140" y="73.28" text-anchor="start" fill="#162D46" font-size="40" font-weight="700">DPO 训练曲线示意（正常 vs 需排查）</text>
+<path d="M40 144 h48" fill="none" stroke="#00776B" stroke-width="6" stroke-linecap="round"/>
+<text x="102" y="152" text-anchor="start" fill="#00776B" font-size="23" font-weight="600">正常趋势（右图：正例）</text>
+<path d="M412 144 h48" fill="none" stroke="#394AC3" stroke-width="6" stroke-linecap="round"/>
+<text x="474" y="152" text-anchor="start" fill="#394AC3" font-size="23" font-weight="600">负例对数概率（仅右图）</text>
+<path d="M776 144 h48" fill="none" stroke="#B83854" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 10"/>
+<text x="838" y="152" text-anchor="start" fill="#B83854" font-size="23" font-weight="600">需排查（过拟合 / 正例同降）</text>
+<rect x="30" y="196" width="370" height="404" rx="18" fill="white" stroke="#D5DFEC" stroke-width="2"/>
+<text x="215" y="244" text-anchor="middle" fill="#162D46" font-size="28" font-weight="600">偏好准确率</text>
+<text x="215" y="274" text-anchor="middle" fill="#41566C" font-size="18" font-weight="500">绿：稳步上升 · 红：过早冲顶 100%</text>
+<path d="M65 304 V508 h309" fill="none" stroke="#41566C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="215" y="556" text-anchor="middle" fill="#41566C" font-size="24" font-weight="600">训练步数</text>
+<path d="M68 480 Q150 420 220 398 T367 374" fill="none" stroke="#00776B" stroke-width="6" stroke-linecap="round"/>
+<path d="M68 480 Q95 340 165 326 T367 320" fill="none" stroke="#B83854" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 10"/>
+<rect x="415" y="196" width="370" height="404" rx="18" fill="white" stroke="#D5DFEC" stroke-width="2"/>
+<text x="600" y="244" text-anchor="middle" fill="#162D46" font-size="28" font-weight="600">奖励边际 M</text>
+<text x="600" y="274" text-anchor="middle" fill="#41566C" font-size="18" font-weight="500">绿：平稳拉开 · 红：持续暴涨失控</text>
+<path d="M450 304 V508 h309" fill="none" stroke="#41566C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="600" y="556" text-anchor="middle" fill="#41566C" font-size="24" font-weight="600">训练步数</text>
+<path d="M453 494 Q540 442 620 422 T752 404" fill="none" stroke="#00776B" stroke-width="6" stroke-linecap="round"/>
+<path d="M453 494 L752 320" fill="none" stroke="#B83854" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 10"/>
+<rect x="800" y="196" width="370" height="404" rx="18" fill="white" stroke="#D5DFEC" stroke-width="2"/>
+<text x="985" y="244" text-anchor="middle" fill="#162D46" font-size="28" font-weight="600">回答对数概率</text>
+<text x="985" y="274" text-anchor="middle" fill="#41566C" font-size="18" font-weight="500">绿：正例稳住 · 蓝：负例降 · 红：正例同降</text>
+<path d="M835 304 V508 h309" fill="none" stroke="#41566C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="985" y="556" text-anchor="middle" fill="#41566C" font-size="24" font-weight="600">训练步数</text>
+<path d="M838 358 Q940 342 1137 332" fill="none" stroke="#00776B" stroke-width="6" stroke-linecap="round"/>
+<path d="M838 358 Q940 404 1137 444" fill="none" stroke="#B83854" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 10"/>
+<path d="M838 358 Q940 434 1137 486" fill="none" stroke="#394AC3" stroke-width="6" stroke-linecap="round"/>
+<text x="1132" y="324" text-anchor="end" fill="#00776B" font-size="17" font-weight="600">正例(正常)</text>
+<text x="1132" y="434" text-anchor="end" fill="#B83854" font-size="17" font-weight="600">正例(同降)</text>
+<text x="1132" y="476" text-anchor="end" fill="#394AC3" font-size="17" font-weight="600">负例</text>
+</svg>

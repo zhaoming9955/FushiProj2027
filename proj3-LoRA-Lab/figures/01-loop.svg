@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="518" viewBox="0 0 1200 518" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><defs><marker id="arr" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#41566C"/></marker></defs>
+<rect x="0" y="0" width="1200" height="518" rx="20" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<rect x="36" y="31" width="80" height="58" rx="14" fill="#394AC3" stroke="none" stroke-width="2"/>
+<text x="76" y="69.88" text-anchor="middle" fill="white" font-size="32" font-weight="600">01</text>
+<text x="140" y="73.28" text-anchor="start" fill="#162D46" font-size="42" font-weight="700">工具调用循环</text>
+<rect x="40" y="212" width="252" height="92" rx="16" fill="#E9EFF6" stroke="none" stroke-width="2"/>
+<text x="166" y="268.2" text-anchor="middle" fill="#162D46" font-size="30" font-weight="600">用户请求与工具</text>
+<rect x="380" y="212" width="286" height="92" rx="16" fill="#394AC3" stroke="none" stroke-width="2"/>
+<text x="523" y="268.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">Qwen3-0.6B</text>
+<rect x="808" y="115" width="344" height="80" rx="16" fill="#D8F4ED" stroke="none" stroke-width="2"/>
+<text x="980" y="165.2" text-anchor="middle" fill="#00776B" font-size="30" font-weight="600">输出工具调用</text>
+<rect x="808" y="314" width="344" height="80" rx="16" fill="#D8F4ED" stroke="none" stroke-width="2"/>
+<text x="980" y="364.2" text-anchor="middle" fill="#00776B" font-size="30" font-weight="600">程序核对调用</text>
+<rect x="380" y="397" width="286" height="80" rx="16" fill="#D8F4ED" stroke="none" stroke-width="2"/>
+<text x="523" y="447.2" text-anchor="middle" fill="#00776B" font-size="30" font-weight="600">回填模拟结果</text>
+<rect x="380" y="108" width="286" height="64" rx="16" fill="#E9EFF6" stroke="none" stroke-width="2"/>
+<text x="523" y="150.2" text-anchor="middle" fill="#162D46" font-size="30" font-weight="600">最终答复</text>
+<path d="M292 258 H368" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#arr)"/>
+<path d="M523 212 V181" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#arr)"/>
+<path d="M666 258 H731 V155 H797" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#arr)"/>
+<path d="M980 195 V303" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#arr)"/>
+<path d="M980 394 V437 H678" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#arr)"/>
+<path d="M523 397 V315" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"  marker-end="url(#arr)"/>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="520" rx="20" fill="#F7F9FD"/>
+<rect x="36" y="31" width="80" height="58" rx="14" fill="#394AC3"/>
+<text x="76" y="69.88" text-anchor="middle" fill="white" font-size="32" font-weight="600">03</text>
+<text x="140" y="73.28" text-anchor="start" fill="#162D46" font-size="40" font-weight="700">SFT 多轮拆分与损失掩码（labels = -100）</text>
+<rect x="29" y="118" width="156" height="106" rx="14" fill="#E9EFF6"/>
+<text x="107" y="160" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">系统与工具</text>
+<text x="107" y="200" text-anchor="middle" fill="#41566C" font-size="23" font-weight="500">屏蔽 (-100)</text>
+<rect x="193" y="118" width="156" height="106" rx="14" fill="#E9EFF6"/>
+<text x="271" y="160" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">用户请求</text>
+<text x="271" y="200" text-anchor="middle" fill="#41566C" font-size="23" font-weight="500">屏蔽 (-100)</text>
+<rect x="357" y="118" width="156" height="106" rx="14" fill="#D8F4ED"/>
+<text x="435" y="160" text-anchor="middle" fill="#00776B" font-size="26" font-weight="600">查联系人</text>
+<text x="435" y="200" text-anchor="middle" fill="#00776B" font-size="23" font-weight="600">目标 1</text>
+<rect x="521" y="118" width="156" height="106" rx="14" fill="#E9EFF6"/>
+<text x="599" y="160" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">查询回执</text>
+<text x="599" y="200" text-anchor="middle" fill="#41566C" font-size="23" font-weight="500">屏蔽 (-100)</text>
+<rect x="685" y="118" width="156" height="106" rx="14" fill="#D8F4ED"/>
+<text x="763" y="160" text-anchor="middle" fill="#00776B" font-size="26" font-weight="600">发邮件</text>
+<text x="763" y="200" text-anchor="middle" fill="#00776B" font-size="23" font-weight="600">目标 2</text>
+<rect x="849" y="118" width="156" height="106" rx="14" fill="#E9EFF6"/>
+<text x="927" y="160" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">发送回执</text>
+<text x="927" y="200" text-anchor="middle" fill="#41566C" font-size="23" font-weight="500">屏蔽 (-100)</text>
+<rect x="1013" y="118" width="156" height="106" rx="14" fill="#D8F4ED"/>
+<text x="1091" y="160" text-anchor="middle" fill="#00776B" font-size="26" font-weight="600">最终答复</text>
+<text x="1091" y="200" text-anchor="middle" fill="#00776B" font-size="23" font-weight="600">目标 3</text>
+<path d="M36 256 H1164" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="36" y="294" text-anchor="start" fill="#162D46" font-size="24" font-weight="600">代码按助手回合逐轮独立渲染，1 条三轮对话拆成 3 条样本（同批右侧补齐同样填 -100）：</text>
+<text x="36" y="348" text-anchor="start" fill="#162D46" font-size="24" font-weight="600">样本 1</text>
+<rect x="130" y="316" width="460" height="48" rx="10" fill="#E9EFF6"/>
+<text x="360" y="348" text-anchor="middle" fill="#41566C" font-size="22" font-weight="600">历史前缀 608 (-100)</text>
+<rect x="598" y="316" width="230" height="48" rx="10" fill="#D8F4ED"/>
+<text x="713" y="348" text-anchor="middle" fill="#00776B" font-size="22" font-weight="600">查联系人 + EOS (27)</text>
+<rect x="836" y="316" width="328" height="48" rx="10" fill="#F0F3F8" stroke="#D5DFEC" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1000" y="348" text-anchor="middle" fill="#6E8196" font-size="21" font-weight="500">右侧补齐 111 (-100)</text>
+<text x="36" y="414" text-anchor="start" fill="#162D46" font-size="24" font-weight="600">样本 2</text>
+<rect x="130" y="382" width="620" height="48" rx="10" fill="#E9EFF6"/>
+<text x="440" y="414" text-anchor="middle" fill="#41566C" font-size="22" font-weight="600">前缀 + 查联系人 + 查询回执 674 (-100)</text>
+<rect x="758" y="382" width="254" height="48" rx="10" fill="#D8F4ED"/>
+<text x="885" y="414" text-anchor="middle" fill="#00776B" font-size="22" font-weight="600">发邮件 + EOS (43)</text>
+<rect x="1020" y="382" width="144" height="48" rx="10" fill="#F0F3F8" stroke="#D5DFEC" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1092" y="414" text-anchor="middle" fill="#6E8196" font-size="20" font-weight="500">补齐 29</text>
+<text x="36" y="480" text-anchor="start" fill="#162D46" font-size="24" font-weight="600">样本 3</text>
+<rect x="130" y="448" width="806" height="48" rx="10" fill="#E9EFF6"/>
+<text x="533" y="480" text-anchor="middle" fill="#41566C" font-size="22" font-weight="600">前两轮全部历史 + 发送回执 735 (-100)</text>
+<rect x="944" y="448" width="220" height="48" rx="10" fill="#D8F4ED"/>
+<text x="1054" y="480" text-anchor="middle" fill="#00776B" font-size="22" font-weight="600">最终答复 + EOS (11)</text>
+</svg>

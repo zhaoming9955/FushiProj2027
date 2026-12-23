@@ -1,0 +1,2 @@
+{"id": "mine-1", "kind": "call", "prompt": "请用摄氏度分别查宁波、合肥的天气。", "steps": [{"calls": [{"name": "get_weather", "arguments": {"city": "宁波", "unit": "celsius"}}, {"name": "get_weather", "arguments": {"city": "合肥", "unit": "celsius"}}], "returns": []}], "answers": []}
+{"id": "mine-2", "kind": "ask", "prompt": "寄信给孙洁，标题“问候”，正文“最近好吗？”", "steps": [], "answers": ["孙洁的邮箱是什么？或者请告诉我所在部门。"]}

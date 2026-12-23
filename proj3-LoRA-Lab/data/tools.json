@@ -1,0 +1,130 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_weather",
+      "description": "查询城市天气，摄氏或华氏。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "celsius",
+              "fahrenheit"
+            ]
+          }
+        },
+        "required": [
+          "city",
+          "unit"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "convert_currency",
+      "description": "用货币代码换算正数金额。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "from_currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "CNY",
+              "EUR",
+              "JPY"
+            ]
+          },
+          "to_currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "CNY",
+              "EUR",
+              "JPY"
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "from_currency",
+          "to_currency"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_contacts",
+      "description": "按姓名和部门查邮箱。工程、设计、研发、运营对应 engineering、design、research、operations。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "department": {
+            "type": "string",
+            "enum": [
+              "engineering",
+              "design",
+              "research",
+              "operations"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "department"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "send_email",
+      "description": "模拟发送。仅限用户要求发送且指定主题、正文，邮箱须由用户提供或由唯一匹配的查询结果给出。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to_email": {
+            "type": "string",
+            "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "body": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "to_email",
+          "subject",
+          "body"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

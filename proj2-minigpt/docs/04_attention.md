@@ -49,7 +49,7 @@ $$\begin{bmatrix} x_1' \\ x_2' \end{bmatrix} = \begin{bmatrix} x_1 \cos(m\theta_
 ### 2. `CausalSelfAttention.__init__`：显式四投影 + `register_buffer`
 * **为什么不用融合的 `Linear(C, 3*C)` 而显式写 `q_proj`、`k_proj`、`v_proj`、`o_proj`？**
   1. 数学上完全等价，但初学者不用费力阅读 `.split(C, dim=2)` 的切片技巧；
-  2. **无缝衔接 Proj 3**：当你用 PEFT 给 `Qwen2.5` 配置 LoRA 时，`target_modules=["q_proj", "k_proj", "v_proj", "o_proj"]` 对应的正是你今天亲手写下的这四个线性层！
+  2. [Proj 3 的 LoRA 配置](../../proj3-LoRA-Lab/chapters/05-sft.md)沿用这四个名字。`--target attn` 只给四个注意力投影挂适配器，默认的 `--target all` 还包括 Qwen3 的三个前馈投影。
 * **为什么用 `register_buffer("causal_mask", ...)` 而不是普通属性 `self.causal_mask = ...`？**
   * 如果写成普通 Python 属性，执行 `model.to("cuda")` 时该掩码仍留在 CPU 上，前向计算立刻报设备不匹配错误；
   * 如果写成 `nn.Parameter`，优化器又会错误地给它算梯度并改写掩码；

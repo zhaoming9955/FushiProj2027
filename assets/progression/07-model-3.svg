@@ -1,0 +1,55 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="416" viewBox="0 0 1000 416" role="img" aria-labelledby="title">
+<title id="title">Qwen3 工具调用。先查联系人，收到邮箱再请求发信，最后读取发送回执。</title>
+<style>
+text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: no-preference){
+  #still:not(:target) .flow {animation:pass 8s ease-in-out infinite;stroke-dasharray:17 110;stroke-dashoffset:18}
+  #still:not(:target) .back {animation-delay:1.8s}
+  #still:not(:target) .send {animation-delay:3.6s}
+  #still:not(:target) .done {animation-delay:5.4s}
+  #still:not(:target) .focus {animation:light 8s ease-in-out infinite}
+  #still:not(:target) .mail {animation-delay:3.6s}
+}
+@keyframes pass{0%{stroke-dashoffset:18}22%,100%{stroke-dashoffset:-104}}
+@keyframes light{0%,10%,40%,100%{opacity:0}16%,31%{opacity:1}}
+</style>
+<rect width="1000" height="416" rx="25" fill="#f5f9ff"/>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path stroke="#9eb8ed" stroke-width="8" d="M328 148C443 148 401 77 582 77M328 226C443 226 415 277 582 277"/>
+  <path stroke="#efb18f" stroke-width="8" d="M598 139C450 139 477 188 346 188M598 338C424 338 453 266 346 266"/>
+  <g stroke-width="14">
+    <path class="flow" pathLength="100" d="M328 148C443 148 401 77 582 77" stroke="#305ccc"/>
+    <path class="flow back" pathLength="100" d="M598 139C450 139 477 188 346 188" stroke="#bf480e"/>
+    <path class="flow send" pathLength="100" d="M328 226C443 226 415 277 582 277" stroke="#305ccc"/>
+    <path class="flow done" pathLength="100" d="M598 338C424 338 453 266 346 266" stroke="#bf480e"/>
+  </g>
+</g>
+<path d="M576 61l25 16-25 16M576 261l25 16-25 16" fill="#305ccc"/>
+<path d="M350 172l-25 16 25 16M350 250l-25 16 25 16" fill="#bf480e"/>
+<g text-anchor="middle" fill="white">
+  <rect x="52" y="89" width="256" height="154" rx="32" fill="#305ccc"/>
+  <path d="M97 133h167" stroke="white" stroke-width="16" stroke-linecap="round" stroke-dasharray="1 40"/>
+  <text x="180" y="207" font-size="58">Qwen3</text>
+  <rect x="52" y="255" width="256" height="72" rx="25" fill="#bf480e"/>
+  <text x="180" y="308" font-size="48">LoRA</text>
+</g>
+<g stroke="#dce8ff" stroke-width="4" fill="white">
+  <rect x="619" y="34" width="339" height="146" rx="33"/>
+  <rect x="619" y="236" width="339" height="146" rx="33"/>
+</g>
+<g stroke="#305ccc" stroke-width="6" fill="none">
+  <rect class="focus" x="619" y="34" width="339" height="146" rx="33"/>
+  <rect class="focus mail" x="619" y="236" width="339" height="146" rx="33"/>
+</g>
+<g fill="#305ccc">
+  <rect x="650" y="64" width="81" height="86" rx="17"/>
+  <circle cx="691" cy="92" r="14" fill="white"/>
+  <path d="M665 134a26 21 0 0 1 52 0" fill="white"/>
+  <rect x="649" y="276" width="86" height="67" rx="13"/>
+  <path d="M654 285l38 30 38-30" fill="none" stroke="white" stroke-width="7" stroke-linejoin="round"/>
+</g>
+<g text-anchor="middle" fill="#1d3557" font-size="44">
+  <text x="845" y="123">查联系人</text>
+  <text x="845" y="325">发邮件</text>
+</g>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="736" viewBox="0 0 1200 736" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><defs><marker id="arr" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#41566C"/></marker></defs>
+<rect x="0" y="0" width="1200" height="736" rx="20" fill="#F7F9FD" stroke="none" stroke-width="2"/>
+<rect x="36" y="31" width="80" height="58" rx="14" fill="#394AC3" stroke="none" stroke-width="2"/>
+<text x="76" y="69.88" text-anchor="middle" fill="white" font-size="32" font-weight="600">02</text>
+<text x="140" y="73.28" text-anchor="start" fill="#162D46" font-size="42" font-weight="700">LoRA 低秩分解与三档挂载范围</text>
+<rect x="40" y="220" width="102" height="80" rx="16" fill="#E9EFF6" stroke="none" stroke-width="2"/>
+<text x="91" y="270.2" text-anchor="middle" fill="#162D46" font-size="30" font-weight="600">x</text>
+<rect x="357" y="121" width="330" height="80" rx="16" fill="#E9EFF6" stroke="none" stroke-width="2"/>
+<text x="522" y="171.2" text-anchor="middle" fill="#162D46" font-size="28" font-weight="600">冻结权重 W₀ (d×k)</text>
+<rect x="215" y="310" width="206" height="94" rx="16" fill="#E8ECFF" stroke="none" stroke-width="2"/>
+<text x="318" y="351" text-anchor="middle" fill="#394AC3" font-size="28" font-weight="600">矩阵 A (r×k)</text>
+<text x="318" y="384" text-anchor="middle" fill="#41566C" font-size="20" font-weight="500">训练时先做 Dropout</text>
+<rect x="466" y="310" width="206" height="94" rx="16" fill="#E8ECFF" stroke="none" stroke-width="2"/>
+<text x="569" y="351" text-anchor="middle" fill="#394AC3" font-size="28" font-weight="600">矩阵 B (d×r)</text>
+<text x="569" y="384" text-anchor="middle" fill="#41566C" font-size="20" font-weight="500">初始全为 0</text>
+<rect x="717" y="310" width="153" height="94" rx="16" fill="#E8ECFF" stroke="none" stroke-width="2"/>
+<text x="793.5" y="353" text-anchor="middle" fill="#394AC3" font-size="28" font-weight="600">α / r</text>
+<text x="793.5" y="384" text-anchor="middle" fill="#41566C" font-size="20" font-weight="500">缩放系数</text>
+<circle cx="960" cy="260" r="36" fill="#00776B"/>
+<text x="960" y="272.28" text-anchor="middle" fill="white" font-size="42" font-weight="600">+</text>
+<rect x="1060" y="220" width="100" height="80" rx="16" fill="#D8F4ED" stroke="none" stroke-width="2"/>
+<text x="1110" y="270.2" text-anchor="middle" fill="#00776B" font-size="30" font-weight="600">h</text>
+<path d="M142 260 H178 V161 H345" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M178 260 V357 H204" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M421 357 H455" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M672 357 H706" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M687 161 H960 V213" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M870 357 H960 V307" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M996 260 H1048" fill="none" stroke="#41566C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="340" y="466" text-anchor="middle" fill="#41566C" font-size="28" font-weight="600">q</text>
+<text x="466" y="466" text-anchor="middle" fill="#41566C" font-size="28" font-weight="600">k</text>
+<text x="592" y="466" text-anchor="middle" fill="#41566C" font-size="28" font-weight="600">v</text>
+<text x="718" y="466" text-anchor="middle" fill="#41566C" font-size="28" font-weight="600">o</text>
+<text x="844" y="466" text-anchor="middle" fill="#41566C" font-size="28" font-weight="600">gate</text>
+<text x="970" y="466" text-anchor="middle" fill="#41566C" font-size="28" font-weight="600">up</text>
+<text x="1096" y="466" text-anchor="middle" fill="#41566C" font-size="28" font-weight="600">down</text>
+<text x="40" y="534" text-anchor="start" fill="#162D46" font-size="26" font-weight="600">仅 q、v (qv)</text>
+<rect x="283" y="496" width="114" height="58" rx="12" fill="#E8ECFF"/>
+<text x="340" y="534" text-anchor="middle" fill="#394AC3" font-size="26" font-weight="600">挂载</text>
+<rect x="409" y="496" width="114" height="58" rx="12" fill="#E9EFF6"/>
+<text x="466" y="534" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">—</text>
+<rect x="535" y="496" width="114" height="58" rx="12" fill="#E8ECFF"/>
+<text x="592" y="534" text-anchor="middle" fill="#394AC3" font-size="26" font-weight="600">挂载</text>
+<rect x="661" y="496" width="114" height="58" rx="12" fill="#E9EFF6"/>
+<text x="718" y="534" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">—</text>
+<rect x="787" y="496" width="114" height="58" rx="12" fill="#E9EFF6"/>
+<text x="844" y="534" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">—</text>
+<rect x="913" y="496" width="114" height="58" rx="12" fill="#E9EFF6"/>
+<text x="970" y="534" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">—</text>
+<rect x="1039" y="496" width="114" height="58" rx="12" fill="#E9EFF6"/>
+<text x="1096" y="534" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">—</text>
+<text x="40" y="611" text-anchor="start" fill="#162D46" font-size="26" font-weight="600">注意力层 (attn)</text>
+<rect x="283" y="573" width="114" height="58" rx="12" fill="#E8ECFF"/>
+<text x="340" y="611" text-anchor="middle" fill="#394AC3" font-size="26" font-weight="600">挂载</text>
+<rect x="409" y="573" width="114" height="58" rx="12" fill="#E8ECFF"/>
+<text x="466" y="611" text-anchor="middle" fill="#394AC3" font-size="26" font-weight="600">挂载</text>
+<rect x="535" y="573" width="114" height="58" rx="12" fill="#E8ECFF"/>
+<text x="592" y="611" text-anchor="middle" fill="#394AC3" font-size="26" font-weight="600">挂载</text>
+<rect x="661" y="573" width="114" height="58" rx="12" fill="#E8ECFF"/>
+<text x="718" y="611" text-anchor="middle" fill="#394AC3" font-size="26" font-weight="600">挂载</text>
+<rect x="787" y="573" width="114" height="58" rx="12" fill="#E9EFF6"/>
+<text x="844" y="611" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">—</text>
+<rect x="913" y="573" width="114" height="58" rx="12" fill="#E9EFF6"/>
+<text x="970" y="611" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">—</text>
+<rect x="1039" y="573" width="114" height="58" rx="12" fill="#E9EFF6"/>
+<text x="1096" y="611" text-anchor="middle" fill="#41566C" font-size="26" font-weight="600">—</text>
+<text x="40" y="688" text-anchor="start" fill="#162D46" font-size="26" font-weight="600">全部线性层 (all)</text>
+<rect x="283" y="650" width="114" height="58" rx="12" fill="#D8F4ED"/>
+<text x="340" y="688" text-anchor="middle" fill="#00776B" font-size="26" font-weight="600">挂载</text>
+<rect x="409" y="650" width="114" height="58" rx="12" fill="#D8F4ED"/>
+<text x="466" y="688" text-anchor="middle" fill="#00776B" font-size="26" font-weight="600">挂载</text>
+<rect x="535" y="650" width="114" height="58" rx="12" fill="#D8F4ED"/>
+<text x="592" y="688" text-anchor="middle" fill="#00776B" font-size="26" font-weight="600">挂载</text>
+<rect x="661" y="650" width="114" height="58" rx="12" fill="#D8F4ED"/>
+<text x="718" y="688" text-anchor="middle" fill="#00776B" font-size="26" font-weight="600">挂载</text>
+<rect x="787" y="650" width="114" height="58" rx="12" fill="#D8F4ED"/>
+<text x="844" y="688" text-anchor="middle" fill="#00776B" font-size="26" font-weight="600">挂载</text>
+<rect x="913" y="650" width="114" height="58" rx="12" fill="#D8F4ED"/>
+<text x="970" y="688" text-anchor="middle" fill="#00776B" font-size="26" font-weight="600">挂载</text>
+<rect x="1039" y="650" width="114" height="58" rx="12" fill="#D8F4ED"/>
+<text x="1096" y="688" text-anchor="middle" fill="#00776B" font-size="26" font-weight="600">挂载</text>
+</svg>

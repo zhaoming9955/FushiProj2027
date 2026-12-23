@@ -74,4 +74,4 @@ $$\operatorname{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \
 ---
 
 ## 三、设计思考与延伸
-注意表中 Attention 参数量（`1.57M`，每层 $4 d^2$）恰好是 MLP 参数量（`3.15M`，每层 $8 d^2$）的 **1/2**——整个 Transformer 主体里，**三分之二的参数都在 MLP 中**！这也是为什么在 **Proj 3 的 LoRA 微调**中，只微调 Attention 的 `q_proj`/`v_proj` 虽然最省显存，但在知识密集型任务（如 408 错题解析）上把 MLP 投影层一并纳入 `target_modules` 往往能获得更高收益。
+六层合计，注意力投影约 157 万个参数，MLP 投影约 315 万个。后者占投影参数的三分之二。[Proj 3](../../proj3-LoRA-Lab/chapters/05-sft.md) 换用 Qwen3，前馈网络有 `gate_proj`、`up_proj` 和 `down_proj` 三个投影。对照 `--target attn` 和 `--target all`，试着列出后一种配置多训练了哪些适配器。

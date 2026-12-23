@@ -138,6 +138,8 @@ python demo.py
 
 [训练日志](checkpoints/sft/metrics.json) · [评测明细](checkpoints/sft/evaluation.json) · [首轮失败与复盘](docs/11_evaluate_sft.md) · [标签与优化器单测](tests/test_sft.py)
 
+**下一步 · [从回答问题到调用工具](../proj3-LoRA-Lab/)**　Rose 的名字就在故事里。下一次，用户只给了收件人的姓名和部门。你会让 Qwen3 先查邮箱，再根据回执填写发信参数。手边没有显卡也能回放这段对话。
+
 ---
 
 ## 准备数据
@@ -213,7 +215,7 @@ python demo.py
 3. **开关缓存，生成的词元逐个相同。** 生成 220 个词元时，CPU 和 RTX 5060 的加速比分别为 `3.71×` 和 `1.13×`。表中比较了生成耗时和输出序列，无法据此判断每一步的浮点计算是否完全相同。
    [增量解码讲义](docs/07_generate.md)里可以看到，生成下一个词元时，模型只需为新位置计算键和值，前文的部分可以复用。
 
-4. **六层中的投影参数合计约 472 万个。** 注意力的 `q_proj`、`k_proj`、`v_proj`、`o_proj` 共约 157 万个参数，MLP 的 `fc_up` 和 `fc_down` 共约 315 万个。Proj 3 计划在开源模型的投影层上练习 LoRA 微调。
+4. **六层中的投影参数合计约 472 万个。** 注意力的 `q_proj`、`k_proj`、`v_proj`、`o_proj` 共约 157 万个参数，MLP 的 `fc_up` 和 `fc_down` 共约 315 万个。在 [Proj 3 的 LoRA 实验](../proj3-LoRA-Lab/chapters/05-sft.md)里，你会在 Qwen3 中认出这四个注意力投影，给它们加上可训练的小矩阵。
 
 ---
 

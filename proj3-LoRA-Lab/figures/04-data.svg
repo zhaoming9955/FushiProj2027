@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="692" viewBox="0 0 1200 692" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1200" height="692" rx="20" fill="#F7F9FD"/>
+<rect x="36" y="31" width="80" height="58" rx="14" fill="#394AC3"/>
+<text x="76" y="69.88" text-anchor="middle" fill="white" font-size="32" font-weight="600">04</text>
+<text x="140" y="73.28" text-anchor="start" fill="#162D46" font-size="40" font-weight="700">扩充训练数据分配示意（目标规模）</text>
+<text x="44" y="161.88" text-anchor="start" fill="#162D46" font-size="32" font-weight="600">SFT 样本</text>
+<text x="1154" y="161.88" text-anchor="end" fill="#394AC3" font-size="32" font-weight="600">2,000 条</text>
+<rect x="44" y="198" width="385.2" height="77" rx="10" fill="#394AC3"/>
+<text x="236.6" y="246.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">35%</text>
+<rect x="433.2" y="198" width="274" height="77" rx="10" fill="#00786B"/>
+<text x="570.2" y="246.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">25%</text>
+<rect x="711.2" y="198" width="162.8" height="77" rx="10" fill="#12669C"/>
+<text x="792.6" y="246.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">15%</text>
+<rect x="878" y="198" width="162.8" height="77" rx="10" fill="#9B580D"/>
+<text x="959.4" y="246.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">15%</text>
+<rect x="1044.8" y="198" width="107.2" height="77" rx="10" fill="#8C3D7A"/>
+<text x="1098.4" y="246.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">10%</text>
+<circle cx="56" cy="327" r="11" fill="#394AC3"/>
+<text x="78" y="336.52" text-anchor="start" fill="#162D46" font-size="28" font-weight="600">单工具 700</text>
+<circle cx="302" cy="327" r="11" fill="#00786B"/>
+<text x="324" y="336.52" text-anchor="start" fill="#162D46" font-size="28" font-weight="600">多轮 500</text>
+<circle cx="510" cy="327" r="11" fill="#12669C"/>
+<text x="532" y="336.52" text-anchor="start" fill="#162D46" font-size="28" font-weight="600">并行 300</text>
+<circle cx="719" cy="327" r="11" fill="#9B580D"/>
+<text x="741" y="336.52" text-anchor="start" fill="#162D46" font-size="28" font-weight="600">追问 300</text>
+<circle cx="925" cy="327" r="11" fill="#8C3D7A"/>
+<text x="947" y="336.52" text-anchor="start" fill="#162D46" font-size="28" font-weight="600">知识问答 200</text>
+<path d="M44 382 H1156" fill="none" stroke="#D5DFEC" stroke-width="2"/>
+<text x="44" y="443.88" text-anchor="start" fill="#162D46" font-size="32" font-weight="600">DPO 偏好对</text>
+<text x="1154" y="443.88" text-anchor="end" fill="#00776B" font-size="32" font-weight="600">800 对</text>
+<rect x="44" y="476" width="774.4" height="77" rx="10" fill="#394AC3"/>
+<text x="431.2" y="524.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">70%</text>
+<rect x="822.4" y="476" width="329.6" height="77" rx="10" fill="#00786B"/>
+<text x="987.2" y="524.2" text-anchor="middle" fill="white" font-size="30" font-weight="600">30%</text>
+<text x="432" y="605.2" text-anchor="middle" fill="#394AC3" font-size="30" font-weight="600">SFT 模型采样 560 对</text>
+<text x="987" y="605.2" text-anchor="middle" fill="#00776B" font-size="30" font-weight="600">规则扰动 240 对</text>
+<text x="600" y="662" text-anchor="middle" fill="#41566C" font-size="21" font-weight="500">注：本项目随附的是 32 条 SFT + 16 对 DPO 精简样例，本图为扩充正式数据集时的参考配比。</text>
+</svg>

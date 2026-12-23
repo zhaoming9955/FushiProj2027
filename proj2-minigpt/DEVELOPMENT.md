@@ -108,4 +108,4 @@ proj2-minigpt/
 2. **因果零泄漏检验**：为什么“训练 Loss 降得飞快”有时反而是灾难信号？说出两种不靠肉眼看代码就能自动化抓出未来信息泄漏的测试方法。
 3. **架构取舍**：解释 Pre-LN 与 Post-LN 的梯度流差异，以及 `Modern GPT` 用 RoPE + RMSNorm 替代绝对位置编码 + LayerNorm 后带来了哪些收益。
 4. **KV Cache 账本**：假设把 `batch_size=1, block_size=256, n_layer=6, n_head=4, head_dim=64` 的 `bf16` KV Cache 完整存满，手算它占用了多少 KB 显存？如果换成 7B 模型、上下文长度 32K，显存会涨到多少？
-5. **衔接 Proj 3（LoRA 微调与显存精算）**：本项目里你已经手写了 `q_proj`、`k_proj`、`v_proj`、`o_proj`、`fc_up`、`fc_down` 并看到 17.6M 模型在单卡上的实测显存。进入 **Proj 3** 微调 `Qwen2.5-7B`（参数量扩大约 400 倍）时，全参训练的权重 + 梯度 + AdamW 状态显存为什么会直接撑爆单张 24G 显卡？LoRA 又是怎样只往这些投影矩阵旁挂接低秩适配器 $W_0 + \frac{\alpha}{r}BA$ 来省下绝大部分显存的？
+5. **[接着做 Proj 3 的工具调用实验](../proj3-LoRA-Lab/)**。在 miniGPT 里，你用掩码选出要预测的答案。给 Qwen3-0.6B 训练时，先把一段邮件对话拆成查联系人、请求发信、报告结果三个目标。再看 [LoRA 的挂载位置](../proj3-LoRA-Lab/chapters/05-sft.md)，对照全参数 SFT，找出哪些参数参与更新。
