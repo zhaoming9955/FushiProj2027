@@ -97,15 +97,7 @@ with urllib.request.urlopen(req, timeout=60) as resp:
 
 ## 7. `unittest` 内置测试与 `mock.patch`
 
-本项目所有测试都用 Python 自带的 `unittest`：
-
-```powershell
-# 运行单个测试文件
-python -m unittest tests/test_agent.py -v
-
-# 运行全部测试
-python -m unittest discover -s tests -v
-```
+在 VS Code 的[测试视图](README.md#在编辑器里运行测试)中，展开 `tests`，点击文件名旁的三角可运行该文件中的用例。要运行全部用例，点击测试视图顶部的“运行所有测试”。
 
 第 03 课会用到 `unittest.mock.patch("urllib.request.urlopen", ...)`，用来在不连真网的情况下模拟服务端返回 SSE 流或 503 错误。
 

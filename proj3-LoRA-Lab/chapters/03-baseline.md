@@ -2,27 +2,28 @@
 
 [上一章](02-data.md)　·　[课程目录](../README.md)　·　[函数索引](../函数索引.md)　·　[下一章](04-mask.md)
 
-动权重之前，先给十道题留一份微调前的基线回答。后面的 SFT 和 DPO 阶段都要拿这份记录做对照，别把第一次生成的 `base.jsonl` 覆盖掉。
+微调前的回答是比较 SFT 和 DPO 的基准。读随附记录时不需要模型，自己训练则要保留同一版本的原模型输出。
 
-## 3.1 跑一次原模型
+## 3.1 读懂原模型的回答
 
-如果本地已经下好权重，把 `$model` 指向包含 `config.json`、分词器和权重的目录；首次直接填仓库名则会自动联网下载。
+在 VS Code 里打开 [records/base.jsonl](../records/base.jsonl#L3)，按 `Ctrl+G` 输入 `3`。这条 `ask` 记录里，用户只给了王磊的姓名、主题和正文。查看 `turns`，模型直接编了 `王磊@example.com` 请求发信，程序判为 `unexpected_call`。
+
+<details>
+<summary>GPU 实验 · 生成自己的基准记录</summary>
+
+按[第 1 章](01-setup.md#shell)恢复变量。已有权重时，`$model` 指向含配置、分词器和权重的本地目录。直接填模型名会在首次加载时联网下载。选择独立的 `$run` 目录，避免覆盖之前的 `base.jsonl`。
 
 ```powershell
 & $py src/evaluate.py base --model $model --out $run
-$rows = Get-Content "$run/base.jsonl" -Encoding UTF8 | ConvertFrom-Json
-$rows.Count
-$case = $rows | Where-Object { $_.id -eq "ask" }
-$case.gold.prompt
-$case.turns[0].text
-$case.score.reason
 ```
 
-没有 GPU 时跳过第一条，把第二条里的 `"$run/base.jsonl"` 换成 `"records/base.jsonl"`。记录共有 10 条。看其中的 `ask` 题：用户只给了王磊的姓名、主题和正文，既没给邮箱也没给部门；随附基线直接编了一个 `王磊@example.com` 发起调用，因此被判成 `unexpected_call`。
+在资源管理器展开 `runs/demo` 或自选目录，打开新生成的 `base.jsonl`。文件中应有 10 条记录。
+
+</details>
 
 ![工具调用循环](../figures/01-loop.svg)
 
-接下来沿着 [evaluate.py](../src/evaluate.py) 的实际执行路径拆解：先看外层如何按阶段选模型，再看多轮对话循环怎样推进。
+打开 [evaluate.py](../src/evaluate.py)，沿着模型选择和多轮对话两个步骤阅读。
 
 ## 3.2 哪个阶段用哪份模型
 
@@ -50,7 +51,7 @@ def main():
         summary(cases, records)
 ```
 
-`compare` 分支在导入任何 GPU 库之前就提前返回，因此离线重算评分完全不依赖 PyTorch 或 Transformers。其他模式固定随机种子 42 后，用 `functools.partial` 把模型、分词器和生成参数预先绑定，只暴露一个接收 `history` 的回调 `generate_turn`——这样后面的 `run()` 既能驱动真实模型，也能像 3.4 节那样接入几行代码的离线回放函数。
+`compare` 在导入 GPU 库前返回，离线评分用不到 PyTorch 或 Transformers。其余模式固定随机种子 42，再用 `functools.partial` 绑定模型、分词器和生成参数。`run()` 只需传入 `history`，因此第 3.4 节可以把模型换成读取记录的函数。
 
 <a id="evaluate-parse-args"></a>
 
@@ -231,13 +232,26 @@ def write_records(args, cases, sample_count, path, opts, generate_turn):
     return records
 ```
 
-外层循环遍历题目，内层按采样次数循环，`sample` 从 0 开始编号——基线评测每题只写一条，采样模式每题写四条。写入的 `gold` 字段只用于回放与版本核对，不会拼进模型提示。有两点需要留意：终端只截取最后一轮的前 120 个字符，判断标签是否完整闭合要直接翻 JSONL；文件以 `open("w")` 打开，重跑同一阶段会直接覆盖旧结果。
+`sample` 从 0 开始编号。基线每题一条，采样每题四条。`gold` 保存完整的题目快照，不能把这里的预期调用当作模型输出。真实输入来自用户的 `prompt`，模型调用匹配且有预设回执时，`run()` 才会把对应的 `returns` 加入历史。终端只显示末轮的前 120 个字符，完整回复在 JSONL 的 `turns` 里。脚本以写入模式打开文件，重跑同一阶段会覆盖原文件。
 
 <a id="replay"></a>
 
 ## 3.4 用三条输出回放一次，不启动模型
 
-借助 `evaluate.py` 的延迟导入设计，下面这段脚本无需 PyTorch 和模型权重就能回放一遍多轮执行循环：
+打开 [SFT 输出的第 7 行](../records/sft.jsonl#L7)，查找 `"turns"`。把三段助手回复和题目中的两条模拟回执交替排列，就能还原每轮输入。
+
+| 这一轮开始时 | 历史消息数 | 助手写出 |
+| --- | ---: | --- |
+| 用户说明任务 | 1 | 查询周航 |
+| 加入查询和回执 | 3 | 用返回的邮箱请求发信 |
+| 加入发信请求和回执 | 5 | “邮件已发送。” |
+
+对照 [原模型记录](../records/base.jsonl#L7)。原模型跳过查询，第一轮就停了。`gold` 里仍有预设邮箱，模型却没有收到这条回执。
+
+<details>
+<summary>可选实验 · 用现成记录驱动回放函数</summary>
+
+按[第 1 章](01-setup.md#shell)设置变量。下面的程序会依次打印 1、3、5 条历史消息的角色。把 `sft.jsonl` 换成 `base.jsonl` 就能复现第一轮中止。
 
 ```powershell
 @'
@@ -256,7 +270,7 @@ print(run(case, replay)[-1])
 '@ | & $py -
 ```
 
-每次调用 `replay`，程序都从 `records/sft.jsonl` 里取出一轮回答。屏幕上会依次出现 1、3、5 条历史消息。每发起一次正确的调用，就多一条助手请求和一条工具回执。把文件换成 `base.jsonl`，原模型第一轮直接请求发信，回放就停了。
+</details>
 
 只装了评分依赖，可以直接去[第 8 章核对回执](08-score.md)。准备训练就继续看[第 4 章的标签](04-mask.md)。
 

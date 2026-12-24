@@ -1,6 +1,8 @@
 # 第 07 课：组装交互式 CLI 与毕业实战
 
-前 6 课的所有核心模块都已经写完并通过单元测试。这一课我们把它们组装成一个完整的命令行工具 `mini_pi/cli.py`，然后用一道“同会话兼容改造题”做综合验收。
+[课程目录](README.md) · [直接做毕业练习](#capstone) · [看离线结果](../README.md#复现六次工具调用)
+
+把前六课写好的模块接到命令行入口 `mini_pi/cli.py`。这次练习里，用户第一轮要求保留旧网址的下划线，第二轮只交代新需求。修改完成后，要用测试证明这两条要求都满足了。
 
 完成后，可以删掉第 01 课的 `lesson1_tool_call.py` 和第 02 课的 `demo_lesson2.py`，以后统一用 `python -m mini_pi.cli` 启动。
 
@@ -262,11 +264,22 @@ if __name__ == "__main__":
 
 ---
 
-## 3. 毕业题：给已有项目改 URL 规则
+<a id="capstone"></a>
+
+## 3. 毕业题 · 给已有项目改 URL 规则
+
+先在成品项目 `proj4-mini-code- agent/` 里运行下面两行。第一行跑旧测试，第二行让两个入口分别处理各自的例子。
+
+```powershell
+python -m unittest discover -s exercises/slugify -v
+python -c "from exercises.slugify.slug import legacy_slug, slugify; print(legacy_slug('Hello World')); print(slugify('Hello   World'))"
+```
+
+旧测试通过，两个输出依次是 `hello_world` 和 `hello---world`。旧测试只管第一个函数。要让第二个函数的问题暴露出来，得为新版规则再写一条测试。
 
 在看参考测试之前，先在 VS Code 中将课程仓库的 [slugify 起始文件夹](../exercises/slugify) **复制**到自己练习项目的 `playground/slugify`。保留原件，方便重做。起始目录里有旧代码、旧接口测试和新版规范，回归测试可以离线运行。
 
-1. 在项目根目录运行 `python -m unittest discover -s playground/slugify -v`，先确认旧接口测试通过。按 `docs_spec.md` 写一个新测试，覆盖连续空格与制表符，记下修改前的失败。
+1. 切回自己的练习项目根目录，运行 `python -m unittest discover -s playground/slugify -v`，先确认旧接口测试通过。按 `docs_spec.md` 写一个新测试，覆盖连续空格与制表符，记下修改前的失败。
 2. 配置真实模型后，用下面的命令打开一场新会话。先告诉 Agent “后续改造必须保留 `legacy_slug` 的下划线行为”，下一轮仅说“按工作区规范修复新版 URL，并运行测试”。把如何定位文件和修复实现留给 Agent。
 3. 用 `/context` 查看消息，历史足够长时用 `/compact` 压缩，再用 `/context` 查看历史摘要。如果返回“当前历史较短”，继续让 Agent 核对规范和测试，积累更多批次后再试。最后自己再运行一次第 1 步的测试命令。
 
@@ -277,6 +290,8 @@ python -m mini_pi.cli --model YOUR_MODEL --cwd ./playground/slugify --budget 120
 交作业时附三份证据：新版测试在修改前的失败输出、新旧测试在修改后同时通过的输出，以及压缩后仍能看到旧入口约束的摘要片段。若模型漏掉约束，记录实际摘要并说明漏了什么。暂时没有模型服务时，可以独立完成代码和测试，用下一节的离线用例观察压缩；在作业中标明哪一步用的是脚本模型。
 
 ## 4. 用脚本模型做可重复的回归测试
+
+只读成品时，在 `proj4-mini-code- agent/` 里运行 `python -m unittest discover -s tests -p "test_e2e.py" -v`。它会单独搭建临时目录，不会修改你刚才的练习。输出中的 `Ran 1 test` 指下面这一个完整场景。场景内先跑一项失败的新测试，修复后再跑新旧两项，子进程输出交给脚本检查。
 
 下面的 `ScriptedCapstoneLLM` 预先给出工具调用顺序和摘要。读写文件、执行测试和保存会话都在临时目录中真实发生。这个用例用于检查组件接线；上一节的自由作答另外考察真实模型能否选对工具、学员能否判断任务是否完成。
 

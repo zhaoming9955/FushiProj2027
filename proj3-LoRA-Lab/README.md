@@ -2,48 +2,37 @@
 
 [课程首页](../README.md) · [上一个项目 · miniGPT](../proj2-minigpt/README.md#全参数-sft-阅读问答实验) · [九章讲义](#九章实操) · [函数索引](函数索引.md) · [验证记录](验证记录.md)
 
-Proj 2 里，问谁去了公园，miniGPT 能从故事里找到 Rose。这次用户只写了收件人的姓名和部门，模型要先查通讯录，才知道邮件该发到哪里。
+Proj 2 的故事里写着 Rose 去了公园，miniGPT 能从原文找出人名。换成下面这封邮件，用户没有写收件地址，模型得向通讯录查询。
 
 > 给运营部周航发一封信。主题为“到访”，正文为“明天九点见”。
 
-原版 Qwen3-0.6B 填了 `your_email@example.com`，直接请求发信。程序拦住了这次调用。用 LoRA 做完监督微调（SFT），模型分三轮完成了任务。蓝色箭头表示请求，橙色箭头表示回执。**工具由程序模拟，不会真的发送邮件。**
+原版 Qwen3-0.6B 填了 `your_email@example.com`，直接请求发信。程序拦住了这次调用。用 LoRA 做监督微调（SFT），把训练出的改动合并到原模型后，同一道题分三轮完成了。蓝色箭头表示请求，橙色箭头表示回执。**工具由程序模拟，不会真的发送邮件。**
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="../assets/progression/07-model-3.svg#still">
-  <img width="100%" src="../assets/progression/07-model-3.svg" alt="Qwen3 在投影层上训练 LoRA。模型先请求查联系人，拿到邮箱后请求发信，再根据发送回执答复。">
+  <img width="100%" src="../assets/progression/07-model-3.svg" alt="经 LoRA 监督微调的 Qwen3 请求查联系人，拿到邮箱后请求发信，再根据模拟回执答复。">
 </picture>
 
 1. **查联系人。** 模型把“运营部周航”写成 `search_contacts` 的两个参数。程序核对姓名和部门，返回 `guest0@example.org`。
 2. **请求发信。** 模型把查到的地址填进 `send_email` 的 `to_email`，主题和正文照抄用户原话。
 3. **读回执。** 程序返回 `sent`，模型才回答“邮件已发送。”
 
-这个项目安排在 Day 20–28，共 34 小时。你可以先回放上面的三轮对话，再自己训练。这里换用现成的 Qwen3，**无需 Proj 2 的权重**。
+这个项目安排在 Day 20–28，共 34 小时。实验使用现成的 Qwen3，**无需 Proj 2 的权重**。没有显卡也能读记录、重算成绩和测试评分代码。
 
-## 先用现成记录打分
+## 用现成记录打分
 
-从仓库根目录打开 PowerShell。下面的命令用 Python 3.12 建独立环境，只安装评分需要的依赖。已进入本项目目录就跳过第一行。如果已经有 `.venv`，也可以跳过第二行。
+**只读结果，无需安装软件。** 打开[验证记录](验证记录.md)，找到 `sent` 这一行。点开[原模型](records/base.jsonl#L7)、[监督微调](records/sft.jsonl#L7)、[直接偏好优化（DPO）](records/dpo.jsonl#L7)的第 7 行，对照三次回答。每行是一道题，`gold` 放题目和预设回执，`turns` 才是模型实际写出的内容。`score` 记录当时的程序判定。
 
-```powershell
-cd proj3-LoRA-Lab
-python -m venv .venv
-$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-$py = ".\.venv\Scripts\python.exe"
-$env:PYTHONUTF8 = "1"
-& $py -m pip install jsonschema==4.25.1
-& $py -m unittest discover -s tests -v
-& $py src/evaluate.py compare --out records
-```
-
-看到 `Ran 10 tests` 和 `OK`，说明十项代码测试通过。接下来打印的是模型在十道题上的成绩。程序从 [原模型](records/base.jsonl)、[SFT](records/sft.jsonl) 和 [DPO](records/dpo.jsonl) 的原始对话重新打分，全程不用显卡和模型权重。
+**自己重算，用 VS Code 的按钮即可。** 通过“文件 → 打开文件夹”打开 `proj3-LoRA-Lab`。按[第 1 章](chapters/01-setup.md)准备 Python 环境和 `jsonschema`，在“运行和调试”下拉框中选择“重算十题”，点击绿色三角。输出里的 `whole` 是模型答对的题数。“全部测试”检查的是代码，十项测试通过和模型答对十题是两回事。
 
 <picture>
   <source media="(max-width: 720px)" srcset="../assets/progression/08-result-3-mobile.svg">
   <img width="100%" src="../assets/progression/08-result-3.svg" alt="十题中，原模型、SFT 后、DPO 后严格匹配 1、3、2 题，逐题人工复核后分别认可 2、5、5 题。">
 </picture>
 
-终端的 `whole` 对应图里的**严格匹配**。程序逐轮核对工具和参数，有最终答复时还要求它命中参考句。**人工复核**再对照回执，判断换了说法的答复是否也能算对。第二行数字来自[逐题记录](验证记录.md)。
+图中**严格匹配**要求每轮工具和参数都对，有最终答复时还要命中参考句。**人工复核**结合调用、回执和答复含义判断任务是否完成。第二行数字来自[逐题记录](验证记录.md)，程序不会自动给出。
 
-找到 `sent wrong_step ok review_text` 这一行。原模型跳过了查邮箱，SFT 的答复命中参考句，直接偏好优化（DPO）后的答复则多写了邮箱。对照回执，地址正确，所以人工复核时这题仍算对。
+`sent` 这道题在终端中显示为 `sent wrong_step ok review_text`。原模型跳过了查邮箱，SFT 的答复命中参考句，DPO 的答复多写了邮箱。地址和回执一致，人工复核时仍算对。
 
 **再看一道反例。** 跑完[周航这道题的离线回放](chapters/03-baseline.md#replay)，接着[对照两位同名的赵康](chapters/08-score.md#many)。这次 SFT 和 DPO 都选了通讯录里的第一位。正确的下一步是请用户确认收件人。
 
@@ -53,7 +42,7 @@ $env:PYTHONUTF8 = "1"
 
 | 学习重点 | 这次动手做什么 |
 | --- | --- |
-| LoRA 决定更新哪些参数 | 冻结原权重，在每个选中的投影层旁训练两个小矩阵。先从熟悉的 `q_proj` 和 `v_proj` 看起 |
+| LoRA 决定更新哪些参数 | 冻结原权重，在每个选中的投影层旁训练两个小矩阵。Proj 2 中的 `q_proj` 和 `v_proj` 就是两个例子 |
 | SFT 用正确示范训练 | 把 32 条训练对话拆成 40 个助手回复目标，保存第一份适配器，再合并到原模型 |
 | DPO 用成对回答训练 | 对同一条请求，标出更合适和较差的回答。在合并模型上训练第二份适配器 |
 
@@ -67,7 +56,7 @@ $env:PYTHONUTF8 = "1"
 
 | 章节 | 动手结果 |
 | --- | --- |
-| [第 1 章　装好环境，先用现成记录跑一次评分](chapters/01-setup.md) | 核对 10 项测试和三份成绩单 |
+| [第 1 章　用现成记录打分](chapters/01-setup.md) | 核对 10 项代码测试和三份成绩单 |
 | [第 2 章　检查工具定义和 JSONL 数据](chapters/02-data.md) | 找出合法枚举里的错误部门 |
 | [第 3 章　跑原模型，读懂一次工具调用](chapters/03-baseline.md) | 生成 `base.jsonl`，追踪一封模拟邮件 |
 | [第 4 章　拆开多轮对话，核对训练标签](chapters/04-mask.md) | 看清三个目标各自从哪里开始 |
@@ -93,22 +82,7 @@ $env:PYTHONUTF8 = "1"
 | DPO 评测 | `merged/` 加 `dpo/` | `dpo.jsonl` |
 | 三阶段比较 | 三个阶段的 JSONL | 终端逐题打印结果 |
 
-<details>
-<summary>重新打开终端后恢复变量</summary>
-
-在 `proj3-LoRA-Lab/` 内执行。把 `$model` 和 `$run` 设为上次使用的模型和目录。
-
-```powershell
-$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-$env:PYTHONUTF8 = "1"
-$py = ".\.venv\Scripts\python.exe"
-$model = "Qwen/Qwen3-0.6B"
-$run = "runs/demo"
-```
-
-> **macOS / Linux 提示**：对应设置 `py=".venv/bin/python"`、`model="Qwen/Qwen3-0.6B"`、`run="runs/demo"`，把文中的 `& $py` 替换为 `"$py"`，PowerShell 管道片段改成 `cat <<'EOF' | "$py" -` 即可。
-
-</details>
+重新打开终端后，可按[第 1 章的终端设置](chapters/01-setup.md#shell)恢复变量。
 
 ## 文件放在哪里
 
@@ -119,3 +93,9 @@ $run = "runs/demo"
 | [tests](tests/) | 不加载模型的回归测试 |
 | [records](records/) | 随附参考结果，仅供读取和对照 |
 | `runs/demo` | 自己的训练和生成结果。仅在 `compare` 重算随附成绩时使用 `--out records` |
+
+## 下一步 · 让程序执行工具调用
+
+周航的邮箱来自题目里的预设回执。[评测程序](src/evaluate.py)只有在模型的工具名和参数符合题目要求时才把它交给模型。Proj 4 沿用的是请求和回执的处理思路，无需加载这里的模型或适配器。到了 [Proj 4 · Mini Pi Py](../proj4-mini-code-%20agent/README.md)，你会自己写一个循环，执行工具、收集真实结果，再把它交给下一轮对话。
+
+对照[第 3 章的回放](chapters/03-baseline.md#replay)和 Proj 4 的离线演示。两次演示中，历史都从一条消息变成三条，多出来的是助手的调用和工具的结果。区别在于，Proj 4 的 `read` 会打开本机的 README。

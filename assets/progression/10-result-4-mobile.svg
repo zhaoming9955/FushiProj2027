@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" role="img" aria-labelledby="title">
+<title id="title">修复前 slugify 生成 hello---world，修复后生成 hello-world。旧入口 legacy_slug 仍生成 hello_world。</title>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.value{font-family:Consolas,"Liberation Mono",monospace;font-weight:bold}
+</style>
+<defs>
+  <g id="ok"><circle r="25" fill="#305ccc"/><path d="M-11 0l8 8 15-17" stroke="white" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="fail"><circle r="25" fill="#bf480e"/><path d="M-9 -9l18 18M-9 9l18-18" stroke="white" stroke-width="6" stroke-linecap="round"/></g>
+</defs>
+<rect width="480" height="480" rx="25" fill="#f5f9ff"/>
+<g transform="translate(0 0)" fill="#1d3557">
+  <text x="34" y="55" font-size="32">新入口</text>
+  <path d="M154 43H444" stroke="#dce8ff" stroke-width="3" stroke-dasharray="6 8"/>
+  <text x="34" y="122" font-size="26">修复前</text>
+  <text x="34" y="195" font-size="26">修复后</text>
+  <use href="#fail" transform="translate(428 113) scale(0.8)"/>
+  <text class="value" x="151" y="123" font-size="32" fill="#ad3c0c">hello---world</text>
+  <use href="#ok" transform="translate(428 186) scale(0.8)"/>
+  <text class="value" x="151" y="196" font-size="32" fill="#1d3557">hello-world</text>
+</g>
+<g transform="translate(0 240)" fill="#1d3557">
+  <text x="34" y="55" font-size="32">旧入口</text>
+  <path d="M154 43H444" stroke="#dce8ff" stroke-width="3" stroke-dasharray="6 8"/>
+  <text x="34" y="122" font-size="26">修复前</text>
+  <text x="34" y="195" font-size="26">修复后</text>
+  <use href="#ok" transform="translate(428 113) scale(0.8)"/>
+  <text class="value" x="151" y="123" font-size="32" fill="#1d3557">hello_world</text>
+  <use href="#ok" transform="translate(428 186) scale(0.8)"/>
+  <text class="value" x="151" y="196" font-size="32" fill="#1d3557">hello_world</text>
+</g>
+</svg>

@@ -1,19 +1,18 @@
-# 第 02 课：单工具（Shell）Loop Agent
+# 第 02 课 · 把工具调用写成循环
 
-上一课你在 `lesson1_tool_call.py` 里手动写死了“第 1 轮提问 → 执行本地工具 → 第 2 轮拿最终答案”。但真正让 AI 帮你改代码时，我们根本不知道它需要调几次工具——它可能要先跑测试看报错、再读源码定位 Bug、再修改文件、最后重跑测试验证，一共要来回 4～5 轮。
+[课程目录](README.md) · [上一课](01-llm-and-tool-call.md) · [下一课](03-streaming-and-retry.md)
 
-这一课我们在**第 01 课工具调用的基础上**，只做两件核心升级：
-1. 把手写的“固定两轮”改写成**自动循环（`run_agent`）**：只要模型返回了 `tool_calls` 就继续执行工具并把结果送回去，直到模型不再调工具，或者达到最大轮数上限；
-2. 把第 01 课只能查时间和目录的 `get_local_info`，换成万能的 **`shell` 工具**（Windows 下执行 PowerShell，Linux/macOS 下执行 Bash），让 Agent 第一次在真实文件夹里自己查错、改代码并跑通测试。
+上一课用两次请求完成一次工具调用。修改代码时，模型可能需要读文件、跑测试、根据错误修改和复测。重复工作由 `run_agent` 负责。
 
-先看一眼第 01 课和第 02 课的对应关系，心里有个全景图，后面写每个文件都不会迷路：
+1. **收到调用就执行。** 模型返回 `tool_calls` 时，程序逐个执行工具，把调用和结果一起交给下一轮。模型给出普通回复，或者到达轮数上限时，循环停止。
+2. **接入命令行。** 把上节课查询时间和目录的函数换成 `shell`。脚本模型用于验证循环，接入真实模型后的改码练习在副本里完成。
 
-| 第 01 课（`lesson1_tool_call.py`） | 第 02 课拆成的新模块 | 为什么要这样拆？ |
+| 第 01 课（`lesson1_tool_call.py`） | 第 02 课拆成的新模块 | 分工 |
 | --- | --- | --- |
 | `TOOLS` 列表 + `get_local_info()` 函数 | `mini_pi/tools_shell.py` 中的 `Tool` 和 `create_shell_tool` | 把“给模型看的说明书”和“本地执行的函数”绑在同一个对象里，避免工具一多就对不上号 |
-| `main()` 里手写的两轮 `call_llm` | `mini_pi/agent.py` 中的 `execute_tool_call` 和 `run_agent` | 变成 `for` 循环，支持模型连续调用任意次工具，并接住工具报错不让程序崩溃 |
+| `main()` 里手写的两轮 `call_llm` | `mini_pi/agent.py` 中的 `execute_tool_call` 和 `run_agent` | 变成 `for` 循环，让模型在轮数上限内继续调用工具，并接住工具报错不让程序崩溃 |
 | `call_llm()` + 顶部 3 个全局变量 | `mini_pi/llm.py` 中的 `build_payload` 和 `OpenAICompatibleLLM` | 把模型配置封装成类，方便后面换模型、加流式输出（第 03 课）和写离线单元测试 |
-| 直接运行 `lesson1_tool_call.py` | `tests/test_agent.py` + `demo_lesson2.py` | 先用假模型 1 秒测通循环逻辑，再连真模型去 `playground/` 修真实 Bug |
+| 直接运行 `lesson1_tool_call.py` | `tests/test_agent.py` + `demo_lesson2.py` | 前者离线检查主循环，后者用真实模型在 `playground/` 做修改练习 |
 
 **本课产出文件**（在 VS Code 中新建 `mini_pi/` 和 `tests/` 文件夹）：
 - 新建 `.gitignore`
@@ -38,15 +37,15 @@
    playground/
    ```
 2. 新建文件夹 `mini_pi`，在里面新建一个**空文件** `mini_pi/__init__.py`。
-   - **为什么要建空文件？** Python 看到文件夹里有 `__init__.py`，就会把它当成一个“包（package）”。这样后面的代码才能用 `from mini_pi.agent import run_agent`，包内部也能用 `from .tools_shell import Tool` 互相导入。
+   - 空的 `__init__.py` 把目录标为普通 Python 包，可以在包内相对导入，也方便其他模块引用。
 
 ---
 
-## 2. 先定义工具的形状（新建 `mini_pi/tools_shell.py`）
+## 2. 定义工具的形状（新建 `mini_pi/tools_shell.py`）
 
 回忆第 01 课：我们把工具说明书写在一个叫 `TOOLS` 的列表里，又在别处写了一个 `def get_local_info()` 函数。只有一个工具时还好，但以后我们会有 `shell`、`read`、`write`、`edit` 四个工具，如果说明书和执行函数分开维护，很容易改了名字却忘了改另一边。
 
-所以我们在 `mini_pi/tools_shell.py` 里先定义一个 `Tool` 类，把一个工具的全部信息装进同一个盒子里。
+在 VS Code 左侧资源管理器中，右键 `mini_pi`，选择「新建文件」，命名为 `tools_shell.py`。`Tool` 类会把模型看到的工具说明和本地执行函数放在一起。
 
 ### 2.1 用 `@dataclass` 定义 `Tool` 的四个字段 `【动手实现】`
 
@@ -74,7 +73,7 @@ class Tool:
 
 - **`from __future__ import annotations`**：写在文件最顶部，作用是让 Python 允许我们直接用 `dict[str, Any]`、`str | None` 这种简洁的类型标注写法，不用操心旧版本语法限制。
 - **`@dataclass`**：Python 标准库提供的装饰器。加上它之后，Python 会自动帮我们生成 `__init__` 构造方法——也就是说你不用手写 `def __init__(self, name, description, ...): self.name = name ...`，直接 `Tool(name=..., description=..., ...)` 就能创建对象。
-- **四个字段各自是干什么用的？**
+- **四个字段的用途**
   1. `name: str`：工具的名字，比如 `"shell"`。模型想调它时，会在 `tool_calls` 里报这个名字；Python 收到后也靠这个名字去查找工具。
   2. `description: str`：写给大模型看的“使用说明”。模型看不到你的 Python 源码，它全靠这段中文判断“什么时候该用这个工具”。
   3. `parameters: dict[str, Any]`：写给大模型看的“参数说明书”（JSON Schema 格式），告诉模型这个工具需要哪些参数、哪些必填、每个参数是什么类型。
@@ -100,40 +99,20 @@ class Tool:
 ```
 
 - **衔接第 01 课**：对比第 01 课里手写的 `TOOLS` 列表，你会发现这个方法返回的字典结构一模一样！
-- **为什么要专门写这个方法？** 因为网络请求只能发 JSON 文本，不能把 Python 函数 `self.run` 发给远端服务器。`to_openai_schema()` 做的事就是：**只挑出前 3 个给模型看的字段打包成标准格式发出去，把第 4 个 `self.run` 留在本地等模型点名再执行。**
+- **发给模型的内容。** `to_openai_schema()` 把名称、描述和参数格式整理成可序列化的字典。执行函数 `self.run` 留在本机。
 
-> 到这里，`mini_pi/tools_shell.py` 的第一阶段就写完了（一共 28 行）。我们先不急着写 PowerShell，先去把 Agent 主循环写出来并用离线测试跑通，第 6 节再回来把真正的 Shell 接上。
+> 这里定义了工具接口。第 5 节可用回声工具验证循环，第 6 节再接入 Shell。
 
 ---
 
-## 3. 写主循环之前，先花 2 分钟搞懂“回调”与“同步 / 异步”
+## 3. 同步代码里的回调
 
-下一节的 `mini_pi/agent.py` 里会出现 `on_event`、`on_batch`、`prepare_messages`、`on_text` 这些参数。很多同学第一次见这种写法会有两个疑问：
-1. 怎么能把一个“函数”当成参数传给另一个函数？
-2. 看到 `on_event`、`on_text` 这种名字，这是不是“异步编程（`async`/`await`）”？
+回调就是交给另一个函数、由它在合适的时机调用的函数。比如命令行界面需要显示工具进度，就把处理事件的函数作为 `on_event` 传给 `run_agent`。
 
-我们用最直白的话一次讲透：
+- 工具开始运行时，`run_agent` 通过 `execute_tool_call` 发出 `tool.start` 事件。
+- 工具返回后发出 `tool.end`，回调可以打印工具名和用时。把回调换成写日志的函数，主循环不用改。
 
-### 什么是回调（Callback）？
-在 Python 里，函数本身也是普通对象，可以像数字、字符串一样放进变量里，也可以作为参数传给别的函数。
-
-假设你写了一个做饭函数 `cook(on_step)`，它在“洗菜结束”“炒菜结束”的时候都会调用一下你传进去的 `on_step("洗菜完成")`。**你把自己的函数交出去，让对方在某个节点发生时“反过来调用你”，这个函数就叫回调函数。**
-
-为什么要这么写？
-- 如果我们在 `run_agent` 里面直接写死 `print("工具开始执行...")`，以后想把输出写进日志文件、或者改成网页界面显示，就得去改核心引擎代码。
-- 改用 `on_event` 回调后，`run_agent` 只管在关键节点对外广播一个事件字典（比如 `{"kind": "tool.start", ...}`）；至于拿到这个事件后是打印到终端、还是丢掉不显示，完全由调用方自己决定。
-
-### 这是异步代码吗？不是！
-**先给结论：本课程的 `run_agent`、`llm.complete`、`run_shell_command` 全部都是“同步执行”的，没有用到 `async`/`await`，也没有开多线程并发。**
-
-- **同步（Synchronous）**：代码从上到下按顺序一行一行跑。调用 `llm.complete(...)` 时，程序会停在那里等模型服务器回复完，才往下走；调用 `subprocess.run(...)` 时，程序会停在那里等 PowerShell 命令跑完，才往下走。
-- **异步（Asynchronous）**：发起一个耗时操作后不等它结束，先切去干别的事，等完成了再回来处理（Python 里常用 `async def` / `await`）。
-
-**那为什么同步代码里还要用回调？**
-因为“回调”和“异步”是两回事！即使全程同步，一个函数从开始到 `return` 之间也可能耗时很久（比如 `run_agent` 要连续跑 5 轮工具调用，或者第 03 课里 `llm.complete` 要一边接收流式文字一边显示）。函数还没 `return`，外部拿不到返回值，但用户想实时看到“正在调哪个工具”“模型刚吐出了哪几个字”，这时候就必须靠回调函数，在函数执行中途把进展实时递出来。
-
-**为什么我们故意不用 `async`/`await`？**
-因为单工具循环里，每一步都严格依赖上一步的结果（必须先拿到工具输出，模型才知道下一步要干什么），本来就无法并行跳过。用同步代码写，调用栈清晰、报错好排查，最适合打牢底层原理。
+这段代码是同步的。`llm.complete` 等模型返回，`subprocess.run` 等命令结束，当前步骤完成后才进入下一步。回调可以在等待过程中把进展通知界面，例如第 03 课收到一段文字就显示一段。
 
 ---
 
@@ -192,7 +171,7 @@ def execute_tool_call(
 - **不常见的参数标注 `on_event: Callable[[dict[str, Any]], None] | None = None`**：
   - 拆开读：`on_event` 可以是一个“接收字典、没有返回值（`None`）的回调函数”，也可以是 `None`（不传时默认就是 `None`）。
   - 所以后面每次调用前都要写 `if on_event:`，防止没传回调时调用 `None(...)` 报错。
-- **`call` 字典里有哪些字段？**（衔接第 01 课）：
+- **`call` 的字段与第 01 课相同。**
   - 第 01 课你打印过模型返回的 `tool_calls`，里面每一项 `call` 长这样：
     ```json
     {
@@ -206,8 +185,8 @@ def execute_tool_call(
     ```
   - `call_id`：这次调用的唯一编号，回传结果时必须原样带上，模型才能对上号。
   - `name`：模型想调用的工具名。
-  - `raw_args`：注意！大模型接口返回的 `arguments` **不是字典，而是一段 JSON 格式的字符串**（第 01 课的 `get_local_info` 没有参数，所以我们当时没解析它；这一课的 `shell` 需要参数，必须先拿到这段原始字符串再解析）。
-- **为什么写 `call.get("function") or {}` 而不是 `call.get("function", {})`？**
+  - `raw_args` 保存参数。接口的 `arguments` 是 JSON 字符串，调用 `json.loads` 后才能按字段名取值。
+- **空值处理。** `call.get("function") or {}` 同时处理缺失的键和空值。
   - 如果字典里压根没有 `"function"` 键，两者效果一样；但如果服务端返回了 `{"function": null}`（在 Python 里就是 `None`），`.get("function", {})` 会返回 `None`，紧接着 `fn.get(...)` 就会崩。写成 `or {}` 可以在值是 `None` 时也安全兜底成空字典。`raw_args` 写成 `or "{}"` 也是同一个道理。
 - **`time.perf_counter()`**：Python 标准库里的高精度计时器，用来算这次工具执行花了多少毫秒。
 - **`tool.start` 事件字典的字段**：
@@ -232,10 +211,7 @@ def execute_tool_call(
         output = f"错误：{exc}"
 ```
 
-**为什么要把所有异常都 `except` 住，而不是让程序直接报错退出？**
-- 大模型经常犯小错：比如拼错工具名（把 `shell` 拼成 `bash`）、漏写 JSON 的右括号、或者写出一条语法错误的 PowerShell 命令。
-- 如果这里不捕获异常，整场对话就直接崩溃中断了。
-- 把异常转成 `"错误：..."` 这段普通文本回传给模型，模型在下一轮就能看到“哦，我刚才参数写错了 / 工具名拼错了”，然后**自己修正再试一次**。这就是 Agent 能自我纠错的关键机制。
+工具名拼错、JSON 无法解析或者执行函数抛出异常时，程序把错误写成一条工具结果，下一轮可以根据这条消息调整参数。测试命令本身返回非零退出码时，`shell` 正常返回带退出码的文本。日志里看到“工具成功”，仍要打开输出核对测试结果。
 - 另外注意 `if not isinstance(parsed_args, dict):`：因为 `json.loads("123")` 或 `json.loads("[1, 2]")` 都是合法 JSON，但工具期望的是按键名取值的对象（字典），所以必须多校验一步。
 
 #### 块 C：结束计时、发结束事件、返回标准 `tool` 消息
@@ -292,14 +268,13 @@ def run_agent(
 2. **可选的 3 个运行配置**：
    - `history`：之前的对话历史，默认 `None`（新对话没有历史）。
    - `system`：系统提示词，不传就用 `DEFAULT_SYSTEM_PROMPT`。
-   - `max_turns`：最多允许模型连续思考几轮，默认 `12`。**为什么要设上限？** 防止模型陷入死循环（比如一直调同一个报错的命令停不下来），既浪费接口费用又卡死程序。
+   - `max_turns` 限制主循环轮数，默认 `12`。同一条模型回复里可以有多次工具调用，程序按顺序执行。
 3. **可选的 3 个回调函数（留给外层和后续课程的扩展口）**：
    - `on_event`：过程事件广播员（本课就用来在终端打印工具开始/结束日志）。
-   - `on_batch`：批次提交回调。每当一批新消息成型时调用它——本课先不传，第 05 课用来把消息实时写入磁盘文件。
-   - `prepare_messages`：发给模型前的“消息预处理函数”（接收消息列表，返回处理后的消息列表）——本课先不传，第 06 课用来在上下文太长时临时折叠旧工具输出。
+   - `on_batch` 在提交一批消息时调用，第 05 课会用它保存会话。
+   - `prepare_messages` 负责整理本轮发给模型的历史，第 06 课会用它折叠较早的长输出。
 
-> **为什么第 02 课就要先把 `on_batch` 和 `prepare_messages` 两个参数留好？**
-> 这样后面学到第 05、06 课加“会话保存”和“上下文压缩”时，你完全不需要回头推翻重写 `agent.py`，只要把新功能通过回调传进来就行。
+> 两个回调都是可选项。这里不传也可以完成回声测试。
 
 #### 块 B：初始化历史列表与内部函数 `commit_batch`
 
@@ -314,12 +289,12 @@ def run_agent(
 ```
 
 这里有 3 个很实用的 Python 写法：
-- **为什么 `history` 默认值写 `None`，然后在这里写 `list(history or [])`？**
-  - 一是避开 Python 的经典坑：函数默认值不能直接写 `history=[]`（否则多次调用 `run_agent` 会共用同一个列表，上一次的对话会串到下一次里）。
+- **新会话的历史列表。**
+  - 默认值使用 `None`，避免以后直接修改可变默认值时把不同会话的消息混在一起。
   - 二是 `list(...)` 会浅拷贝出一份新列表，这样我们在函数里往 `messages` 追加消息时，不会偷偷改坏调用方原来传进来的 `history`。
 - **列表推导式 `[tool.to_openai_schema() for tool in tools.values()]`**：把所有工具的说明书一次性提取出来，循环里每轮直接复用，不用每轮重复算。
 - **内部函数 `commit_batch(batch)`**：定义在 `run_agent` 里面的小帮手，可以直接访问外层的 `on_batch` 和 `messages`。
-  - **为什么先调 `on_batch(batch)` 再 `messages.extend(batch)`？** 如果第 05 课写磁盘失败抛异常，内存里的 `messages` 也不会提前多出一条没落盘的脏数据，内存和磁盘能保持一致。
+  - 调用 `on_batch(batch)` 成功后才执行 `messages.extend(batch)`。回调抛出异常时，本地列表不会添加这批消息。磁盘尾行的异常恢复见第 05 课。
 
 #### 块 C：核心 `for` 循环（发给模型 → 决定结束还是调工具）
 
@@ -352,13 +327,12 @@ def run_agent(
             commit_batch(batch)
 ```
 
-这段是整个 Agent 的心脏，我们把容易看晕的 4 处细节拆开讲透：
+下面四处决定了模型能看到的消息以及循环何时结束。
 
 1. **`visible = prepare_messages(list(messages)) if prepare_messages else list(messages)`**
-   - 含义：如果传了 `prepare_messages`，就先把 `messages` 拷贝一份交给它处理，得到这一轮真正要发给模型的 `visible`；否则直接拷贝一份原样发送。
-   - **为什么要先 `list(messages)` 再交给 `prepare_messages`？** 防止预处理函数不小心原地修改了完整的本地历史 `messages`。第 06 课压缩上下文时，我们要保证磁盘和本地留着完整原件，只把整理后的副本发给模型。
-2. **拆解那行看起来最吓人的 `on_text = (lambda chunk: ...) if on_event else None`**
-   - 它其实等价于下面这段非常普通的 `if / def` 写法：
+   - `list(messages)` 只复制列表，追加或删除元素不会改变原列表，里面的消息字典仍然共享。第 06 课改写工具结果时会新建字典，以免改动历史记录。
+2. **把文字片段转成交互事件**
+   - 下方代码与 `on_text` 的条件表达式等价。
      ```python
      if on_event:
          def on_text(chunk):
@@ -366,13 +340,12 @@ def run_agent(
      else:
          on_text = None
      ```
-   - **为什么要有这层转换？** 底层 `llm.complete` 只认识 `on_text(chunk)`（每次吐出一段文字碎片时调它），它不知道当前是第几轮，也不知道 `on_event` 的格式。`run_agent` 在这里做了一次“转接头”：只要底层吐出文字 `chunk`，就自动包装成 `{"kind": "text.delta", "turn": turn, "text": chunk}` 转发给 `on_event`。
+   - `llm.complete` 收到文字片段时调用 `on_text(chunk)`，这里为它补上 `turn` 和 `text.delta` 事件类型，再交给界面处理。
    - 本课的 `llm.py` 还是非流式版，暂时不会调用 `on_text`；到了第 03 课开启流式输出后，这个转接头立刻就能把文字逐字送到终端。
 3. **`if not calls:`（循环出口）**
-   - 和第 01 课一样，如果模型这一轮没有要求调用工具，说明它已经拿到足够信息、给出了最终回答。把 `reply` 提交进历史，发出 `run.end` 事件，返回结果字典。
-4. **为什么把 `reply` 和所有工具结果装进同一个 `batch` 一起 `commit_batch(batch)`？**
-   - 大模型接口有一条硬性规定：一条带 `tool_calls` 的 `assistant` 消息，后面**必须紧跟着**对应的全部 `tool` 结果消息，不能只存了一半。
-   - 打包成一个 `batch` 统一提交，就能保证它们要么一起进入历史并落盘，要么都不进入，不会留下“有调用没结果”的残缺记录。
+   - 模型没有提出工具调用时，程序提交本次回复，发出 `run.end` 事件并返回。是否真的完成任务，还要对照输出和测试。
+4. **把一次回复和它的全部工具结果放在同一个批次。**
+   - 每个请求都对应一条带有相同 ID 的工具消息。后面按批次压缩时，这种分组能保留完整的请求和结果。
 
 #### 块 D：达到轮数上限与异常处理
 
@@ -523,7 +496,7 @@ def run_agent(
 
 ## 5. 用回声工具检验第二轮消息（新建 `tests/test_agent.py`）
 
-在连真模型之前，我们先写两个离线测试，**不联网、不花接口费用**，1 秒钟验证 `run_agent` 的核心逻辑有没有写错。
+这里用两个离线测试检查消息传递和轮数上限。
 
 ### 5.1 测试 1：验证完整的两轮工具调用闭环
 
@@ -571,8 +544,8 @@ class TestAgentLoop(unittest.TestCase):
 
 看懂这段测试里的 3 个关键点：
 - **`run=lambda args: f"回声：{args['text']}"`**：用 `lambda` 现场造了一个极简的执行函数，省得单独写 `def echo(args): ...`。
-- **为什么 `FakeLLM` 能冒充大模型？** 因为 `run_agent` 只关心 `llm` 有没有 `complete(system, messages, tools, on_text)` 这个方法。`FakeLLM` 第 1 轮看到最后一条消息是 `"user"`，就假装请求调用 `echo`；第 2 轮看到最后一条消息变成 `"tool"`，就记住它的 `tool_call_id` 并返回最终回答。
-- **最后 4 行断言分别在检查什么？**
+- **脚本模型的接口。** `FakeLLM` 提供与真实客户端相同的 `complete` 方法。第 1 轮请求调用 `echo`，第 2 轮核对工具结果并给出答复。
+- **四行断言的作用**
   1. 最终状态确实是 `"complete"`；
   2. 工具真的被执行了，而且结果确实传回了第 2 轮；
   3. `tool_call_id` 确实原样回传了 `"call-1"`；
@@ -693,7 +666,7 @@ python -m unittest tests/test_agent.py -v
 
 主循环已经通过测试，现在回到 `mini_pi/tools_shell.py`，把真正的 PowerShell / Bash 执行能力接进去。
 
-先在 `mini_pi/tools_shell.py` 顶部的导入区增加这三行（放在 `from __future__ import annotations` 下面）：
+在 `mini_pi/tools_shell.py` 的 `from __future__ import annotations` 下方补充导入。
 ```python
 import os
 import subprocess
@@ -726,8 +699,8 @@ def pick_safe_env() -> dict[str, str]:
     return clean
 ```
 
-- **为什么要写这个函数？** 我们在终端里设置了 `$env:OPENAI_API_KEY`，默认情况下 Python 启动的子进程会继承所有环境变量。如果模型运行了一条排查命令（比如 `Get-ChildItem Env:`），就会把你的 API 密钥打印出来并送回模型上下文里。只放行系统运行必需的白名单变量，既不影响 `python`/`git` 等命令运行，又能隔离密钥。
-- **为什么用 `key.lower()` 对比？** 因为 Windows 的环境变量名不区分大小写（`Path` 和 `PATH` 是同一个），统一转小写再查集合最稳妥。
+- **缩小继承范围。** 子进程通常会继承主进程的环境变量。这里传入筛选过的变量，避免把 `OPENAI_API_KEY` 直接带给 Shell。某些依赖额外环境变量的程序仍可能运行失败。
+- **变量名比较。** Windows 的 `Path` 和 `PATH` 表示同一个变量，这里统一转为小写比较。
 
 ### 6.2 执行单条命令：`run_shell_command(...)` `【直接复制 · 了解原理即可】`
 
@@ -770,12 +743,12 @@ def run_shell_command(
 这段里有很多不常见的 `subprocess.run` 参数，逐一解释为什么要这么传：
 - **`os.name == "nt"`**：Python 里判断当前是不是 Windows 系统的标准写法。
 - **`-NoProfile` / `-NonInteractive`**：启动 PowerShell 时不加载用户的个人配置文件（启动更快，输出更干净），也不弹窗等待人工交互。
-- **`cwd=str(cwd)`**：把子进程的工作目录锁定在我们的工作区，这样模型写 `python test_math.py` 时，就在目标目录里执行。
+- **`cwd=str(cwd)`** 让子进程从练习目录开始执行。命令仍然拥有当前用户的文件权限。
 - **`env=pick_safe_env()`**：传入刚才过滤好的安全环境变量。
-- **`stdout=subprocess.PIPE` 和 `stderr=subprocess.STDOUT`**：把“正常输出”和“报错输出”合并成同一股输出捕获回来。**为什么要合并？** 因为测试失败的报错信息经常打在 `stderr` 里，不合并的话模型只能看到一片空白，根本不知道为什么失败。
+- **`stdout=subprocess.PIPE` 和 `stderr=subprocess.STDOUT`** 把标准输出和标准错误合并起来，工具结果里能读到测试失败的报错。
 - **`timeout=timeout`（默认 30 秒）**：因为 `subprocess.run` 是**同步阻塞**的，如果模型不小心跑了个永远不会停的命令（比如启动了一个常驻服务或死循环脚本），没有超时整个 Agent 就会永远卡死。超时后会抛出 `subprocess.TimeoutExpired`，我们把超时前已经输出的内容带上，再 `raise RuntimeError(...) from err`（`from err` 的作用是保留原始异常信息，方便排错），然后外层的 `execute_tool_call` 会接住它并告诉模型“这条命令超时了”。
 - **`check=False`**：命令返回非零退出码（比如单元测试失败时退出码是 `1`）时，不要让 `subprocess.run` 自己抛异常，而是正常把 `completed.returncode` 和输出一起返回给模型——对 Coding Agent 来说，“跑测试失败”是正常的排查步骤。
-- **`raw = completed.stdout or b""` 与 `max_bytes = 24 * 1024`**：`b""` 表示空字节串。我们先按字节截断到最多 24 KiB，再用 `decode("utf-8", errors="replace")` 转成字符串（`errors="replace"` 表示遇到乱码字节时替换成占位符，不让解码报错崩溃），防止模型跑了一条刷屏命令把上下文撑爆。
+- **输出截断。** `subprocess.run` 收集完输出后，返回给模型的内容最多取前 24 KiB，解码时用占位符替换无效字节。这只限制传回的正文长度，子进程运行时仍可能占用较多内存。
 
 ### 6.3 包装成 `Tool` 对象：`create_shell_tool(root)` `【动手实现】`
 
@@ -809,7 +782,7 @@ def create_shell_tool(root: Path) -> Tool:
 ```
 
 这里有两处非常值得看懂：
-1. **为什么要在一个函数里再定义 `def run(args)`？（闭包）**
+1. **内部函数 `run(args)` 与闭包**
    - `Tool.run` 规定执行函数只能接收 1 个参数 `args`（模型传来的参数字典），但 `run_shell_command` 还需要知道工作区目录 `root`。
    - 我们把 `def run(args)` 写在 `create_shell_tool(root)` 里面，即使 `create_shell_tool` 执行完了，返回的 `run` 函数依然“记住”了当时的 `root` 目录。这种“内层函数记住外层变量”的机制就叫**闭包（Closure）**。
 2. **`parameters` 里每个字段给模型看的作用**：
@@ -859,7 +832,7 @@ def build_system_prompt(
     return "\n\n".join(parts)
 ```
 
-- **为什么要告诉模型当前是 Windows PowerShell？** 很多大模型训练数据里 Linux 命令居多，不提前提醒的话，它经常在 Windows 上输出 `cat << 'EOF' > file.py` 这种 PowerShell 不认识的语法，白白浪费好几轮报错。
+- **告诉模型当前使用的 Shell。** Windows PowerShell 和 Bash 的命令写法不同，提示词会注明当前平台，以减少语法错误。
 - **两个预留参数的用途**：
   - `shell_only`：本课只有 `shell` 工具，调用时传 `shell_only=True`；第 04 课加上 `read`/`write`/`edit` 后，传默认的 `False`。
   - `skill_catalog`：留给第 08 课（Skills 扩展）把技能目录拼进系统提示词。
@@ -995,7 +968,7 @@ def build_system_prompt(
 
 ## 7. 封装基础版大模型客户端（新建 `mini_pi/llm.py`）
 
-还记得第 01 课的 `call_llm(messages, tools)` 吗？当时 `API_KEY`、`BASE_URL`、`MODEL` 都是写死在文件顶部的全局变量。现在我们把它整理进 `mini_pi/llm.py`，拆成一个拼请求体的函数和一个客户端类（先只做非流式，第 03 课再升级 SSE 流式和重试）。
+第 01 课在模块顶部读取 `API_KEY`、`BASE_URL` 和 `MODEL` 等环境配置。这里把请求体的组装和发送分成两个部分。第 03 课再加入流式响应和重试。
 
 ### 7.1 构造请求体：`build_payload` `【动手实现】`
 
@@ -1192,13 +1165,18 @@ class OpenAICompatibleLLM:
 - **`file=sys.stderr`**：把 `[工具开始]` / `[工具结束]` 这种运行过程日志打印到标准错误流（`stderr`），把模型的最终回答打印到标准输出流（`stdout`）。这样做的好处是以后把脚本输出重定向保存到文件时，过程日志不会混进最终回答里。
 - **`" ".join(sys.argv[1:]) or "运行测试..."`**：`sys.argv[1:]` 是你在命令行里跟在文件名后面的参数；如果不传参数，列表为空，`" ".join(...)` 得到空字符串，`or` 就会自动启用后面的默认任务。
 
-在 PowerShell 中确认环境变量已配置，然后运行：
+<details>
+<summary>已配置模型服务时，运行练习脚本</summary>
+
+在第 01 课配置好环境变量的 PowerShell 终端中执行。
 
 ```powershell
 python demo_lesson2.py
 ```
 
-你会看到终端里实时打印出 `[工具开始]` 和 `[工具结束]`——仅凭一个 `shell` 工具，Agent 就自动完成了“跑测试 → 读代码 → 改代码 → 重跑验证”的完整闭环。
+</details>
+
+模型可能提出不同的调用顺序。可以对照「工具开始」「工具结束」日志检查调用，再打开 `playground/math_demo.py` 查看改动，并独立运行测试核实结果。
 
 ---
 

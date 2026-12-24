@@ -2,37 +2,24 @@
 
 [上一章](01-setup.md)　·　[课程目录](../README.md)　·　[函数索引](../函数索引.md)　·　[下一章](03-baseline.md)
 
-训练之前，先把数据格式摸透。翻开 [第一条 SFT 对话](../data/sft_train.jsonl)，用户让模型给研发部的张伟发邮件。本章最后我们只改这一个部门字段，看清格式校验能拦住什么、又拦不住什么。
+打开 [sft_train.jsonl](../data/sft_train.jsonl#L1) 的第 1 行。张伟是训练示范里的联系人，周航和赵康则出现在测试题里。读懂一条示范，就能辨认模型在测试时漏掉了哪一步。
 
 ## 2.1 展开六条消息
 
-```powershell
-& $py src/common.py
-$sample = Get-Content data/sft_train.jsonl -Encoding UTF8 -TotalCount 1 | ConvertFrom-Json
-$sample.messages | Select-Object role,content
-$sample.messages[1].tool_calls[0].function | ConvertTo-Json -Depth 6
-```
+在 VS Code 的“运行和调试”里选择“检查数据”，点击绿色三角。训练集有 32 条 SFT 对话、16 对 DPO 样本，两种验证集各 4 条，另有 2 道采样题和 10 道测试题。
 
-第一条命令会依次校验全部数据文件，并打印各集合条数：SFT 训练 32 条、DPO 训练 16 对、两种验证集各 4 条、采样 2 题、测试 10 题。在展开的第一条对话里，消息数组下标从 0 开始，下标 1 和 3 的助手消息正文为空，动作都写在 `tool_calls` 中：
+双击文件后用“查看 → 自动换行”展开长行，查找 `wei.zhang@example.org`。同一地址依次出现在查询回执、发信参数和最终答复里。第一条对话的消息从 0 开始编号，下标 1 和 3 的助手消息正文为空，动作写在 `tool_calls` 中。
 
 | 下标 | 角色 | 重点核对什么 |
 | --- | --- | --- |
 | 0 | 用户 | 姓名、部门、主题、正文 |
 | 1 | 助手 | `tool_calls[0].function.arguments.department` 应为 `research` |
-| 2 | 通讯录（tool） | 把 `content` 再交给 `ConvertFrom-Json`，看 `matches[0].email` |
+| 2 | 通讯录（tool） | 查看 `content` 中的 `matches[0].email` |
 | 3 | 助手 | `to_email` 应等于上一步回执里的邮箱 |
 | 4 | 邮件服务（tool） | 回执 `status` 为 `sent` |
 | 5 | 助手 | 收到成功回执后，才可以报告发送成功 |
 
-核对发信地址是否确实取自查询回执：
-
-```powershell
-$receipt = $sample.messages[2].content | ConvertFrom-Json
-$address = $sample.messages[3].tool_calls[0].function.arguments.to_email
-$receipt.matches[0].email -eq $address
-```
-
-正常会输出 `True`。顺便记牢本项目发邮件的几条业务规则：缺邮箱时，只有姓名和部门都齐全才先查通讯录，只给了姓名必须追问；如果用户只是让查地址，不能擅自发信；邮件的主题和正文也必须由用户本人给出。
+缺少邮箱时，本项目要求有姓名和部门才可以查通讯录。如果用户只给了姓名，应追问邮箱或部门。只请求查地址时不能发信，主题与正文也要由用户提供。
 
 ## 2.2 从文件读出 Python 对象
 
@@ -80,7 +67,7 @@ def unique(pairs):
     return obj
 ```
 
-`object_pairs_hook` 会把当前对象的所有键值对按出现顺序传进来。转成字典后如果长度变短，就说明后写的键悄悄覆盖了先前的键——如果模型在一次调用里同时输出两个 `to_email`，程序应当立即报错，而不是默认采用后一个地址。
+`object_pairs_hook` 会把当前对象的所有键值对按出现顺序传进来。转成字典后如果长度变短，就说明后写的键悄悄覆盖了同名键——如果模型在一次调用里同时输出两个 `to_email`，程序应当立即报错，而不是默认采用后一个地址。
 
 <a id="common-finite"></a>
 
@@ -104,7 +91,7 @@ def finite(s):
 
 <a id="common-check-call"></a>
 
-### `check_call()`　先查工具名，再查参数
+### `check_call()`　核对工具名和参数
 
 [src/common.py · 41–50 行](../src/common.py#L41-L50)
 
@@ -244,11 +231,14 @@ def check_data():
     check_cases("test", seen)
 ```
 
-直接运行 `src/common.py` 就从这里进入。同属训练组（或同属验证组）的 SFT 与 DPO 允许复用相同问题（本项目 16 对 DPO 训练提示均来自 SFT 训练集），因此用 `|` 合并后再与历史集合 `seen` 求交集 `&`，确保训练、验证、采样、测试四组互不泄露。要注意这只是字符串精确去重——只换人名或城市就能绕过去重，正式扩充语料时还得按场景模板切分集合。
+直接运行 `src/common.py` 就从这里进入。同属训练组（或同属验证组）的 SFT 与 DPO 允许复用相同问题（本项目 16 对 DPO 训练提示均来自 SFT 训练集），因此用 `|` 合并后再与历史集合 `seen` 求交集 `&`，排除训练、验证、采样、测试四组之间完全相同的请求。要注意这只是字符串精确去重——只换人名或城市就能绕过去重，正式扩充语料时还得按场景模板切分集合。
 
 ## 2.4 在内存里故意改错
 
-下面这段脚本只在内存里修改字典，不会改动磁盘文件。把它整段粘进 PowerShell 运行（确保开头 `@'` 后面没有多余空格，末尾 `'@` 顶格）：
+在 [tools.json](../data/tools.json) 搜索 `department`，对照 `enum` 允许填写的部门代码。尝试判断“研发部”、`engineering`、`research` 三种写法分别能否通过校验。可直接核对下方解释，或用[第 1 章的终端设置](01-setup.md#shell)运行小实验。
+
+<details>
+<summary>可选实验 · 只修改内存中的部门字段</summary>
 
 ```powershell
 @'
@@ -267,6 +257,8 @@ for value in ["研发部", "engineering", "research"]:
         print(value, "Schema 通过")
 '@ | & $py -
 ```
+
+</details>
 
 你会看到 `"研发部"` 被拦下，而 `"engineering"` 和 `"research"` 都能通过 Schema——但真正符合用户所说“研发部”的只有 `research`。所以即使字段通过了检查，也要回到用户原话核对。只装了评分依赖，可以接着做[第 3.4 节的离线回放](03-baseline.md#replay)。
 

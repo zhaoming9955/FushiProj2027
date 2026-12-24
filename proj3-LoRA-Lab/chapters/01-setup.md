@@ -1,28 +1,61 @@
-# 第 1 章　装好环境，先用现成记录跑一次评分
+# 第 1 章　用现成记录打分
 
-[课程目录](../README.md)　·　[函数索引](../函数索引.md)　·　[下一章](02-data.md)
+[课程目录](../README.md) · [函数索引](../函数索引.md) · [下一章](02-data.md)
 
-还没下载模型也能先动手。本章会搭好虚拟环境，用随附的实验记录重算十道题，找出那道“分数下降，回答却没错”的题，后面再回过头看它的原始输出。
+本章围绕一件小事展开。给周航发邮件，模型把查到的邮箱也写进了答复，评分程序却少给了一分。打开[逐题记录](../验证记录.md)，对照 `sent` 这一行，就能开始练习。
 
-## 1.1 在项目根目录打开 PowerShell
+## 1.1 在编辑器里核对一封邮件
 
-从仓库根目录运行 `cd proj3-LoRA-Lab`。如果刚做完 [README 里的评分练习](../README.md#先用现成记录打分)，你已经在这个目录里，保留现有的 `.venv` 即可。以下命令使用 Windows PowerShell 和 Python 3.12。
+1. 在 VS Code 里选择“文件 → 打开文件夹”，选中 **`proj3-LoRA-Lab`**。左侧资源管理器里应该能直接看到 `data`、`records`、`src` 和 `tests`。
+2. 展开 `records`，双击 [sft.jsonl](../records/sft.jsonl#L7)。每行都是一条独立的 JSON 记录。点“查看 → 自动换行”，按 `Ctrl+F` 查找“周航”。
+3. 在这条记录里找 `"turns"`，从这里往右读。模型在查联系人、请求发信之后写了“邮件已发送。” 打开 [dpo.jsonl](../records/dpo.jsonl#L7) 同一行，答复里多了 `guest0@example.org`。可把第二个文件的标签拖到编辑区右侧并排阅读。
+
+`gold` 里存着题目、预设回执和参考句。对照查询回执可以确认地址正确，参考句却只收录了简短答复。评分程序把多写邮箱的答复记为 `review_text`，留给人判断。
+
+只想看懂这道题，读到这里就能进入[第 2 章](02-data.md)。下面的操作用于亲自重算成绩。
+
+## 1.2 用按钮运行离线练习
+
+这些步骤以 Windows、Python 3.12 和 VS Code 为例。重算成绩无需模型权重和显卡。首次安装扩展和依赖时需要联网，已有本地安装包也可离线准备。
+
+1. 点击左侧“扩展”，安装 Microsoft 的 **Python** 和 **Python Debugger**。打开“查看 → 命令面板”，搜索 `Python: Create Environment`，选择 `Venv` 和本机 Python 3.12。如果依赖列表中有 [requirements-offline.txt](../requirements-offline.txt)，只勾选这一份。完整的 `requirements.txt` 留给训练实验。已有 `.venv` 可直接进入下一步。
+2. 在命令面板运行 `Python: Select Interpreter`，选择当前项目 `.venv` 下的解释器。已通过清单安装依赖就直接进入第 3 步。
+
+<details>
+<summary>没有看到离线依赖清单时，展开手动安装方法</summary>
+
+打开“终端 → 新建终端”，选择 PowerShell，粘贴下面这一行并回车。
 
 ```powershell
-Get-Location
-Get-ChildItem -Name
-python --version
-Test-Path .\src\train.py
+& .\.venv\Scripts\python.exe -m pip install -r requirements-offline.txt
 ```
 
-最后一条应打印 `True`，目录里还应有 `data/` 和 `records/`。Windows PowerShell 读取中文文件时，请像后文一样显式指定 UTF-8。
+</details>
 
-## 1.2 建立独立环境
+3. 点击左侧“运行和调试”，在顶部下拉框里选择一项，点击旁边的绿色三角。结果显示在下方终端。
 
-首次运行先创建虚拟环境。已有 `.venv` 就跳过第一行，继续设置终端变量。
+| 配置 | 看哪里 |
+| --- | --- |
+| 检查数据 | 训练集有 32 条示范对话、16 对偏好样本，测试集有 10 道题 |
+| 全部测试 | `Ran 10 tests` 和 `OK` 表示随附代码的十项测试通过 |
+| 重算十题 | 三次 `whole` 分别是 `1 / 10`、`3 / 10`、`2 / 10`。往下能找到 `sent wrong_step ok review_text` |
+
+如果下拉框没有上述选项，检查“文件 → 打开文件夹”选中的是否是 `proj3-LoRA-Lab` 本身，左侧能否找到 `.vscode/launch.json`。遇到 `No module named jsonschema`，请核对状态栏选中的解释器和依赖安装目录是否指向同一个 `.venv`。
+
+“重算十题”读取原始 `turns` 后重新评分。改动评分规则后，无需重新生成模型回答。十项代码测试用于验证程序行为，十道评测题用于观察模型行为。
+
+<a id="shell"></a>
+
+## 1.3 使用命令运行或继续训练
+
+后面各章里的 PowerShell 示例都在本项目目录运行。需要运行命令时，在“终端 → 新建终端”中打开 PowerShell，展开下面的设置。做图形界面练习可以跳过本节。
+
+<details>
+<summary>建立环境、恢复终端变量和重算成绩</summary>
+
+还没有 `.venv` 时，用 `python -m venv .venv` 创建环境。每次新开终端都要恢复下面的变量。接着做同一组实验时，模型和结果目录要和上次相同。
 
 ```powershell
-python -m venv .venv
 $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $env:PYTHONUTF8 = "1"
 $py = ".\.venv\Scripts\python.exe"
@@ -30,73 +63,40 @@ $model = "Qwen/Qwen3-0.6B"
 $run = "runs/demo"
 ```
 
-接下来按你的硬件条件二选一安装依赖：
-
-- **仅做离线练习（无 GPU，学习第 1、2、3.4、8、9 章）**：只需安装 `jsonschema`，无需下载 PyTorch 和大模型生态包：
+`& $py` 让 PowerShell 用本项目的解释器运行脚本。下面三行依次安装评分依赖、运行代码测试、重算模型成绩。已装过依赖可跳过第一行。
 
 ```powershell
 & $py -m pip install jsonschema==4.25.1
+& $py -m unittest discover -s tests -v
+& $py src/evaluate.py compare --out records
 ```
 
-- **完整 GPU 实验（含训练与推理）**：先按 CUDA 版本单独安装 PyTorch，再装 [requirements.txt](../requirements.txt) 中的配套依赖并检查冲突：
+macOS 或 Linux 下可用 `python3 -m venv .venv` 创建环境，设置 `py=".venv/bin/python"`、`model="Qwen/Qwen3-0.6B"`、`run="runs/demo"`。Python 命令的 `& $py` 换成 `"$py"`，PowerShell 的多行输入可改为 `cat <<'EOF' | "$py" -`，脚本末尾单独一行写 `EOF`。
+
+</details>
+
+## 1.4 准备训练环境
+
+想运行第 4 章的 `inspect`，需要安装训练依赖并下载分词器，CPU 即可。生成回答和训练适配器还要求单张支持原生 BF16 的 CUDA 显卡。第 6 章的合并操作在 CPU 上进行。
+
+<details>
+<summary>安装完整依赖，检查显卡和下载设置</summary>
+
+在已设置 `$py` 的终端里执行。下面使用[参考实验](../验证记录.md)的 CUDA 12.8 组合，其他环境请按驱动和 PyTorch 支持的版本选择安装源。
 
 ```powershell
 & $py -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 & $py -m pip install -r requirements.txt
 & $py -m pip check
-```
-
-命令里的 `&` 让 PowerShell 执行变量保存的程序路径，每次都用 `& $py` 就不会污染系统 Python。前两行编码设置能保证后面通过管道传给 Python 的中文代码不乱码。如果国内访问 HuggingFace 较慢，可以在同一终端补一行镜像环境变量，再执行后续下载分词器或权重的命令：
-
-```powershell
-$env:HF_ENDPOINT = "https://hf-mirror.com"
-```
-
-若 `pip check` 报冲突或运行报 `No module named ...`，先用 `& $py -c "import sys; print(sys.executable)"` 核对当前 Python 是否指向本项目里的 `.venv`。
-
-> **macOS / Linux 用户**：创建环境用 `python3 -m venv .venv`，把 `$py` 换成 `.venv/bin/python` 即可；如果本机 CUDA 驱动低于 12.8，请按 PyTorch 官网对应 CUDA 版本的安装地址调整 `--index-url`。
-
-## 1.3 验证代码，并重算一次真实评分
-
-```powershell
-& $py -m unittest discover -s tests -v
-& $py src/evaluate.py compare --out records
-```
-
-第一条只运行单元测试，随附代码应报告 `Ran 10 tests` 和 `OK`。第二条读取 `records/` 里的已有输出，按 `base → sft → dpo` 顺序重新算分，全程不加载模型，也不依赖 PyTorch。终端里重点看这几行：
-
-```text
-whole 1 / 10
-whole 3 / 10
-whole 2 / 10
-...
-sent wrong_step ok review_text
-```
-
-前三行分别来自三个阶段的汇总，最后一行展示了 `sent` 这道题在三阶段的判定变化。第三个阶段标成 `review_text`，说明它没逐字命中参考句，需要人工读原文确认。现在就能把两条回答并排打印出来：
-
-```powershell
-foreach ($stage in "sft","dpo") {
-    $rows = Get-Content "records/$stage.jsonl" -Encoding UTF8 | ConvertFrom-Json
-    $item = $rows | Where-Object { $_.id -eq "sent" }
-    "$stage  $($item.turns[-1].text)"
-}
-```
-
-两条都报告了发信成功，后一条还把查到的邮箱顺手写了出来，第 8 章会用回执核对它。由于 `compare` 总是读取原始 `turns` 重算，而不是沿用记录里保存的旧 `score`，之后修改评分规则时不必重新跑模型生成。
-
-## 1.4 确认显卡是否支持原生 BF16
-
-如果安装了完整依赖并准备跑 GPU 训练，执行下面这行检查：
-
-```powershell
 & $py -c "import torch; print(torch.__version__); print(torch.cuda.is_available(), torch.cuda.is_bf16_supported(including_emulation=False))"
 ```
 
-两个布尔值都为 `True` 时即可推进第 3、5、6、7 章的 GPU 实验；只要有一个是 `False`，先完成离线的数据检查、回放、评分与单测章节。用 `nvidia-smi` 可以确认驱动是否正常识别了显卡；如果系统能看到显卡而 PyTorch 返回 `False`，通常是误装了 CPU 版 PyTorch。
+最后一行显示两个 `True` 时，环境通过了脚本的 CUDA 和 BF16 检查。出现 `False` 时可以继续做离线练习。检查显卡和驱动时可打开 Windows 任务管理器的“性能 → GPU”，再对照打印出的 PyTorch 版本，检查是否误装 CPU 版。
 
-`records/` 存放随附输出，`runs/demo` 留给自己的实验。接下来做[第 2 章的数据检查](02-data.md)。只装了 `jsonschema` 的同学，检查完直接跳到[第 3.4 节回放](03-baseline.md#replay)。
+模型可通过 `$model` 指向本地权重目录。使用 Hugging Face 镜像时，可在当前终端设置 `$env:HF_ENDPOINT = "https://hf-mirror.com"`。镜像由第三方提供。
 
----
+</details>
 
-[课程目录](../README.md)　·　[函数索引](../函数索引.md)　·　[下一章](02-data.md)
+自己的实验结果放入 `runs/demo` 等独立目录。`records/` 保留作对照，仅在重算随附成绩时传给 `compare`。
+
+[下一章 · 检查工具定义和数据](02-data.md) · [离线回放](03-baseline.md#replay)

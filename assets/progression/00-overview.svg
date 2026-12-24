@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="356" viewBox="0 0 1350 356" role="img" aria-labelledby="title">
-<title id="title">分类、续写、问答、调用工具。最后一步把工具返回的结果接回模型。</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="356" viewBox="0 0 1680 356" role="img" aria-labelledby="title">
+<title id="title">从分类、续写、问答到调用工具，再让编程助手读写文件，依据测试结果继续修改。</title>
 <style>
 text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
 </style>
-<rect width="1350" height="356" rx="25" fill="#f5f9ff"/>
+<rect width="1680" height="356" rx="25" fill="#f5f9ff"/>
 <g transform="translate(180 139) scale(1)">
 <path d="M165 -91V171" fill="none" stroke="#dce8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 10"/>
 <path d="M-86 0H86" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -35,7 +35,7 @@ text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-s
 <g transform="translate(114 18) scale(0.75)">
 <path d="M-10 0l7 7 14-15" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="0" y="171" font-size="56" fill="#1d3557" text-anchor="middle">分类</text>
+<text x="0" y="171" font-size="64" fill="#1d3557" text-anchor="middle">分类</text>
 </g>
 <g transform="translate(510 139) scale(1)">
 <path d="M165 -91V171" fill="none" stroke="#dce8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 10"/>
@@ -64,7 +64,7 @@ text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-s
 <g transform="translate(-110 48) scale(0.9166666666666666)">
 <path d="M0 -10L12 8H-12Z" fill="#bf480e"/>
 </g>
-<text x="0" y="171" font-size="56" fill="#1d3557" text-anchor="middle">续写</text>
+<text x="0" y="171" font-size="64" fill="#1d3557" text-anchor="middle">续写</text>
 </g>
 <g transform="translate(840 139) scale(1)">
 <path d="M-81 0C-62 0 -79 -52 -59 -52M59 52C81 52 65 0 86 0" fill="none" stroke="#305ccc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -136,7 +136,7 @@ text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-s
 <g transform="translate(-110 48) scale(0.9166666666666666)">
 <path d="M0 -10L12 8H-12Z" fill="#bf480e"/>
 </g>
-<text x="0" y="171" font-size="56" fill="#1d3557" text-anchor="middle">问答</text>
+<text x="0" y="171" font-size="64" fill="#1d3557" text-anchor="middle">问答</text>
 </g>
 <path d="M1005 48V310" stroke="#dce8ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 10"/>
 <g transform="translate(1170 139)" text-anchor="middle">
@@ -156,6 +156,22 @@ text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-s
   <path d="M34 -51l15 10-15 10M34 25l15 10-15 10" fill="#305ccc"/>
   <path d="M48 -20H7M48 56H7" stroke="#bf480e" stroke-width="6"/>
   <path d="M13 -30l-15 10 15 10M13 46l-15 10 15 10" fill="#bf480e"/>
-  <text y="171" font-size="56" fill="#1d3557">调用工具</text>
+  <text y="171" font-size="64" fill="#1d3557">调用工具</text>
+</g>
+<path d="M1335 48V310" stroke="#dce8ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 10"/>
+<g transform="translate(1500 139)" text-anchor="middle">
+  <g fill="none" stroke="#305ccc" stroke-width="6">
+    <path d="M-37 -14C9 -14 -6 -61 41 -61M-37 13C10 13 -6 25 41 25M80 -21v9M111 -21v9"/>
+  </g>
+  <rect x="-136" y="-59" width="117" height="105" rx="19" fill="#305ccc"/>
+  <path d="M-113 -19l17 17-17 17M-82 15h32" fill="none" stroke="white" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="white" stroke="#305ccc" stroke-width="6" stroke-linejoin="round">
+    <rect x="36" y="-96" width="98" height="70" rx="14"/>
+    <rect x="36" y="-8" width="98" height="70" rx="14"/>
+    <path d="M58 -73h54M58 -50h32M60 25l18 16 32-32" fill="none" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <path d="M84 66Q84 91 55 91H-54Q-83 91 -83 66" stroke="#bf480e" stroke-width="8" fill="none"/>
+  <path d="M-96 70l13-20 13 20" fill="#bf480e"/>
+  <text y="171" font-size="64" fill="#1d3557">编程助手</text>
 </g>
 </svg>

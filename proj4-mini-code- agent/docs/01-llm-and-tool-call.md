@@ -1,27 +1,20 @@
-# 第 01 课：调用大模型 API 与第一次工具调用
+# 第 01 课 · 第一次工具调用
 
-这一课我们**不建任何复杂目录，不写数据结构定义，也不写安全防护代码**。
+[课程目录](README.md) · [下一课](02-shell-loop-agent.md)
 
-只建一个 60 行的独立文件 `lesson1_tool_call.py`，用 Python 标准库直接给大模型发一次 HTTP 请求，再让它完成一次真实的工具调用。跑通这一课，你就看懂了所有 Coding Agent 最底层的通信原理。
+打开一份文件需要几轮对话，可以用现成项目观察。动手写脚本时，我们把工具换成 `get_local_info`，让它返回本机时间和当前文件夹里的文件名。
 
-**本课产出文件**：
-- 新建 `lesson1_tool_call.py`（放在你的练习文件夹根目录即可，例如 `D:\my-agent-py\lesson1_tool_call.py`）
+把脚本放在自己的练习文件夹里，例如 `D:\my-agent-py\lesson1_tool_call.py`。下面的离线演示在课程成品目录运行。
 
----
+## 在屏幕上对照请求和回执
 
-## 先观察一次离线调用
+打开[成品项目](../README.md#第一次离线运行)，在「运行和调试」里选择 **读取 README**，点击绿色三角。演示模型固定请求读取 README，读出的内容来自本机。
 
-在下载的课程仓库根目录运行下面的命令。它使用成品 CLI 的演示模型，无需密钥；`read` 读取的是本机上的 README。后面动手写程序时，再切到自己的练习文件夹。
+在第二轮输出里找到 `assistant(calls:read id=…)` 和 `tool:read id=…`。它们应当有相同的 ID。把回复中的第一行和左侧资源管理器里的 `README.md` 对照，就能确认助手拿到了哪个文件。
 
-```powershell
-python -m mini_pi.cli --demo --no-session --debug-messages "帮我看看 README.md"
-```
+## 1. 一次工具调用的两轮对话
 
-在“第 2 轮发送给模型的上下文”里找到 `assistant(calls:read id=…)` 和 `tool:read id=…`。两处 ID 应相同。记下文件的第一行，再检查最终回答有没有用到它。这样即使模型服务尚未配好，也可以先学会核对一次调用。
-
-## 1. 先看清一次工具调用到底发生了什么
-
-大模型本身只是个“输入文字、输出文字”的远程接口，它既看不到你电脑上的文件，也查不到你本机的时间。所谓“工具调用（Tool Calling）”，本质上是你和模型之间的一次**两轮对话**：
+模型给出函数名和参数，Python 在本机执行函数，把结果带到第二轮。下面的脚本只演示单个调用，处理同一轮里的多个调用见[第 02 课](02-shell-loop-agent.md)。
 
 ```text
 第 1 轮：
@@ -124,7 +117,7 @@ def main() -> None:
         print("模型没有调用工具，直接回答：", first_reply.get("content"))
         return
 
-    # 必须先把模型发起调用的 assistant 消息放进历史
+    # 调用请求在历史中的位置应紧挨着对应的工具结果
     messages.append(first_reply)
 
     # 执行本地工具，并带着同一个 tool_call_id 把结果放进历史
@@ -153,9 +146,14 @@ if __name__ == "__main__":
 
 ---
 
-## 3. 在 PowerShell 中运行并观察
+## 3. 运行自己的脚本
 
-打开 VS Code 内置的 PowerShell 终端，填入你的模型密钥和模型名并运行：
+在 VS Code 的「文件 → 打开文件夹」里选中练习文件夹。脚本会把本机时间和当前目录的文件名发给模型服务，建议只放练习材料。没有可用服务时，可直接做[第 02 课](02-shell-loop-agent.md)的离线测试。
+
+<details>
+<summary>连接模型服务并运行脚本</summary>
+
+选择「终端 → 新建终端」，在 PowerShell 里填入服务提供的基础地址、密钥和模型名。
 
 ```powershell
 $env:OPENAI_API_KEY="你的密钥"
@@ -163,6 +161,8 @@ $env:OPENAI_BASE_URL="https://api.openai.com/v1"
 $env:MINIPI_MODEL="你的模型名"
 python lesson1_tool_call.py
 ```
+
+</details>
 
 观察终端打印的三段内容：
 1. 第 1 轮里，模型返回的 `content` 通常是 `null` 或空字符串，而 `tool_calls` 数组里包含了一个 `id` 和 `function.name = "get_local_info"`；
@@ -173,7 +173,7 @@ python lesson1_tool_call.py
 
 ## 4. 动手做个小实验（验证因果）
 
-把 `get_local_info()` 里的返回值临时改成 `"当前时间：2099-01-01，文件只有秘密.txt"`，再跑一遍 `python lesson1_tool_call.py`。先检查打印出来的 `tool_call_id` 是否和第一轮的 `id` 相同，再看第二轮回答是否采用了你提供的日期与文件名。模型可能用不同的措辞。若第 1 轮直接回答，请确认所选模型支持工具调用；若请求返回 401，先核对密钥和服务地址。
+把 `get_local_info()` 的返回值临时改成 `"当前时间：2099-01-01，文件只有秘密.txt"`，在原终端里按向上键调出刚才的运行命令，按回车。对照两轮的 ID 以及最终回答里的日期和文件名。第 1 轮直接回答时，检查模型是否支持工具调用。如果收到 401，核对密钥和服务地址。
 
 ---
 

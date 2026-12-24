@@ -1,0 +1,95 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490" role="img" aria-labelledby="title">
+<title id="title">编程助手循环。读规范、读代码、写测试、跑测试、改代码、再跑测试。调用和结果一起存入会话。</title>
+<style>
+text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.wire{fill:none;stroke:#9eb8ed;stroke-width:7;stroke-linecap:round}
+.signal{fill:none;stroke:#305ccc;stroke-width:14;stroke-linecap:round;opacity:0}
+.tool{fill:white;stroke:#dce8ff;stroke-width:4}
+.flash{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  #still:not(:target) .signal{animation:trip 12s linear var(--delay) infinite;stroke-dasharray:14 110}
+  #still:not(:target) .tool{animation:active 12s linear var(--delay) infinite}
+  #still:not(:target) .flash{animation:again 12s linear var(--delay) infinite;stroke:#305ccc;fill:#e7efff}
+  #still:not(:target) .query{animation:query 2s ease-in-out infinite;stroke-dasharray:20 110}
+  #still:not(:target) .log{animation:log 2s ease-in-out infinite;stroke-dasharray:20 110}
+}
+@keyframes trip{
+  0%,2%{opacity:0;stroke-dashoffset:15}
+  3%{opacity:1;stroke:#305ccc}
+  7%{stroke-dashoffset:-88;stroke:#305ccc}
+  9%{stroke-dashoffset:-88;stroke:#bf480e}
+  13%{stroke-dashoffset:0;opacity:1;stroke:#bf480e}
+  14%,100%{opacity:0;stroke-dashoffset:15;stroke:#bf480e}
+}
+@keyframes again{0%,3%,14%,100%{opacity:0}5%,11%{opacity:1}}
+@keyframes active{0%,3%,14%,100%{stroke:#dce8ff;fill:white}5%,11%{stroke:#305ccc;fill:#e7efff}}
+@keyframes query{0%,1%{opacity:0;stroke-dashoffset:21}2%,16%{opacity:1}18%,100%{opacity:0;stroke-dashoffset:-101}}
+@keyframes log{0%,77%{opacity:0;stroke-dashoffset:21}80%,94%{opacity:1}98%,100%{opacity:0;stroke-dashoffset:-101}}
+</style>
+<rect width="1000" height="490" rx="25" fill="#f5f9ff"/>
+<defs>
+  <path id="read" d="M550 174C622 174 582 77 702 77" pathLength="100"/>
+  <path id="write" d="M550 219C622 219 609 189 702 189" pathLength="100"/>
+  <path id="test" d="M550 271C622 271 609 301 702 301" pathLength="100"/>
+  <path id="edit" d="M550 316C622 316 582 413 702 413" pathLength="100"/>
+  <rect id="tile" width="245" height="90" rx="24"/>
+</defs>
+<g class="wire">
+  <path d="M214 124C308 124 243 222 346 222" stroke="#9eb8ed"/>
+  <path d="M350 275C253 275 307 365 213 365M123 295V201" stroke="#efb18f"/>
+  <use href="#read"/><use href="#write"/><use href="#test"/><use href="#edit"/>
+</g>
+<path fill="#305ccc" d="M329 207l24 15-24 15M681 64l22 13-22 13M681 176l22 13-22 13M681 288l22 13-22 13M681 400l22 13-22 13"/>
+<path fill="#bf480e" d="M231 350l-24 15 24 15M108 215l15-24 15 24"/>
+<g fill="none" stroke="#305ccc" stroke-linecap="round" stroke-width="14">
+  <path class="query" pathLength="100" d="M214 124C308 124 243 222 342 222" opacity="0"/>
+  <path class="log" pathLength="100" d="M350 275C253 275 307 365 222 365" stroke="#bf480e" opacity="0"/>
+</g>
+<g text-anchor="middle">
+  <rect x="37" y="50" width="172" height="136" rx="27" fill="#305ccc"/>
+  <path d="M70 89h106" stroke="white" stroke-width="15" stroke-linecap="round" stroke-dasharray="1 34"/>
+  <text x="123" y="157" fill="white" font-size="48">模型</text>
+  <rect x="38" y="299" width="170" height="136" rx="26" fill="#ffe7d8"/>
+  <path d="M82 332h82M82 352h52" stroke="#bf480e" stroke-width="9" stroke-linecap="round"/>
+  <text x="123" y="412" fill="#ad3c0c" font-size="48">会话</text>
+  <rect x="358" y="126" width="194" height="238" rx="35" fill="#305ccc"/>
+  <path d="M405 179l30 30-30 30M458 239h48" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="15"/>
+  <text x="455" y="319" font-size="54" fill="white">Agent</text>
+</g>
+<g style="--delay:0s">
+  <use href="#read" class="signal"/>
+  <use href="#tile" class="tool" x="713" y="32"/>
+</g>
+<g style="--delay:4s">
+  <use href="#write" class="signal"/>
+  <use href="#tile" class="tool" x="713" y="144"/>
+</g>
+<g style="--delay:6s">
+  <use href="#test" class="signal"/>
+  <use href="#tile" class="tool" x="713" y="256"/>
+</g>
+<g style="--delay:8s">
+  <use href="#edit" class="signal"/>
+  <use href="#tile" class="tool" x="713" y="368"/>
+</g>
+<g style="--delay:2s">
+  <use href="#read" class="signal"/>
+  <use href="#tile" class="tool flash" x="713" y="32"/>
+</g>
+<g style="--delay:10s">
+  <use href="#test" class="signal"/>
+  <use href="#tile" class="tool flash" x="713" y="256"/>
+</g>
+<g fill="none" stroke="#305ccc" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+  <circle cx="758" cy="72" r="17"/><path d="M770 84l16 16"/>
+  <rect x="744" y="165" width="37" height="48" rx="5"/><path d="M753 189h19M762 179v20"/>
+  <path d="M743 286l14 14-14 14M765 314h19" stroke-width="7"/>
+  <path d="M742 434l5-17 27-27 13 13-27 27zM765 400l13 13"/>
+</g>
+<g text-anchor="middle" fill="#1d3557" font-size="42">
+  <text x="865" y="92">读文件</text>
+  <text x="865" y="204">写文件</text>
+  <text x="865" y="316">跑测试</text>
+  <text x="865" y="428">改代码</text>
+</g>
+</svg>

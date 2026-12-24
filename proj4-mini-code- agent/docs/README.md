@@ -1,34 +1,56 @@
-# Mini Pi Py 课程指南
+# Proj 4 · Mini Pi Py 学习路线
 
-这门课带你用**纯 Python 标准库**从零实现一个能在同一会话里持续工作的 Coding Agent。
+[项目首页](../README.md) · [离线演示](../README.md#第一次离线运行) · [六次工具调用](../README.md#复现六次工具调用) · [毕业练习](07-cli-and-capstone.md#capstone)
 
-为了让学习曲线尽可能平滑，课程遵循三条原则：
-1. **先跑通，再加料**：第 01 课不写任何复杂数据结构和安全代码，直接用 50 行 Python 调大模型 API 并完成一次工具调用；第 02 课把它变成单工具（`shell`）的 Loop Agent；后面每一课只解决一个真实遇到的问题。
-2. **逐函数拆解，明确教学分工**：每个函数都会在教程里单独讲清“做什么、为什么这么写、输入输出是什么”，并明确标出两类标签：
-   - **`【动手实现】`**：Agent 核心机制，建议你亲手敲一遍；
-   - **`【直接复制 · 了解原理即可】`**：系统兼容、安全防护、底层流读取等工程辅助代码，直接复制进对应文件即可，重点是看懂它解决了什么问题。
-3. **面向 Windows + VS Code**：建文件夹和改代码都在 VS Code 里直接操作，PowerShell 只用于运行程序和跑测试。
+第 1 轮，模型提出 `read`。第 2 轮，文件内容已经在对话里了。接下来七课，你会亲手写出中间那段程序，让它既能把文件读回来，也能把一次失败的测试送回模型。
 
----
+## 准备两个目录
 
-从仓库根目录运行 `python -m mini_pi.cli --demo --no-session --debug-messages "帮我看看 README.md"`，先在两轮消息里找到同一个调用 ID。随后打开第 01 课，在单独的练习文件夹里写自己的版本。第 02 课的循环测试可以离线完成。
+- **运行现成项目**时，在 `proj4-mini-code- agent/` 里打开终端。这里能同时看到 `mini_pi/`、`tests/` 和 `exercises/`。
+- **跟着讲义写代码**时，另建一个空文件夹。第 01 课写一个脚本，从第 02 课开始逐步搭建自己的 `mini_pi/`。文中的“新建”和“替换”都指练习副本。
 
-## 语法速查（按需查阅）
+还没有可用的模型服务，可以做第 01 课开头的离线观察，再用第 02 课的脚本模型练习循环。第 07 课的修复测试也能离线运行。让模型自行选择工具时，再按[连接说明](../README.md#接入模型服务)配置服务。
 
-- **[第 00 课：本课程用到的 Python 语法与标准库速查](./00-python-basics.md)**
+## 七课主线
 
----
+| 课次 | 这次写什么 | 完成后检查 |
+| --- | --- | --- |
+| [01 第一次工具调用](01-llm-and-tool-call.md) | 用 `lesson1_tool_call.py` 发出请求，把本地结果交回模型 | 请求 ID 和回执的 `tool_call_id` 能配对 |
+| [02 让调用循环起来](02-shell-loop-agent.md) | 写 `run_agent`，接入 `shell` | 模型能收到工具结果，连续调用也有轮数上限 |
+| [03 处理流式响应](03-streaming-and-retry.md) | 拼接分段到达的参数，处理网络中断 | 已经输出过的内容不会因重试再打印一遍 |
+| [04 读写和修改文件](04-minimal-file-tools.md) | 给助手加上 `read`、`write`、`edit` | 待替换的文字出现两次时，工具拒绝改动 |
+| [05 保存会话](05-session-and-context.md) | 分批写入 JSONL，统计上下文用量 | 重开会话后，调用和结果仍能配对 |
+| [06 压缩长对话](06-context-compaction.md) | 折叠较早的长输出，为旧消息生成摘要 | 最近的工具结果仍然完整，能核对摘要是否保留关键约束 |
+| [07 组装命令行程序](07-cli-and-capstone.md) | 接好 `cli.py`，在同一次会话里修改网址生成规则 | 新版合并连续空白，旧版仍保留下划线 |
 
-## 完整课程目录（7 课必修 + 2 课拓展）
+遇到类型标注、回调或文件操作时，查阅[第 00 课 · Python 语法与标准库](00-python-basics.md)。讲义里的“动手实现”适合自己写一遍，“直接复制”部分可以用给出的代码运行，回头再读。
 
-| 阶段 | 课次 | 教程文档 | 本课核心与产出文件 |
-|---|---|---|---|
-| **起步** | 第 01 课 | [01-llm-and-tool-call.md](./01-llm-and-tool-call.md) | 调大模型 API + 第一次工具调用（单文件 `lesson1_tool_call.py`） |
-| **核心循环** | 第 02 课 | [02-shell-loop-agent.md](./02-shell-loop-agent.md) | 单工具（`shell`）Loop Agent：`mini_pi/tools_shell.py`、`mini_pi/agent.py`、`mini_pi/llm.py`（基础版）、`tests/test_agent.py` |
-| **流式与重试** | 第 03 课 | [03-streaming-and-retry.md](./03-streaming-and-retry.md) | 升级 `mini_pi/llm.py`（SSE 流式解析 + 退避重试）、`tests/test_llm.py` |
-| **极简 4 工具** | 第 04 课 | [04-minimal-file-tools.md](./04-minimal-file-tools.md) | 从纯 Shell 痛点引出 `read`/`write`/`edit`：`mini_pi/tools_files.py`、`tests/test_tools.py` |
-| **会话与观测** | 第 05 课 | [05-session-and-context.md](./05-session-and-context.md) | JSONL 会话持久化与上下文统计：`mini_pi/session.py`（前半部分）、`tests/test_session.py` |
-| **上下文压缩** | 第 06 课 | [06-context-compaction.md](./06-context-compaction.md) | 两层上下文治理（微压缩 + 按批次摘要压缩）：补全 `mini_pi/session.py` 与 `tests/test_session.py` |
-| **CLI 与毕业实战** | 第 07 课 | [07-cli-and-capstone.md](./07-cli-and-capstone.md) | 组装交互式终端与同会话兼容改造验收：`mini_pi/cli.py`、`tests/test_e2e.py` |
-| **拓展 A** | 第 08 课 | [08-extension-skills.md](./08-extension-skills.md) | Skills 按需加载：`mini_pi/extensions/skills.py`、接入 `cli.py`、`tests/test_extensions.py` |
-| **拓展 B** | 第 09 课 | [09-extension-mcp.md](./09-extension-mcp.md) | MCP 最小客户端：`mini_pi/extensions/mcp.py`、接入 `cli.py`、补全 `tests/test_extensions.py` |
+## 在编辑器里运行测试
+
+**运行完整项目。** 在 VS Code 的「运行和调试」中，选择[读取 README、修复练习或全部测试](../README.md#第一次离线运行)。全部测试包含 18 项，其中 1 项会在临时文件夹里完成整次修复。
+
+**只跑一课。** 下面的步骤也适用于你自己编写的练习副本。
+
+1. 用「文件 → 打开文件夹」打开包含 `mini_pi/` 和 `tests/` 的目录。装好 Microsoft 的 Python 扩展后，打开任意一个 `.py` 文件。
+2. 点击左侧烧杯图标「测试」，选择「配置 Python 测试」，依次选 `unittest`、`tests` 目录和匹配 `test_*.py` 的文件模式。已有配置时直接展开测试列表。
+3. 找到当前课的测试文件，点击旁边的运行按钮。绿色对勾表示通过，点开失败项可以跳到对应断言。新建的文件没出现时，保存文件并点击测试视图顶部的刷新按钮。
+
+第 02 课的 `test_agent.py` 包含两项测试，分别检查工具结果回传和轮数上限。第 07 课的 `test_e2e.py` 把六次工具调用放进一个场景，场景中的两项新旧接口测试由子进程执行。
+
+<details>
+<summary>命令行替代方法</summary>
+
+在包含 `tests/` 的目录下运行，文件名可替换成对应课的测试文件名。
+
+```powershell
+python -m unittest discover -s tests -p "test_agent.py" -v
+```
+
+</details>
+
+[VS Code 官方测试指南](https://code.visualstudio.com/docs/python/testing) · [Python 调试指南](https://code.visualstudio.com/docs/python/debugging)
+
+## 两课拓展
+
+- [08 Skills](08-extension-skills.md)　给模型一份技能目录，等任务用到某项技能时，再读取它的完整说明。
+- [09 MCP](09-extension-mcp.md)　通过标准输入输出连接本地工具服务，把外部工具接入已有循环。

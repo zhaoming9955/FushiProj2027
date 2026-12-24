@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="364" viewBox="0 0 1140 364" role="img" aria-labelledby="title">
+<title id="title">修复前 slugify 生成 hello---world，修复后生成 hello-world。旧入口 legacy_slug 仍生成 hello_world。</title>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.value{font-family:Consolas,"Liberation Mono",monospace;font-weight:bold}
+</style>
+<defs>
+  <g id="ok"><circle r="25" fill="#305ccc"/><path d="M-11 0l8 8 15-17" stroke="white" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="fail"><circle r="25" fill="#bf480e"/><path d="M-9 -9l18 18M-9 9l18-18" stroke="white" stroke-width="6" stroke-linecap="round"/></g>
+</defs>
+<rect width="1140" height="364" rx="25" fill="#f5f9ff"/>
+<g text-anchor="middle" fill="#1d3557" font-size="41">
+  <text x="424" y="73">修复前</text>
+  <text x="900" y="73">修复后</text>
+</g>
+<path d="M46 221H1094" stroke="#dce8ff" stroke-width="3" stroke-dasharray="7 9"/>
+<g transform="translate(0 154)">
+  <text x="49" y="15" fill="#1d3557" font-size="40">新入口</text>
+  <path d="M621 0h68m-16-16 16 16-16 16" fill="none" stroke="#7897d5" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <use href="#fail" transform="translate(558 0) scale(1)"/>
+  <text class="value" x="230" y="13" font-size="39" fill="#ad3c0c">hello---world</text>
+  <use href="#ok" transform="translate(1037 0) scale(1)"/>
+  <text class="value" x="709" y="13" font-size="39" fill="#1d3557">hello-world</text>
+</g>
+<g transform="translate(0 286)">
+  <text x="49" y="15" fill="#1d3557" font-size="40">旧入口</text>
+  <path d="M621 0h68m-16-16 16 16-16 16" fill="none" stroke="#7897d5" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <use href="#ok" transform="translate(558 0) scale(1)"/>
+  <text class="value" x="230" y="13" font-size="39" fill="#1d3557">hello_world</text>
+  <use href="#ok" transform="translate(1037 0) scale(1)"/>
+  <text class="value" x="709" y="13" font-size="39" fill="#1d3557">hello_world</text>
+</g>
+</svg>
