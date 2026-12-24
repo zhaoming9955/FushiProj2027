@@ -1,5 +1,5 @@
 <svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="416" viewBox="0 0 1000 416" role="img" aria-labelledby="title">
-<title id="title">Qwen3 工具调用。先查联系人，收到邮箱再请求发信，最后读取发送回执。</title>
+<title id="title">合并微调权重后的 Qwen3。程序按题目模拟联系人查询和发信回执。</title>
 <style>
 text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion: no-preference){
@@ -27,11 +27,10 @@ text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-s
 <path d="M576 61l25 16-25 16M576 261l25 16-25 16" fill="#305ccc"/>
 <path d="M350 172l-25 16 25 16M350 250l-25 16 25 16" fill="#bf480e"/>
 <g text-anchor="middle" fill="white">
-  <rect x="52" y="89" width="256" height="154" rx="32" fill="#305ccc"/>
+  <rect x="47" y="87" width="264" height="242" rx="37" fill="#305ccc"/>
   <path d="M97 133h167" stroke="white" stroke-width="16" stroke-linecap="round" stroke-dasharray="1 40"/>
-  <text x="180" y="207" font-size="58">Qwen3</text>
-  <rect x="52" y="255" width="256" height="72" rx="25" fill="#bf480e"/>
-  <text x="180" y="308" font-size="48">LoRA</text>
+  <text x="179" y="219" font-size="58">Qwen3</text>
+  <text x="179" y="288" font-size="43">已微调</text>
 </g>
 <g stroke="#dce8ff" stroke-width="4" fill="white">
   <rect x="619" y="34" width="339" height="146" rx="33"/>
@@ -50,6 +49,6 @@ text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-s
 </g>
 <g text-anchor="middle" fill="#1d3557" font-size="44">
   <text x="845" y="123">查联系人</text>
-  <text x="845" y="325">发邮件</text>
+  <text x="845" y="325">模拟发信</text>
 </g>
 </svg>

@@ -376,11 +376,7 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-在 PowerShell 中运行全量测试：
-
-```powershell
-python -m unittest discover -s tests -v
-```
+打开[测试视图](README.md#在编辑器里运行测试)，展开 `tests`，点击 `test_extensions.py` 旁的运行按钮。本课修改了命令行入口，也请点击顶部的“运行所有测试”检查其他功能。
 
 在 `test_cli_mcp_stdio_tool_round_trip` 中，测试从 `main` 传入 `--mcp`，启动真实的本地测试进程。脚本模型确认工具列表含 `mcp_add_numbers`，调用后收到 `42`。可以临时断开 `extra_tools` 的传递，看到用例失败后再恢复。
 

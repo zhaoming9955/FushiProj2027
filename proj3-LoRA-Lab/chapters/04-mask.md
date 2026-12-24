@@ -2,13 +2,18 @@
 
 [上一章](03-baseline.md)　·　[课程目录](../README.md)　·　[函数索引](../函数索引.md)　·　[下一章](05-sft.md)
 
-先回想 [Proj 2 的答案掩码](../../proj2-minigpt/docs/09_sft_dataset.md)。那时一篇故事配一个回答，现在张伟这条对话有三轮助手输出。把它拆开，每次只给一轮输出打分。
+[Proj 2 的答案掩码](../../proj2-minigpt/docs/09_sft_dataset.md)把损失集中在回答部分。张伟的邮件有三轮助手输出，程序把它拆成三条样本，每条只给当前这轮输出算损失。
 
-`inspect` 要先按[第 1 章](01-setup.md)装好训练依赖，包括 PyTorch。运行时只加载分词器，不需要模型权重或显卡。
+可以直接对照下表和[训练对话第 1 行](../data/sft_train.jsonl#L1)。自行运行 `inspect` 需要安装[第 1 章](01-setup.md#shell)的训练依赖并准备分词器，CPU 即可，无需模型权重。
+
+<details>
+<summary>可选 · 打印三轮标签</summary>
 
 ```powershell
 & $py src/train.py inspect --model $model
 ```
+
+</details>
 
 在输出里找到 `turn 1`、`turn 2`、`turn 3` 以及 `SFT targets`。使用 Qwen3-0.6B 分词器时，32 条训练对话会展开成 40 条训练目标，全部 40 条里最长的一条为 747 个词元（来自后面某条较长样本）。张伟这一条产生的前三行在同一批次里对齐到 746 个位置：
 
@@ -24,12 +29,12 @@
 
 图里直观展示了为什么不能让整段对话都算损失：模型需要读到系统提示、用户输入和工具回执，但不该学着去替用户提问或替系统伪造回执。
 
-### 两个容易卡壳的底层机制
+### 模板和标签各管什么
 
-在读代码之前，先把下面两件事弄明白，看源码时会顺畅很多：
+把“模型能读到什么”和“哪些位置要打分”分开理解。
 
-1. **为什么 Qwen3 要逐轮独立渲染，而不是整段对话一次性打掩码？**  
-   调用 `render(..., enable_thinking=False)` 时，Qwen3 聊天模板会在**最后一条正在生成/待学习的助手回合**前自动插入空的思考标记 `<think>\n\n</think>\n\n`，形如：
+1. **每一轮单独渲染聊天模板。**
+   项目的 `render()` 调用聊天模板时传入 `enable_thinking=False`。Qwen3 聊天模板会在**最后一条正在生成/待学习的助手回合**前自动插入空的思考标记 `<think>\n\n</think>\n\n`，形如：
    ```text
    <|im_start|>assistant
    <think>
@@ -41,8 +46,8 @@
    </tool_call><|im_end|>
    ```
    但在多轮对话的历史回合里，模板渲染出的空思考前缀与最后一轮可能不一致。为了保证训练时的前缀格式与推理时调用 `add_generation_prompt=True` 严丝合缝，本项目选择把每个助手回合拆成独立样本单独渲染。
-2. **为什么屏蔽位置填 `-100`，而且 `labels` 不需要手动左移一格？**  
-   PyTorch 的交叉熵损失 `CrossEntropyLoss` 默认设置了 `ignore_index=-100`，所以把前缀和右侧补齐位置都填成 `-100`，它们就会在算梯度时被跳过。同时，HuggingFace 的因果语言模型在内部会自动做下一词元移位（例如 `input_ids` 为 `[A, B, C, EOS]` 时，用位置 0 的输出去预测 `labels[1]` 即 `B`，以此类推），因此传给模型的 `labels` 在目标段直接与 `input_ids` 一一对齐即可，自己再错开一格反而会训歪。
+2. **标签填 `-100` 的作用。**
+   交叉熵默认忽略值为 `-100` 的标签，这些位置不直接贡献损失。模型仍会读取前缀，回答的损失也能通过注意力沿前缀的计算路径反向传播。右侧补齐位置还要用 `attention_mask` 遮住。模型内部已做下一词元移位，例如用位置 0 的输出预测 `labels[1]`。因此在回答区，`labels` 和 `input_ids` 按同一位置填写。
 
 ## 4.1 从命令找到执行分支
 
@@ -66,11 +71,11 @@ def parse_args():
     return p.parse_args()
 ```
 
-位置参数 `stage` 决定走检查、SFT、合并还是 DPO 分支；本章先保持其余超参数默认。运行 `& $py src/train.py --help` 可查看全部选项。
+位置参数 `stage` 选择下面四个分支。本章使用 `inspect`，保留其他参数的默认值。
 
 <a id="train-main"></a>
 
-### `main()`　看懂四个分支的先后顺序
+### `main()`　区分四个运行分支
 
 [src/train.py · 233–261 行](../src/train.py#L233-L261)
 
@@ -106,7 +111,14 @@ def main():
     fit(trainer, tok, dest)
 ```
 
-脚本入口先跑 `check_data()` 与路径校验，再按阶段分流：`dpo` 只需加载分词器，不必重复分词 SFT 数据；`inspect` 顺带核验 `dpo_train` 能否切开并打印首条样本后直接退出，不会加载模型权重；`merge` 走 CPU 合并流程；只有 `sft` 和 `dpo` 会检查原生 BF16 显卡并进入 `fit()`。
+四个分支都会检查数据与路径，区别在于是否加载模型权重，以及接下来做什么。
+
+| 分支 | 需要的材料 | 运行结果 |
+| --- | --- | --- |
+| `inspect` | 训练依赖和分词器 | 检查 SFT 标签及偏好对，打印样本后退出，不加载模型权重 |
+| `sft` | 原模型和示范数据 | 在支持原生 BF16 的 CUDA 显卡上训练第一份适配器 |
+| `merge` | 原模型和 SFT 适配器 | 在 CPU 上合并权重，保存并重载 |
+| `dpo` | 合并后的模型和偏好对 | 跳过 SFT 数据的重复分词，加载合并权重，在支持原生 BF16 的 CUDA 显卡上训练第二份适配器 |
 
 <a id="train-stage-paths"></a>
 
@@ -128,7 +140,7 @@ def stage_paths(args):
     return base, dest
 ```
 
-这里同时完成输入/输出路径映射和防呆保护：`merge` 要求先有 `sft/adapter_config.json`，`dpo` 要求先有 `merged/config.json`，且只要目标目录已存在就会拒绝覆盖。想重跑一轮新实验时，直接给 `$run` 换个新目录名，不要只把中间一步指到别处。
+打开实验目录，合并时核对 `sft/adapter_config.json`，做 DPO 时核对 `merged/config.json`。训练和合并会拒绝覆盖已经存在的目标目录。重复实验时，整组步骤都使用同一个新目录。
 
 <a id="train-prepare-inputs"></a>
 
@@ -168,7 +180,7 @@ def render(tok, messages, generate):
     )
 ```
 
-把 `messages` 和四个工具定义交给 Qwen3 自带的聊天模板。`generate=True` 会在末尾补上等待助手开口的前缀，`False` 则用于渲染已有回复；设置 `tokenize=False` 是为了先拿到纯字符串，方便下一步切分与校验。
+把 `messages` 和四个工具定义交给 Qwen3 自带的聊天模板。`generate=True` 会在末尾补上等待助手开口的前缀，`False` 则用于渲染已有回复；设置 `tokenize=False` 是为了拿到纯字符串，方便下一步切分与校验。
 
 <a id="common-split-turn"></a>
 
@@ -203,7 +215,7 @@ def split_turn(tok, history, reply):
 - **非空回答检查**（`len(b) < 2`）：因为最后一个位置固定是结束符 `eos_token_id`，长度小于 2 就意味着正文为空。
 - **禁止静默截断**：超过 `LIMIT = 1536` 直接报错，防止末尾结束符被悄悄裁掉导致模型学不会停止。
 
-如果换模型或模板时这里报边界错，可先打印 `repr(prefix[-100:])` 和 `repr(full[len(prefix)-100:len(prefix)+60])` 检查换行与特殊标记。
+如果换模型或模板时这里报边界错，可打印 `repr(prefix[-100:])` 和 `repr(full[len(prefix)-100:len(prefix)+60])` 检查换行与特殊标记。
 
 <a id="common-supervised"></a>
 
@@ -292,6 +304,9 @@ def check_target(batch, index, row, prefix, tok):
 
 下面在内存里故意把前缀最后一个 `-100` 放开，测试检查函数是否真能抓出来：
 
+<details>
+<summary>可选 · 故意放开一个标签，检查程序能否发现错误</summary>
+
 ```powershell
 @'
 import sys
@@ -308,6 +323,8 @@ else:
     raise AssertionError("检查遗漏了一个前缀词元")
 '@ | & $py - $model
 ```
+
+</details>
 
 看到打印“掩码或目标错误”才算通过。这一步只改了内存对象，重新跑一次 `inspect` 确认一切正常，就能进入第 5 章挂上 LoRA 开训。
 

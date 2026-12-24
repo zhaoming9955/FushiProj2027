@@ -2,24 +2,28 @@
 
 [上一章](04-mask.md)　·　[课程目录](../README.md)　·　[函数索引](../函数索引.md)　·　[下一章](06-merge.md)
 
-掩码核对无误后，就可以挂上 LoRA 做监督微调了。本章只跑两步参数更新（`--steps 2`），先确认目录、显存、日志和适配器保存全链路畅通，再决定要不要跑满整轮。
+这次监督微调只更新两步。练习目标是确认新加的适配器没有改变初始输出、训练时只有选中的参数会更新、结果可以保存。没有显卡也能对照[验证记录](../验证记录.md)阅读本章。
 
 ## 5.1 启动 SFT
 
+实际训练请在[第 1 章配置好的终端](01-setup.md#shell)运行。
+
+<details>
+<summary>单卡实验 · 更新两步并保存适配器</summary>
+
 ```powershell
 & $py src/train.py sft --model $model --out $run --steps 2
-Get-ChildItem "$run/sft" -File | Select-Object Name,Length
-Get-Content "$run/sft/adapter_config.json" -Encoding UTF8 | ConvertFrom-Json |
-    Select-Object r,lora_alpha,lora_dropout,target_modules
 ```
 
-终端跑完后，别急着盯 loss，先看这两行关键信号：一是 `base vs fresh`（刚挂上 LoRA 时，同一输入末位 logits 的最大绝对差应为 `0.0`），二是 `trainable params`——0.6B 在秩 16、七个投影下的可训练参数为 10,092,544 个；如果换成 1.7B 的同配置，按层结构计算为 17,432,576 个。
+</details>
+
+输出里有两个检查点。`base vs fresh` 比较原模型和刚挂上适配器的模型，本次探针的末位 logits 最大绝对差为 `0.0`。在 0.6B 模型上，秩为 16、每层七个投影都挂载时，`trainable params` 为 10,092,544。训练完成后，在左侧资源管理器展开 `runs/demo/sft`，打开 `adapter_config.json` 核对秩 `r` 和目标层 `target_modules`。
 
 ![LoRA 低秩分解与三档挂载范围](../figures/02-lora.svg)
 
 ### 从一个投影层看懂 LoRA
 
-把输入 $x$ 写成长度为 $k$ 的列向量，投影层的权重 $W_0 \in \mathbb{R}^{d \times k}$ 把它变成长度为 $d$ 的输出。LoRA 冻结 $W_0$，在旁边加两步。先用 $A \in \mathbb{R}^{r \times k}$ 把输入压到 $r$ 维，再用 $B \in \mathbb{R}^{d \times r}$ 把它变回 $d$ 维。两条路径的结果就能相加。推理时的计算如下。
+把输入 $x$ 写成长度为 $k$ 的列向量，投影层的权重 $W_0 \in \mathbb{R}^{d \times k}$ 把它变成长度为 $d$ 的输出。LoRA 冻结 $W_0$，在旁边加两步。用 $A \in \mathbb{R}^{r \times k}$ 把输入压到 $r$ 维，再用 $B \in \mathbb{R}^{d \times r}$ 把它变回 $d$ 维。两条路径的结果就能相加。推理时的计算如下。
 
 $$h = W_0 x + \frac{\alpha}{r} B A x$$
 
@@ -99,7 +103,7 @@ def training_options(args, dest):
 
 有两个工程细节值得留意：
 
-- `gradient_checkpointing` 通过反传时重算激活值来省显存；配合冻结基座的 LoRA 训练时，必须把 `use_reentrant` 设为 `False`，否则 PyTorch 默认的重入式检查点容易触发梯度告警甚至导致旁路梯度断流。
+- 本项目用 `gradient_checkpointing` 在反向传播时重算部分中间结果，以减少显存占用。设置 `use_reentrant=False`，避免重入式检查点对输入、输出梯度的要求影响冻结基座时的适配器训练。
 - `save_strategy="no"` 关闭了中途定期存档，只在训练结束后由 `fit()` 统一落盘，因此中途强制打断不会留下检查点。
 
 <a id="train-probe"></a>
@@ -162,7 +166,7 @@ def build_sft(model, cfg, opts, tok, rows, collate, ids):
     )
 ```
 
-挂载前后各跑一次 `probe()`，并用零容差 `assert_close` 验证“零初始化的 LoRA 不改变原模型输出”。若这里触发断言，优先排查模型是否处于 `eval()` 模式（dropout 是否关闭）以及初始化配置。校验通过后才把训练集和验证集交给 `Trainer`。
+挂载前后各跑一次 `probe()`，并用零容差 `assert_close` 验证“零初始化的 LoRA 不改变原模型输出”。若这里触发断言，检查模型是否处于 `eval()` 模式（dropout 是否关闭）以及初始化配置。校验通过后才把训练集和验证集交给 `Trainer`。
 
 <a id="train-fit"></a>
 
@@ -194,17 +198,22 @@ def fit(trainer, tok, dest):
 | `adapter_config.json` | 能读出预期的 `r`、`lora_alpha` 和 `target_modules` |
 | `adapter_model.safetensors` | 权重文件存在且大小非零 |
 
-如果遇到显存不足（OOM），先用 `nvidia-smi` 检查是否有其他进程占卡。由于微批量已经是 1，调大 `--accum` 无法把单条超长样本再拆小，此时应先切回 0.6B，或检查是否混入了过长的自定义对话。
+显存不足时，可以在任务管理器的“性能 → GPU”查看专用显存占用。微批量已经是 1，增大 `--accum` 不会把单条样本拆小。可检查自定义对话是否过长，或使用 0.6B 模型。
 
 ## 5.4 可选练习：换一组挂载配置
 
 主线继续保留 `$run`，下面另开目录观察“秩 8 + 仅挂载 `q/v`”的参数量变化。注意这次同时改了两个变量，不要把准确率差异单独归因给秩：
 
+<details>
+<summary>可选 · 用另一个目录比较参数量</summary>
+
 ```powershell
 & $py src/train.py sft --model $model --out runs/qv8 --target qv --rank 8 --steps 2
 ```
 
-如果要做严谨的消融对比，应控制单一变量：先固定 `rank=16` 对比 `qv`、`attn`、`all`；再固定 `all` 对比秩 `4、8、16、32`。每组换独立输出目录，保持数据、随机种子和步数相同，再按第 6 章合并并记录漏掉的具体题号。
+</details>
+
+比较挂载范围时固定 `rank=16`，分别选择 `qv`、`attn`、`all`。比较秩时固定 `all`，分别试 4、8、16、32。每组用独立输出目录，保持数据、种子和步数相同，按第 6 章合并后逐题比较。
 
 ---
 

@@ -1,6 +1,6 @@
 # 第 05 课：JSONL 会话持久化与上下文观测
 
-大模型本身不保存状态。多轮对话之所以能“记住”第 1 轮的要求，全靠我们把本次会话的历史按批次落盘，并在下一轮发给模型。同时，在学习上下文压缩之前，你必须先能**亲眼看到每次到底发了哪些消息给模型、大概占了多少 Token**。
+第 1 轮要求“保留旧接口”，第 2 轮只说“按新规则改代码”。这条要求还能传到模型，是因为程序把历史消息带进了下一次请求。当前进程可以在内存里保留消息，写入 JSONL 则让你关闭程序后还能恢复会话。
 
 **本课产出文件**：
 - 新建 `mini_pi/session.py`（前半部分：会话落盘与上下文统计；第 06 课再往文件末尾追加压缩函数）
@@ -14,12 +14,12 @@
 2. **`Session.open(sessions_dir, session_id)`** `【动手实现】`：
    - 不传 `session_id` 时创建新 `.jsonl` 文件；
    - 传入 `session_id` 时逐行解析已有记录。如果程序上次写到最后一行时意外中断留下半截残片，按字节找到最后一条完整记录，截掉尾部残片，再继续追加。如果完整记录只缺换行，补上换行。遇到中间行损坏则报错并保留文件原状。
-3. **`Session._append_record` / `append_batch` / `append_compaction`** `【动手实现】`：以追加模式写入一行 JSON 并调用 `os.fsync()` 落盘。每个批次（`kind: "batch"`）把一次工具调用的 `assistant(tool_calls)` 和对应的全部 `tool` 结果打包在一起。
+3. **`Session._append_record`、`append_batch` 和 `append_compaction`** 把每条记录追加为一行 JSON，并调用 `os.fsync()`。用户发言和普通答复可以各自成批。遇到工具调用时，助手的整条请求和对应的所有工具结果放在同一个批次里。
 4. **`Session.get_all_batches` / `get_visible_batches` / `get_visible_messages`** `【动手实现】`：
    - `get_all_batches()` 始终返回完整原始历史，供回溯排查；
-   - `get_visible_batches()` 计算实际发给模型的视图：若存在压缩检查点（`kind: "compaction"`），自动拼接为「最新摘要 + 保留的近期批次 + 压缩后新增批次」。
+   - `get_visible_batches()` 计算当前可见的历史。有压缩记录时，返回最新摘要、保留的近期批次和压缩后新增的批次。送给模型前，还可以折叠里面过长的旧工具输出。
 5. **`list_sessions(sessions_dir)`** `【直接复制 · 了解原理即可】`：扫描目录下全部 `.jsonl` 文件并按最近修改时间倒序返回。
-6. **`estimate_tokens(value)` 与 `format_context_stats(messages, system, budget)`** `【动手实现】`：用 `UTF-8 字节数 / 3` 保守估算 Token 数，格式化输出系统提示词、对话消息占比以及每条消息的前 70 字摘要（供 CLI 的 `/context` 与 `--debug-messages` 使用）。
+6. **`estimate_tokens` 和 `format_context_stats`** 用 UTF-8 字节数除以 3 并向上取整，粗略估算系统提示和消息的长度。工具定义没有计入。这与服务端实际分词结果可能有出入。调试面板里的每条预览最多显示 70 个字符，连续空白会合并。
 
 ---
 
@@ -268,11 +268,7 @@ if __name__ == "__main__":
 
 恢复后再追加一条消息，再次关闭、打开，检查三条历史都在。第二个测试覆盖完整 JSON 缺少行尾换行，以及日志中段损坏的情况。
 
-在 PowerShell 中运行测试：
-
-```powershell
-python -m unittest tests/test_session.py -v
-```
+打开[测试视图](README.md#在编辑器里运行测试)，展开 `tests`，点击 `test_session.py` 旁的运行按钮。
 
 ---
 

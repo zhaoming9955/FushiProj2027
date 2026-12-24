@@ -18,8 +18,8 @@
 2. **`build_tool_map(root, shell_only)`** `【动手实现】`：按 `--shell-only` 决定只挂载 `shell`，还是挂载完整的 4 工具（`shell` + `read` + `write` + `edit`）。
 3. **`ask_once(prompt, state)`** `【动手实现】`：
    - 定义 `on_event`：模型正文打印到 `stdout`，工具进度和 `--debug-messages` 上下文统计打印到 `stderr`；
-   - 定义 `prepare`：每轮调用模型前先检查预算执行 `compact_session`，再做 `micro_compact`；
-   - 调用 `run_agent(...)` 完成本轮执行并落盘。
+   - 定义 `prepare`：保存会话时按预算尝试 `compact_session`，随后对可见消息执行 `micro_compact`。关闭会话保存时仅执行后者。
+   - 调用 `run_agent(...)` 完成本轮执行，启用会话保存时按批次写入日志。
 4. **`handle_slash_command(line, state)`** `【动手实现】`：处理交互模式下的 `/help`、`/context`、`/compact`、`/sessions`、`/resume`。
 5. **`start_interactive(state)` 与 `main(argv)`** `【直接复制 · 了解原理即可】`：使用标准库 `argparse` 解析命令行参数，支持交互式多轮对话与单次命令执行，并捕获 `KeyboardInterrupt`（`Ctrl+C`）。
 
@@ -268,38 +268,60 @@ if __name__ == "__main__":
 
 ## 3. 毕业题 · 给已有项目改 URL 规则
 
-先在成品项目 `proj4-mini-code- agent/` 里运行下面两行。第一行跑旧测试，第二行让两个入口分别处理各自的例子。
+### 在成品里观察修复
 
-```powershell
-python -m unittest discover -s exercises/slugify -v
-python -c "from exercises.slugify.slug import legacy_slug, slugify; print(legacy_slug('Hello World')); print(slugify('Hello   World'))"
+在 VS Code 打开 `proj4-mini-code- agent`，从“运行和调试”中选择“修复练习”。按[项目首页的断点步骤](../README.md#复现六次工具调用)，在第 4 和第 6 次调用后查看 `last` 里的 `content`。一次返回退出码 1，另一次返回 0。打开[起始代码](../exercises/slugify/slug.py)会发现文件仍然保持原样，测试修改的是临时副本。
+
+### 在自己的副本里练习
+
+1. 在文件管理器里复制 [slugify 起始文件夹](../exercises/slugify)，粘贴到练习项目的 `playground` 下。展开 `playground/slugify`，应能看到 `slug.py`、`docs_spec.md` 和 `test_legacy.py`。
+2. 点击“文件 → 新建窗口”，在新窗口里只打开刚复制的 `playground/slugify` 文件夹。在左侧烧杯图标“测试”中配置 `unittest`，测试目录选当前文件夹 `.`，文件模式选 `test_*.py`。点击 `test_legacy.py` 旁的运行按钮，确认旧测试通过。这个文件只定义了测试类，直接点击编辑器里的“运行 Python 文件”不会执行测试。
+3. 在副本中新建 `test_slugify.py`，粘贴下方代码并保存。点击测试面板的刷新按钮，展开新文件，运行这两项测试。改动前，两项都应失败。点开失败项，比对实际值和期望值。
+
+```python
+import unittest
+
+from slug import slugify
+
+
+class TestSlugify(unittest.TestCase):
+    def test_spaces(self):
+        self.assertEqual(slugify("Hello   World"), "hello-world")
+
+    def test_tab(self):
+        self.assertEqual(slugify("Hello\tWorld"), "hello-world")
 ```
 
-旧测试通过，两个输出依次是 `hello_world` 和 `hello---world`。旧测试只管第一个函数。要让第二个函数的问题暴露出来，得为新版规则再写一条测试。
+可以自己改 `slug.py`，也可以让接入模型服务的助手在练习副本里修改。完成后点击测试面板的“运行所有测试”。**这里应有三个绿色对勾**，包括原有的旧入口测试和刚增加的两项。成品的离线脚本只覆盖旧入口和连续空格，制表符是本节新增的练习。
 
-在看参考测试之前，先在 VS Code 中将课程仓库的 [slugify 起始文件夹](../exercises/slugify) **复制**到自己练习项目的 `playground/slugify`。保留原件，方便重做。起始目录里有旧代码、旧接口测试和新版规范，回归测试可以离线运行。
+<details>
+<summary>选做 · 让模型在同一次会话中改代码并保留旧约束</summary>
 
-1. 切回自己的练习项目根目录，运行 `python -m unittest discover -s playground/slugify -v`，先确认旧接口测试通过。按 `docs_spec.md` 写一个新测试，覆盖连续空格与制表符，记下修改前的失败。
-2. 配置真实模型后，用下面的命令打开一场新会话。先告诉 Agent “后续改造必须保留 `legacy_slug` 的下划线行为”，下一轮仅说“按工作区规范修复新版 URL，并运行测试”。把如何定位文件和修复实现留给 Agent。
-3. 用 `/context` 查看消息，历史足够长时用 `/compact` 压缩，再用 `/context` 查看历史摘要。如果返回“当前历史较短”，继续让 Agent 核对规范和测试，积累更多批次后再试。最后自己再运行一次第 1 步的测试命令。
+按[模型服务说明](../README.md#接入模型服务)配置服务地址、模型名和密钥。回到包含 `mini_pi/` 和 `playground/` 的项目窗口，打开 PowerShell。命令会让模型使用本机工具，请使用不含私人文件的练习副本。
 
 ```powershell
-python -m mini_pi.cli --model YOUR_MODEL --cwd ./playground/slugify --budget 1200 --debug-messages
+python -m mini_pi.cli --cwd ./playground/slugify --budget 1200 --debug-messages
 ```
 
-交作业时附三份证据：新版测试在修改前的失败输出、新旧测试在修改后同时通过的输出，以及压缩后仍能看到旧入口约束的摘要片段。若模型漏掉约束，记录实际摘要并说明漏了什么。暂时没有模型服务时，可以独立完成代码和测试，用下一节的离线用例观察压缩；在作业中标明哪一步用的是脚本模型。
+第一轮告诉助手“后续改造必须保留 legacy_slug 的下划线行为”。第二轮只说“按工作区规范修复新版 URL，并运行测试”。记录模型实际提出的调用和工具返回的结果。
+
+在交互窗口输入 `/context` 查看各条消息的开头。用 `/compact` 手动请求摘要。如果历史太短或摘要没有缩短内容，程序不会新增压缩记录。可以继续核对文件和测试后再试。
+
+每条消息的预览最多只有 70 个字符。要确认约束是否保留，请在 VS Code 展开 `playground/slugify/.mini-pi-py/sessions`，打开本次会话的 JSONL 文件，查找最后一条 `"kind": "compaction"` 记录，核对 `summary` 的完整内容。没有记录时，注明这次未产生摘要。
+
+</details>
+
+交作业时附上改动前的失败输出、改动后新旧测试的结果。做了摘要实验的同学也请附上保留或遗漏旧约束的证据，标明是脚本模型还是真实模型。
 
 ## 4. 用脚本模型做可重复的回归测试
 
-只读成品时，在 `proj4-mini-code- agent/` 里运行 `python -m unittest discover -s tests -p "test_e2e.py" -v`。它会单独搭建临时目录，不会修改你刚才的练习。输出中的 `Ran 1 test` 指下面这一个完整场景。场景内先跑一项失败的新测试，修复后再跑新旧两项，子进程输出交给脚本检查。
-
-下面的 `ScriptedCapstoneLLM` 预先给出工具调用顺序和摘要。读写文件、执行测试和保存会话都在临时目录中真实发生。这个用例用于检查组件接线；上一节的自由作答另外考察真实模型能否选对工具、学员能否判断任务是否完成。
+`ScriptedCapstoneLLM` 按脚本提供调用顺序、修改内容和摘要。程序实际读写临时文件、执行测试并保存会话。外层只报告 `Ran 1 test`，因为两次子进程运行都由同一个测试方法检查。
 
 毕业实战场景同时检验四件事：
 1. **第 1 轮用户约束**：保留旧入口 `legacy_slug` 的下划线行为（后续不再重述）；
 2. **工作区规范文档**：`docs_spec.md` 写明新版 `slugify` 将连续空白压缩为单个 `-`；
 3. **读写改闭环**：`read` 看规范与代码 → `write` 新建 `test_slugify.py` → `shell` 跑失败 → `edit` 改 `slug.py` → `shell` 跑通过；
-4. **低预算压缩**：中途触发上下文压缩，验证旧约束仍在摘要里、近期工具批次成对保留。
+4. **低预算压缩**：中途触发上下文压缩，验证旧约束仍在摘要里。近期工具批次是否成对保留由[第 06 课](06-context-compaction.md)的会话测试另行核对。
 
 在 `tests/` 下新建 `tests/test_e2e.py`，写入以下完整代码：
 
@@ -447,11 +469,7 @@ if __name__ == "__main__":
 
 ## 5. 运行回归测试
 
-在 PowerShell 中运行全量测试：
-
-```powershell
-python -m unittest discover -s tests -v
-```
+打开[测试视图](README.md#在编辑器里运行测试)，展开 `tests`，点击 `test_e2e.py` 旁的运行按钮。本课修改了命令行入口，也请点击顶部的“运行所有测试”检查其他功能。
 
 
 ---

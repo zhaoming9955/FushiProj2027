@@ -71,7 +71,7 @@ class Tool:
 
 这段虽然短，但有几个 Python 基础薄弱的同学容易卡住的地方，我们逐个拆开看：
 
-- **`from __future__ import annotations`**：写在文件最顶部，作用是让 Python 允许我们直接用 `dict[str, Any]`、`str | None` 这种简洁的类型标注写法，不用操心旧版本语法限制。
+- **`from __future__ import annotations`** 延迟求值类型标注，方便在类定义中引用当前类。课程使用 Python 3.10 及以上版本，支持 `dict[str, Any]` 和 `str | None`。
 - **`@dataclass`**：Python 标准库提供的装饰器。加上它之后，Python 会自动帮我们生成 `__init__` 构造方法——也就是说你不用手写 `def __init__(self, name, description, ...): self.name = name ...`，直接 `Tool(name=..., description=..., ...)` 就能创建对象。
 - **四个字段的用途**
   1. `name: str`：工具的名字，比如 `"shell"`。模型想调它时，会在 `tool_calls` 里报这个名字；Python 收到后也靠这个名字去查找工具。
@@ -291,7 +291,7 @@ def run_agent(
 这里有 3 个很实用的 Python 写法：
 - **新会话的历史列表。**
   - 默认值使用 `None`，避免以后直接修改可变默认值时把不同会话的消息混在一起。
-  - 二是 `list(...)` 会浅拷贝出一份新列表，这样我们在函数里往 `messages` 追加消息时，不会偷偷改坏调用方原来传进来的 `history`。
+  - `list(...)` 创建新列表，追加消息不会改变调用方列表的长度。它只做浅拷贝，两边仍然引用同一批消息字典。直接修改已有字典的 `content`，另一边也会看到变化。
 - **列表推导式 `[tool.to_openai_schema() for tool in tools.values()]`**：把所有工具的说明书一次性提取出来，循环里每轮直接复用，不用每轮重复算。
 - **内部函数 `commit_batch(batch)`**：定义在 `run_agent` 里面的小帮手，可以直接访问外层的 `on_batch` 和 `messages`。
   - 调用 `on_batch(batch)` 成功后才执行 `messages.extend(batch)`。回调抛出异常时，本地列表不会添加这批消息。磁盘尾行的异常恢复见第 05 课。
@@ -652,11 +652,7 @@ if __name__ == "__main__":
 
 </details>
 
-在 PowerShell 中运行测试：
-
-```powershell
-python -m unittest tests/test_agent.py -v
-```
+打开[测试视图](README.md#在编辑器里运行测试)，展开 `tests`，点击 `test_agent.py` 旁的运行按钮。
 
 测试中的 `FakeLLM` 第一次请求 `echo`，第二次从 `tool` 消息读回“回声：你好”。你可以试着把第二轮期望的角色顺序调换一下再跑，观察哪条断言失败，再改回来。
 

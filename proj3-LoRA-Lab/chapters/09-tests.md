@@ -2,14 +2,9 @@
 
 [上一章](08-score.md)　·　[课程目录](../README.md)　·　[函数索引](../函数索引.md)
 
-改完数据校验或评分规则后，不要直接上卡重训，先用标准库 `unittest` 跑一遍离线反例测试——单跑相关用例确认改动命中，再跑全套防回归。
+在 VS Code 的“运行和调试”中选“全部测试”。看到 `Ran 10 tests` 和 `OK` 表示十项代码测试通过。无需下载模型，也不用重新训练。
 
-```powershell
-& $py -m unittest discover -s tests -k test_parallel -v
-& $py -m unittest discover -s tests -v
-```
-
-第一条应跑出 1 项，第二条应跑出 10 项。排障时分清两种报错：`FAIL` 表示结果与断言不符，`ERROR` 表示代码在到达断言前就抛了异常；先看报错栈里最后指向 [test_lab.py](../tests/test_lab.py) 的那一行，再顺着查被测函数。
+只想检查某个例子时，点击左侧烧杯图标“测试”，选择“配置 Python 测试”，依次选 `unittest`、`tests` 文件夹和 `test_*.py`。展开 [test_lab.py](../tests/test_lab.py)，点击 `test_parallel` 左侧的三角。点开失败项可跳到断言附近。`FAIL` 表示断言失败，`ERROR` 表示出现未处理的异常。
 
 ## 9.1 辅助工具与每题初始化
 
@@ -219,7 +214,7 @@ def test_receipt(self):
     self.assertFalse(grade(self.cases["readonly"], ts)["success"])
 ```
 
-覆盖发送失败、多人同名、查无此人却硬说“邮件已发送。”的三类假捷报，以及漏掉末轮总结、先发信后查人、对只读请求擅自发信三种流程越界。
+覆盖发送失败、多人同名、查无此人却硬说“邮件已发送。”的三类假捷报，以及漏掉末轮总结、跳过查询直接请求发信、对只读请求擅自发信三种流程越界。
 
 ## 9.4 防止比较程序自己改了成绩
 
@@ -286,7 +281,7 @@ def test_missing(self):
 
 ## 9.5 自己添加一条回归测试
 
-最后动手写一条新反例，专门捕获“姓名、部门都对，唯独发信时换错邮箱”的情况。在 `Lab` 类内部、末尾 `if __name__` 之前插入下面这个方法（注意保留前面四个空格；建议先在副本里练习，保留原项目的 10 项基线测试）：
+在练习副本中打开 [tests/test_lab.py](../tests/test_lab.py)，找到文件末尾的 `if __name__`。将下方方法插入它的上方，保持方法定义与 `Lab` 中其他测试同样缩进。这里故意把合法的邮箱写成错误的收件地址。
 
 ```python
     def test_wrong_recipient(self):
@@ -301,14 +296,11 @@ def test_missing(self):
         self.assertFalse(result["success"])
 ```
 
-`other@example.org` 依然是合法邮箱，所以能过 `check_call()`，但在第二轮与标准收件人比对时会被判为 `wrong_step`。插入后分别单跑和全跑一次：
+`other@example.org` 是合法邮箱，能通过 `check_call()`。但它与查询结果不符，评分程序应判为 `wrong_step`。
 
-```powershell
-& $py -m unittest discover -s tests -k test_wrong_recipient -v
-& $py -m unittest discover -s tests -v
-```
+保存文件，刷新测试视图，点击 `test_wrong_recipient` 左侧的三角。确认它出现绿色对勾，在“运行和调试”中运行“全部测试”。项目副本应显示 `Ran 11 tests`。仍然只有 10 项时，核对缩进、方法名的 `test_` 前缀和当前打开的文件夹。
 
-第一条应看到 `Ran 1 test`，第二条应增为 11 项。即使显示 `OK`，只要看到 `Ran 0 tests`，就说明方法缩进或 `test_` 前缀写错了。
+[下一步 · 用编程助手执行真实文件操作](../../proj4-mini-code-%20agent/README.md#第一次离线运行)
 
 ---
 

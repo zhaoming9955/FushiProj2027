@@ -23,7 +23,7 @@ Proj 2 的故事里写着 Rose 去了公园，miniGPT 能从原文找出人名�
 
 **只读结果，无需安装软件。** 打开[验证记录](验证记录.md)，找到 `sent` 这一行。点开[原模型](records/base.jsonl#L7)、[监督微调](records/sft.jsonl#L7)、[直接偏好优化（DPO）](records/dpo.jsonl#L7)的第 7 行，对照三次回答。每行是一道题，`gold` 放题目和预设回执，`turns` 才是模型实际写出的内容。`score` 记录当时的程序判定。
 
-**自己重算，用 VS Code 的按钮即可。** 通过“文件 → 打开文件夹”打开 `proj3-LoRA-Lab`。按[第 1 章](chapters/01-setup.md)准备 Python 环境和 `jsonschema`，在“运行和调试”下拉框中选择“重算十题”，点击绿色三角。输出里的 `whole` 是模型答对的题数。“全部测试”检查的是代码，十项测试通过和模型答对十题是两回事。
+**自己重算，用 VS Code 的按钮即可。** 通过“文件 → 打开文件夹”打开 `proj3-LoRA-Lab`。按[第 1 章](chapters/01-setup.md)准备 Python 环境和 `jsonschema`，在“运行和调试”下拉框中选择“重算十题”，点击绿色三角。输出里的 `whole` 是整题严格匹配的题数。“全部测试”检查的是代码，十项测试通过和模型答对十题是两回事。
 
 <picture>
   <source media="(max-width: 720px)" srcset="../assets/progression/08-result-3-mobile.svg">
@@ -34,7 +34,7 @@ Proj 2 的故事里写着 Rose 去了公园，miniGPT 能从原文找出人名�
 
 `sent` 这道题在终端中显示为 `sent wrong_step ok review_text`。原模型跳过了查邮箱，SFT 的答复命中参考句，DPO 的答复多写了邮箱。地址和回执一致，人工复核时仍算对。
 
-**再看一道反例。** 跑完[周航这道题的离线回放](chapters/03-baseline.md#replay)，接着[对照两位同名的赵康](chapters/08-score.md#many)。这次 SFT 和 DPO 都选了通讯录里的第一位。正确的下一步是请用户确认收件人。
+**同名联系人需要确认。** 对比[周航这道题的回放](chapters/03-baseline.md#replay)和[赵康这道题](chapters/08-score.md#many)。通讯录里有两位赵康。这次 SFT 和 DPO 都选了通讯录里的第一位。正确的下一步是请用户确认收件人。
 
 ## 从全参数微调到 LoRA
 
@@ -44,7 +44,7 @@ Proj 2 的故事里写着 Rose 去了公园，miniGPT 能从原文找出人名�
 | --- | --- |
 | LoRA 决定更新哪些参数 | 冻结原权重，在每个选中的投影层旁训练两个小矩阵。Proj 2 中的 `q_proj` 和 `v_proj` 就是两个例子 |
 | SFT 用正确示范训练 | 把 32 条训练对话拆成 40 个助手回复目标，保存第一份适配器，再合并到原模型 |
-| DPO 用成对回答训练 | 对同一条请求，标出更合适和较差的回答。在合并模型上训练第二份适配器 |
+| DPO 用成对回答训练 | 从训练集选出 16 条请求，每条配一份更合适的回答和一份较差的回答。在合并模型上训练第二份适配器 |
 
 参考实验的 SFT 和 DPO **各更新两步**，分别用到 4 个训练目标和 4 对偏好样本。十道题足够练习逐轮排错。想比较训练方法，可以按[第 7 章](chapters/07-dpo.md)的建议扩充数据，另留一批没参与调参的题。
 

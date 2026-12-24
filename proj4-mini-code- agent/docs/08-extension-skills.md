@@ -23,7 +23,7 @@
 
 ## 2. 编写 Skills 模块（新建 `mini_pi/extensions/skills.py`）
 
-先在 `mini_pi/` 下新建文件夹 `extensions` 和空文件 `mini_pi/extensions/__init__.py`，再新建 `mini_pi/extensions/skills.py`：
+在 VS Code 资源管理器中右键 `mini_pi`，新建文件夹 `extensions`。在里面创建空文件 `__init__.py` 和本课要写的 `skills.py`。
 
 ```python
 """拓展 A：Skills 按需加载模块（提示词只列技能目录，正文由模型按需读取）。"""
@@ -236,11 +236,7 @@ if __name__ == "__main__":
 
 测试从 `main` 传入自定义 `--skills-dir`。对照普通模式与 `--shell-only`：两次模型都收到目录而非技能正文，目录里指定的读取工具都出现在本轮工具列表中。
 
-在 PowerShell 中运行测试：
-
-```powershell
-python -m unittest tests/test_extensions.py -v
-```
+打开[测试视图](README.md#在编辑器里运行测试)，展开 `tests`，点击 `test_extensions.py` 旁的运行按钮。本课修改了命令行入口，也请点击顶部的“运行所有测试”检查其他功能。
 
 ---
 

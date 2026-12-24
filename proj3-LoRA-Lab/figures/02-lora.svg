@@ -9,7 +9,7 @@
 <text x="522" y="171.2" text-anchor="middle" fill="#162D46" font-size="28" font-weight="600">冻结权重 W₀ (d×k)</text>
 <rect x="215" y="310" width="206" height="94" rx="16" fill="#E8ECFF" stroke="none" stroke-width="2"/>
 <text x="318" y="351" text-anchor="middle" fill="#394AC3" font-size="28" font-weight="600">矩阵 A (r×k)</text>
-<text x="318" y="384" text-anchor="middle" fill="#41566C" font-size="20" font-weight="500">训练时先做 Dropout</text>
+<text x="318" y="384" text-anchor="middle" fill="#41566C" font-size="20" font-weight="500">输入经 Dropout</text>
 <rect x="466" y="310" width="206" height="94" rx="16" fill="#E8ECFF" stroke="none" stroke-width="2"/>
 <text x="569" y="351" text-anchor="middle" fill="#394AC3" font-size="28" font-weight="600">矩阵 B (d×r)</text>
 <text x="569" y="384" text-anchor="middle" fill="#41566C" font-size="20" font-weight="500">初始全为 0</text>

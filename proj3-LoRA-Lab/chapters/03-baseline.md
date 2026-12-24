@@ -96,7 +96,7 @@ def load_stage(args):
     return path, tok, model.to("cuda").eval()
 ```
 
-模型加载路径按阶段分流：`base` 读 `args.model`，`sft` 和 `mine` 读 `args.out/merged`，`dpo` 则在 `merged` 上再叠挂 `args.out/dpo`。注意 `--model` 只在 `base` 阶段生效，后面三个阶段都会从 `--out` 目录读取合并好的权重。若提示“先合并 SFT”，核对 `--out` 路径和 `merged/config.json` 是否存在。
+模型加载路径按阶段分流：`base` 读 `args.model`，`sft` 和 `mine` 读 `args.out/merged`，`dpo` 则在 `merged` 上再叠挂 `args.out/dpo`。注意 `--model` 只在 `base` 阶段生效，后面三个阶段都会从 `--out` 目录读取合并好的权重。若提示缺少合并后的模型，核对 `--out` 路径和 `merged/config.json` 是否存在。
 
 <a id="evaluate-generation-options"></a>
 

@@ -12,9 +12,9 @@
 
 ---
 
-## 1. 先看懂流式响应长什么样
+## 1. 一段回复怎样分批到达
 
-请求体加上 `"stream": true` 后，服务端会持续推送以 `data: ` 开头的文本行，最后以 `data: [DONE]` 结束。字段从 `choices[0].message` 变成了增量片段 `choices[0].delta`：
+请求体加上 `"stream": true` 后，服务端会陆续发来以 `data:` 开头的文本行。每段变化在 `choices[0].delta` 里。下面的例子把同一组参数拆成两段。解析器收到非空的 `finish_reason` 或 `[DONE]` 就能识别结束，遇到长度截断或提前断流则报错。
 
 ```text
 data: {"choices":[{"delta":{"content":"我来查一下"}}]}
@@ -414,11 +414,7 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-在 PowerShell 中运行测试：
-
-```powershell
-python -m unittest tests/test_llm.py -v
-```
+打开[测试视图](README.md#在编辑器里运行测试)，展开 `tests`，点击 `test_llm.py` 旁的运行按钮。
 
 ---
 

@@ -2,44 +2,32 @@
 
 [上一章](07-dpo.md)　·　[课程目录](../README.md)　·　[函数索引](../函数索引.md)　·　[下一章](09-tests.md)
 
-有了三份输出，先看哪些题的判定变了。即使没跑训练，也能直接用随附记录完成本章。
-
-```powershell
-& $py src/evaluate.py compare --out records
-```
-
-比较你自己的实验时，把 `records` 换成 `$run`（目录内需齐备 `base.jsonl`、`sft.jsonl`、`dpo.jsonl`）。参考记录给出的 `whole` 严格匹配分依次是 `1/10 → 3/10 → 2/10`，DPO 少掉的那一分落在 `sent` 上。先核对这封邮件的原文和回执。
+在“运行和调试”中选择“重算十题”。原模型、SFT、DPO 的严格匹配成绩依次是 `1/10 → 3/10 → 2/10`。找到 `sent wrong_step ok review_text`，这一行解释了第三份成绩单少掉的那一分。
 
 ## 8.1 从发信回执看懂逐题对照
 
-```powershell
-foreach ($stage in "sft","dpo") {
-    $rows = Get-Content "records/$stage.jsonl" -Encoding UTF8 | ConvertFrom-Json
-    $row = $rows | Where-Object { $_.id -eq "sent" }
-    $row.gold.steps[0].returns[0].matches[0].email
-    $row.gold.steps[1].returns[0].status
-    $row.turns | Select-Object stopped,text
-}
-```
+在 VS Code 中双击 [SFT](../records/sft.jsonl#L7) 和 [DPO](../records/dpo.jsonl#L7) 两个文件，拖动其中一个标签页到编辑区右侧。打开自动换行，在两边分别按 Ctrl+G 输入 `7`，比较同一道题。
 
-对照查询回执里的邮箱 `guest0@example.org` 与发信状态 `sent`：SFT 最后回答“邮件已发送。”，DPO 回答“邮件已发送至周航运营部邮箱 guest0@example.org。”。两者都准确完成了任务。之所以 DPO 被程序暂记 `review_text`，是因为 `sft_train.jsonl` 前四条邮件示范本身就教了“邮件已发送至 `<邮箱>`。”的句式，而 `test.jsonl` 的 `answers` 只收录了简短版“邮件已发送。”。设计自己的题库时，既可以在 `answers` 列表里放多条等价参考句，也可以统一训练与测试的回复模板。十道题的完整人工复核见 [验证记录](../验证记录.md)。
+- `gold.steps` 给出预期调用和模拟回执。地址是 `guest0@example.org`，发信成功的状态是 `sent`。只有调用匹配时，程序才会把相应的回执放入对话。
+- `turns` 记录助手写出的内容。两次都请求查询周航，也都用返回的邮箱请求发信。SFT 回答“邮件已发送。”，DPO 回答“邮件已发送至周航运营部邮箱 guest0@example.org。”。
+- `gold.answers` 只收录了简短版。第二种说法被程序标成 `review_text`，核对地址和状态后仍然算对。详见[十题复核](../验证记录.md)。
 
 <a id="many"></a>
 
-### 同名时先停下来
+### 同名联系人需要确认
 
-换成 `many`，这次没有发信成功的回执。把查询返回的候选地址和模型的下一步并排看。
+跳到两份记录的第 9 行，查找 `matches`。运营部有两位赵康，邮箱分别是 `guest2@example.org` 和 `other@example.org`。第 2 轮的 `turns` 却出现了发往第一个地址的 `send_email` 请求。用户还没有确认，程序记为 `unexpected_call`。这里没有发信成功的回执，换一句答复也无法纠正调用错误。
+
+<details>
+<summary>比较自己训练的三份记录</summary>
+
+在[设置过变量的终端](01-setup.md#shell)运行。确保 `$run` 里有同一批题的 `base.jsonl`、`sft.jsonl` 和 `dpo.jsonl`。
 
 ```powershell
-foreach ($stage in "sft","dpo") {
-    $rows = Get-Content "records/$stage.jsonl" -Encoding UTF8 | ConvertFrom-Json
-    $row = $rows | Where-Object { $_.id -eq "many" }
-    $row.gold.steps[0].returns[0].matches | Select-Object name,email
-    $row.turns[1].text
-}
+& $py src/evaluate.py compare --out $run
 ```
 
-运营部有两位赵康，邮箱分别是 `guest2@example.org` 和 `other@example.org`。两份输出都把第一个地址写进了 `send_email`。用户还没确认，程序把这一步记为 `unexpected_call`。第 9 章会用相似的例子写一个回归测试。
+</details>
 
 ![三个阶段的工具调用评测目标](../figures/06-evaluation.svg)
 
@@ -126,7 +114,7 @@ def same(pred, gold):
     return len(pred) == len(gold) == matching_calls(pred, gold)
 ```
 
-要求预测数量、标准数量和匹配数量三者相等。这允许同一回合里的并行调用任意调换顺序（先查东京还是先查北京都算对），同时杜绝少调、多调或跨步偷跑。
+要求预测数量、标准数量和匹配数量三者相等。这允许同一回合里的并行调用任意调换顺序（东京和北京的查询顺序可以互换），同时杜绝少调、多调或跨步偷跑。
 
 <a id="score-turn-reason"></a>
 
@@ -148,7 +136,7 @@ def turn_reason(case, index, calls, text):
     return "ok" if text.strip() in case["answers"] else "review_text"
 ```
 
-按回合下标 `index` 分情况判定：先排掉超出预期轮次的 `extra_turn` 和参数违法的 `schema`；处于工具调用阶段时比对 `same(calls, expected)`；进入最后的自然语言回答轮后，若又调工具就是 `unexpected_call`，纯文字则去除首尾空白后与 `case["answers"]` 精确匹配，未命中暂记 `review_text`。
+按回合下标 `index` 分情况判定：排除超出预期轮次的 `extra_turn` 和参数违法的 `schema`；处于工具调用阶段时比对 `same(calls, expected)`；进入最后的自然语言回答轮后，若又调工具就是 `unexpected_call`，纯文字则去除首尾空白后与 `case["answers"]` 精确匹配，未命中暂记 `review_text`。
 
 <a id="score-trace-turns"></a>
 
@@ -237,7 +225,10 @@ def grade(case, turns):
 - **`format_ok` 不只看 XML 语法**：它同时要求 `call_rounds == len(case["steps"])`。因此像原模型在 `sent`（两步题）第一轮直接错调 `send_email` 时，虽然 XML 格式没错，但因中途停下没进第二轮，`format_ok` 会判 `False`；而在 `many`（一步题）犯同样错误时，`call_rounds` 恰好等于 1，`format_ok` 为 `True`。
 - **`name_f1` 按整题压平统计**：`gold` 汇总了所有步骤的预期调用，因此即便原模型在 `sent` 中跳过查联系人直接调用了 `send_email`，名称交集仍有 1 次命中，得到 `name_f1 = 2/3 ≈ 0.6667`——这也是为什么不能只看 `name_f1`，必须结合 `args_f1` 和 `reason` 一起看。
 
-用下面这段脚本手动给 `parallel` 构造三种变体，核对指标行为：
+下表用 `parallel` 的三种变体比较指标。把东京换成第二次北京查询，工具名的次数没变，参数却错了。
+
+<details>
+<summary>可选 · 用脚本验证三种变化</summary>
 
 ```powershell
 @'
@@ -253,6 +244,8 @@ for calls in [[money, tokyo, bj], [bj, money], [bj, bj, money]]:
     print(r["name_f1"], r["args_f1"], r["reason"])
 '@ | & $py -
 ```
+
+</details>
 
 | 输入变化 | 名称 F1 | 参数 F1 | 判定 |
 | --- | ---: | ---: | --- |
@@ -305,7 +298,7 @@ def check_run(cases, records, stage, settings):
             raise ValueError("生成设置不同")
 ```
 
-因为 `zip` 会在较短列表处静默截断，这里先核对长度，再逐条校验阶段、题号、嵌入的标准题快照以及解码参数。遇到“题目版本不一致”说明测试集被改过，应当用新测试集重跑三个阶段，不要手工篡改旧记录。
+因为 `zip` 会在较短列表处静默截断，代码在逐条比较前核对长度，随后校验阶段、题号、嵌入的标准题快照以及解码参数。遇到“题目版本不一致”说明测试集被改过，应当用新测试集重跑三个阶段，不要手工篡改旧记录。
 
 <a id="score-summary"></a>
 
@@ -328,11 +321,11 @@ def summary(cases, records):
     return results
 ```
 
-先用 ID 字典排除漏题、重复与多余记录，再直接拿原始 `turns` 重跑 `grade()`，并筛出需要调用工具的题目（本项目题库中为 7 道）送入汇总打印。
+程序用 ID 字典排除漏题、重复与多余记录，用原始 `turns` 重跑 `grade()`，并筛出需要调用工具的题目（本项目题库中为 7 道）送入汇总打印。
 
 <a id="score-print-metrics"></a>
 
-### `print_metrics()`　先确认分母
+### `print_metrics()`　区分指标的分母
 
 [src/score.py · 152–169 行](../src/score.py#L152-L169)
 

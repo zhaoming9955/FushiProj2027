@@ -1,8 +1,8 @@
 # 第 04 课：从纯 Shell 到极简 4 工具
 
-第 02 课只用 `shell` 就能修掉简单的单行 Bug，但当你让纯 Shell Agent 去改一个包含多行、引号和中文的 Windows 文件时，很快会撞上三个问题：PowerShell 字符串转义出错、整文件覆写漏行、以及没有唯一匹配检查导致误改。
+在 PowerShell 中改一段含引号和换行的 Python 代码，容易把命令本身的引号和待写入的引号混在一起。给助手一个明确的“旧文本”和“新文本”，程序就能判断匹配是否唯一。
 
-这一课我们新增 `read`、`write`、`edit` 三个结构化文件工具，把核心工具总数控制在 **4 个**（`shell` + `read` + `write` + `edit`），不再继续堆砌额外工具。
+本课在 `shell` 之外增加 `read`、`write` 和 `edit`。毕业练习用它们读源码、写新测试、只替换目标函数。运行测试仍然交给 `shell`。
 
 **本课产出文件**：
 - 新建 `mini_pi/tools_files.py`
@@ -15,13 +15,13 @@
 这个文件分为上下两半：
 
 ### 上半部分：3 个底层防护函数 `【直接复制 · 了解原理即可】`
-1. **`resolve_safe_path(root, input_path, allow_missing)`**：把相对路径解析到工作区目录内，拦住 `../` 越界访问、`.env` / `.git` / `__pycache__` 等敏感或巨大目录，并拒绝跟随符号链接。`write` 新建尚不存在的文件时传入 `allow_missing=True`。
-2. **`read_text_file(file_path, max_bytes)`**：确认目标是普通文件，最多读取 512 KiB，并用 `b"\x00" in raw` 拦截图片、压缩包、可执行程序等二进制文件。
-3. **`write_file_atomically(file_path, content, expected_old)`**：先写入带随机后缀的临时文件，再用 `os.replace` 一次性替换原文件（避免写到一半崩溃损坏原文件）；如果传了 `expected_old`，替换前再核对一次磁盘内容没有被外部改过。
+1. **`resolve_safe_path` 检查解析后的路径。** `resolve()` 会展开符号链接。目标落到工作区外，或解析后的路径含 `.env`、`.git` 等被拦截的名称时，工具拒绝访问。指向工作区内普通文件的链接仍可能通过检查。这里的限制只作用于文件工具，不能约束 `shell`。
+2. **`read_text_file` 读取文本。** 只处理普通文件，最多解码开头 512 KiB，额外读一个字节判断是否截断。读到的字节里含有零字节就拒绝，否则按 UTF-8 解码，遇到无效字节会插入替代字符。这项检查不能识别所有二进制文件。
+3. **`write_file_atomically` 写入文件。** 内容写进同目录的临时文件，再通过 `os.replace` 替换目标。`edit` 还传入 `expected_old`，让程序在替换前检查原文是否已经变化。这一步没有给文件加锁。
 
 ### 下半部分：3 个核心工具执行函数 `【动手实现】`
 4. **`run_read(args)`**：按 `offset`（起始行号，从 1 开始）和 `limit`（默认 120 行）返回带行号的文本视图；每页最多展示 16,000 字符。可读范围内有后续行时可以翻页；超过文件开头 512 KiB 时提示改用 `shell`。偏移量按行计数，无法靠增大偏移量越过字节上限。
-5. **`run_write(args)`**：自动创建缺失的父目录（`mkdir(parents=True, exist_ok=True)`），然后调用 `write_file_atomically` 写入完整内容。
+5. **`run_write(args)`** 会创建缺失的父目录并写入完整内容。如果目标已经存在，就会覆盖原文件。只改一段文字时用 `edit`。
 6. **`run_edit(args)`**：精确替换唯一匹配的 `oldText`，有两个 Windows 必备细节：
    - **CRLF 换行对齐**：`read` 返回的行号视图是 `\n`，如果原文件是 Windows 的 `\r\n`，首次 `text.find(old_text)` 找不到时，自动把 `oldText` 和 `newText` 的换行同步转为 `\r\n` 再查找替换；
    - **唯一性检查**：找不到或出现多处时明确抛错，原文件保持一字未动，让模型根据报错去 `read` 核对或补充更多上下文。
@@ -311,11 +311,7 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-在 PowerShell 中运行测试：
-
-```powershell
-python -m unittest tests/test_tools.py -v
-```
+打开[测试视图](README.md#在编辑器里运行测试)，展开 `tests`，点击 `test_tools.py` 旁的运行按钮。
 
 ---
 
