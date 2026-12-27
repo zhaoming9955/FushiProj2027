@@ -1,54 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="354" viewBox="0 0 480 354" role="img" aria-labelledby="title">
-<title id="title">原模型、SFT、DPO 的十题成绩。严格匹配通过 1、3、2 题，人工复核后认可 2、5、5 题。</title>
-<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}</style>
-<rect width="480" height="354" rx="25" fill="#f5f9ff"/>
-<g text-anchor="middle" fill="#1d3557">
-  <text x="176" y="56" font-size="26">原模型</text>
-  <text x="293" y="56" font-size="26">SFT</text>
-  <text x="410" y="56" font-size="26">DPO</text>
-  <text x="66" y="152" font-size="24">严格匹配</text>
-  <g transform="translate(176 137)" fill="#305ccc">
-    <text font-size="30">1 / 10</text>
-    <g transform="translate(-44 33)" stroke-width="14" stroke-dasharray="7 2">
-      <path stroke="#dce8ff" d="M0 0h90"/>
-      <path stroke="#305ccc" d="M0 0h9"/>
-    </g>
-  </g>
-  <g transform="translate(293 137)" fill="#305ccc">
-    <text font-size="30">3 / 10</text>
-    <g transform="translate(-44 33)" stroke-width="14" stroke-dasharray="7 2">
-      <path stroke="#dce8ff" d="M0 0h90"/>
-      <path stroke="#305ccc" d="M0 0h27"/>
-    </g>
-  </g>
-  <g transform="translate(410 137)" fill="#305ccc">
-    <text font-size="30">2 / 10</text>
-    <g transform="translate(-44 33)" stroke-width="14" stroke-dasharray="7 2">
-      <path stroke="#dce8ff" d="M0 0h90"/>
-      <path stroke="#305ccc" d="M0 0h18"/>
-    </g>
-  </g>
-  <text x="66" y="282" font-size="24">人工复核</text>
-  <g transform="translate(176 267)" fill="#bf480e">
-    <text font-size="30">2 / 10</text>
-    <g transform="translate(-44 33)" stroke-width="14" stroke-dasharray="7 2">
-      <path stroke="#dce8ff" d="M0 0h90"/>
-      <path stroke="#bf480e" d="M0 0h18"/>
-    </g>
-  </g>
-  <g transform="translate(293 267)" fill="#bf480e">
-    <text font-size="30">5 / 10</text>
-    <g transform="translate(-44 33)" stroke-width="14" stroke-dasharray="7 2">
-      <path stroke="#dce8ff" d="M0 0h90"/>
-      <path stroke="#bf480e" d="M0 0h45"/>
-    </g>
-  </g>
-  <g transform="translate(410 267)" fill="#bf480e">
-    <text font-size="30">5 / 10</text>
-    <g transform="translate(-44 33)" stroke-width="14" stroke-dasharray="7 2">
-      <path stroke="#dce8ff" d="M0 0h90"/>
-      <path stroke="#bf480e" d="M0 0h45"/>
-    </g>
-  </g>
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="600" height="590" viewBox="0 0 600 590" role="img" aria-labelledby="title">
+<title id="title">500 题对照。基座有效调用 409，整题通过 69。LoRA 有效调用 499，整题通过 242。</title>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#e8eff2" stroke-width="1.5" fill="none"/></pattern>
+</defs>
+<style>
+text{font-family:"Cambria Math",Georgia,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.code{font-family:Consolas,monospace;font-weight:bold}
+@media (prefers-reduced-motion:no-preference){
+.m0{animation:m0 9s ease-in-out infinite}
+@keyframes m0{0%,8%{opacity:0;transform:translate(0px,10px)}18%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m1{animation:m1 9s ease-in-out infinite}
+@keyframes m1{0%,10%{stroke-dashoffset:101}33%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m2{animation:m2 9s ease-in-out infinite}
+@keyframes m2{0%,41%{opacity:0;transform:translate(0px,10px)}51%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m3{animation:m3 9s ease-in-out infinite}
+@keyframes m3{0%,43%{stroke-dashoffset:101}66%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m4{animation:m4 9s ease-in-out infinite}
+@keyframes m4{0%,8%{opacity:0;transform:translate(0px,10px)}18%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m5{animation:m5 9s ease-in-out infinite}
+@keyframes m5{0%,10%{stroke-dashoffset:101}33%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m6{animation:m6 9s ease-in-out infinite}
+@keyframes m6{0%,41%{opacity:0;transform:translate(0px,10px)}51%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m7{animation:m7 9s ease-in-out infinite}
+@keyframes m7{0%,43%{stroke-dashoffset:101}66%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+}
+svg:target *{animation:none!important}
+</style>
+<rect width="100%" height="100%" fill="#fbfcf9" rx="20"/>
+<rect width="100%" height="100%" fill="url(#grid)" rx="20"/>
+<text x="300" y="61.52" font-size="44" fill="#193653" class="" >基座</text>
+<text x="94" y="156.88" font-size="36" fill="#647f98" class="" style="text-anchor:start">有效调用</text>
+<g class="m0" opacity="1">
+<text x="507" y="158.86" font-size="42" fill="#2461ac" class="" style="text-anchor:end">409 / 500</text>
 </g>
+<path d="M100 195h400" fill="none" stroke="#bed3e4" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M100 195h327.2" fill="none" stroke="#2461ac" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m1"/>
+<text x="94" y="260.88" font-size="36" fill="#647f98" class="" style="text-anchor:start">整题通过</text>
+<g class="m2" opacity="1">
+<text x="507" y="262.86" font-size="42" fill="#ac5824" class="" style="text-anchor:end">69 / 500</text>
+</g>
+<path d="M100 299h400" fill="none" stroke="#bed3e4" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M100 299h55.2" fill="none" stroke="#ac5824" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m3"/>
+<text x="300" y="349.52" font-size="44" fill="#193653" class="" >LoRA</text>
+<text x="94" y="444.88" font-size="36" fill="#647f98" class="" style="text-anchor:start">有效调用</text>
+<g class="m4" opacity="1">
+<text x="507" y="446.86" font-size="42" fill="#2461ac" class="" style="text-anchor:end">499 / 500</text>
+</g>
+<path d="M100 483h400" fill="none" stroke="#bed3e4" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M100 483h399.2" fill="none" stroke="#2461ac" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m5"/>
+<text x="94" y="548.88" font-size="36" fill="#647f98" class="" style="text-anchor:start">整题通过</text>
+<g class="m6" opacity="1">
+<text x="507" y="550.86" font-size="42" fill="#ac5824" class="" style="text-anchor:end">242 / 500</text>
+</g>
+<path d="M100 587h400" fill="none" stroke="#bed3e4" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M100 587h193.6" fill="none" stroke="#ac5824" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m7"/>
 </svg>

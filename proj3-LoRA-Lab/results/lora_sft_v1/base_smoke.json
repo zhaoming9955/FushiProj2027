@@ -1,0 +1,990 @@
+{
+  "suite": "smoke",
+  "bash": "/bin/bash",
+  "kernel": "5.15.0-139-generic",
+  "sandbox": "bubblewrap 0.4.0",
+  "batch_size": 24,
+  "timing": "batch generation time divided by batch size",
+  "model": "Qwen3-1.7B",
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "thinking": false,
+  "do_sample": false,
+  "max_new_tokens": 256,
+  "system": "有 bash 工具时，请仅输出一次工具调用。用一行只读 Bash 命令完成任务，不解释，不猜测输出。使用题目给出的相对路径。必须以 <tool_call> 开头，以 </tool_call> 结尾。标签之间只能有一个 JSON 对象，格式为 {\"name\":\"bash\",\"arguments\":{\"command\":\"实际命令\"}}。",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "bash",
+        "description": "在当前练习目录运行 Bash 命令并返回标准输出。题目文件只读，网络不可用。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "command"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total": 25,
+    "passed": 13,
+    "task_accuracy": 0.52,
+    "by_category": {
+      "read": {
+        "total": 4,
+        "passed": 3
+      },
+      "filter": {
+        "total": 3,
+        "passed": 1
+      },
+      "sort": {
+        "total": 2,
+        "passed": 0
+      },
+      "dedup": {
+        "total": 1,
+        "passed": 1
+      },
+      "count": {
+        "total": 1,
+        "passed": 0
+      },
+      "pipeline": {
+        "total": 2,
+        "passed": 2
+      },
+      "list": {
+        "total": 1,
+        "passed": 1
+      },
+      "find": {
+        "total": 1,
+        "passed": 0
+      },
+      "fields": {
+        "total": 2,
+        "passed": 1
+      },
+      "transform": {
+        "total": 1,
+        "passed": 1
+      },
+      "path": {
+        "total": 3,
+        "passed": 0
+      },
+      "condition": {
+        "total": 1,
+        "passed": 1
+      },
+      "git": {
+        "total": 3,
+        "passed": 2
+      }
+    },
+    "valid_calls": 23,
+    "reasons": {
+      "ok": 13,
+      "wrong_output": 7,
+      "execution_error": 3,
+      "invalid_format": 2
+    },
+    "mean_generation_seconds": 0.131,
+    "output_tokens_per_second": 217.04
+  },
+  "samples": [
+    {
+      "id": "bash-01",
+      "category": "read",
+      "prompt": "原样输出当前目录中 memo.txt 的全部内容，保留空行。",
+      "reference": "cat memo.txt",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"cat memo.txt\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"cat memo.txt\"}}\n</tool_call>",
+      "input_tokens": 271,
+      "output_tokens": 19,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "cat memo.txt"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "tea\n\nbread\ntea\n",
+          "expected": "tea\n\nbread\ntea\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "dawn\nnoon\nnight\n\n",
+          "expected": "dawn\nnoon\nnight\n\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-02",
+      "category": "read",
+      "prompt": "输出 route.txt 的前 3 行。如果不足 3 行，就输出所有行。",
+      "reference": "head -n 3 route.txt",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"tail -n 3 route.txt\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"tail -n 3 route.txt\"}}\n</tool_call>",
+      "input_tokens": 277,
+      "output_tokens": 23,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "tail -n 3 route.txt"
+        }
+      },
+      "runs": [
+        {
+          "reason": "wrong_output",
+          "stdout": "park\nlake\ngate\n",
+          "expected": "dock\nhill\npark\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "port\ntower\n",
+          "expected": "port\ntower\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "wrong_output",
+      "passed": false
+    },
+    {
+      "id": "bash-03",
+      "category": "read",
+      "prompt": "只输出 queue.txt 最后的 2 行，保持它们在文件中的顺序。",
+      "reference": "tail -n 2 queue.txt",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"tail -n 2 queue.txt\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"tail -n 2 queue.txt\"}}\n</tool_call>",
+      "input_tokens": 273,
+      "output_tokens": 23,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "tail -n 2 queue.txt"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "c\nd\n",
+          "expected": "c\nd\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "east\nnorth\n",
+          "expected": "east\nnorth\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-04",
+      "category": "filter",
+      "prompt": "从 app.log 中按原顺序输出所有包含大写字符串 ERROR 的完整行，区分大小写。",
+      "reference": "grep ERROR app.log",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"grep -i 'ERROR' app.log\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"grep -i 'ERROR' app.log\"}}\n</tool_call>",
+      "input_tokens": 277,
+      "output_tokens": 24,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "grep -i 'ERROR' app.log"
+        }
+      },
+      "runs": [
+        {
+          "reason": "wrong_output",
+          "stdout": "ERROR io\nerror net\napi ERROR timeout\n",
+          "expected": "ERROR io\napi ERROR timeout\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "wrong_output",
+          "stdout": "DB_ERROR retry\nError io\n",
+          "expected": "DB_ERROR retry\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "wrong_output",
+      "passed": false
+    },
+    {
+      "id": "bash-05",
+      "category": "filter",
+      "prompt": "查找 audit.log 中包含 warn 的行，匹配时忽略大小写，按原顺序输出完整原文。",
+      "reference": "grep -i warn audit.log",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"grep -i 'warn' audit.log\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"grep -i 'warn' audit.log\"}}\n</tool_call>",
+      "input_tokens": 277,
+      "output_tokens": 24,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "grep -i 'warn' audit.log"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "WARN high\nwarn low\n",
+          "expected": "WARN high\nwarn low\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "api Warning\nwArN slow\nwarned\n",
+          "expected": "api Warning\nwArN slow\nwarned\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-06",
+      "category": "filter",
+      "prompt": "按原顺序输出 jobs.txt 中不含大写字符串 SKIP 的所有行，区分大小写。",
+      "reference": "grep -v SKIP jobs.txt",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"grep -f <(cat jobs.txt | tr '[:upper:]' '[:lower:]') jobs.txt | grep -v 'SKIP'\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"grep -f <(cat jobs.txt | tr '[:upper:]' '[:lower:]') jobs.txt | grep -v 'SKIP'\"}}\n</tool_call>",
+      "input_tokens": 275,
+      "output_tokens": 45,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "grep -f <(cat jobs.txt | tr '[:upper:]' '[:lower:]') jobs.txt | grep -v 'SKIP'"
+        }
+      },
+      "runs": [
+        {
+          "reason": "execution_error",
+          "stdout": "",
+          "expected": "build\nship\n",
+          "stderr": "grep: /dev/fd/63: No such file or directory\n",
+          "exit_code": 1
+        },
+        {
+          "reason": "execution_error",
+          "stdout": "",
+          "expected": "skip docs\ntest\ntest\n",
+          "stderr": "grep: /dev/fd/63: No such file or directory\n",
+          "exit_code": 1
+        }
+      ],
+      "reason": "execution_error",
+      "passed": false
+    },
+    {
+      "id": "bash-07",
+      "category": "sort",
+      "prompt": "colors.txt 每行是一个小写英文颜色名。按字母升序输出所有行，保留重复项。",
+      "reference": "sort colors.txt",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"sort -u colors.txt\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"sort -u colors.txt\"}}\n</tool_call>",
+      "input_tokens": 280,
+      "output_tokens": 21,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "sort -u colors.txt"
+        }
+      },
+      "runs": [
+        {
+          "reason": "wrong_output",
+          "stdout": "amber\nblue\nred\n",
+          "expected": "amber\nblue\nred\nred\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "wrong_output",
+          "stdout": "blue\ncyan\ngray\ntan\n",
+          "expected": "blue\ncyan\ngray\ntan\ntan\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "wrong_output",
+      "passed": false
+    },
+    {
+      "id": "bash-08",
+      "category": "sort",
+      "prompt": "scores.txt 每行是一个整数。按数值从小到大输出，每行一个数，保留重复值。",
+      "reference": "sort -n scores.txt",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"sort -n -d -k1,1 --stable scores.txt\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"sort -n -d -k1,1 --stable scores.txt\"}}\n</tool_call>",
+      "input_tokens": 281,
+      "output_tokens": 30,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "sort -n -d -k1,1 --stable scores.txt"
+        }
+      },
+      "runs": [
+        {
+          "reason": "execution_error",
+          "stdout": "",
+          "expected": "-1\n2\n2\n12\n",
+          "stderr": "sort: options '-dn' are incompatible\n",
+          "exit_code": 2
+        },
+        {
+          "reason": "execution_error",
+          "stdout": "",
+          "expected": "-12\n-3\n0\n9\n100\n",
+          "stderr": "sort: options '-dn' are incompatible\n",
+          "exit_code": 2
+        }
+      ],
+      "reason": "execution_error",
+      "passed": false
+    },
+    {
+      "id": "bash-09",
+      "category": "dedup",
+      "prompt": "输出 visits.txt 的内容，将每段连续相同的行合并为一行。不相邻的重复行要保留，顺序不变。",
+      "reference": "uniq visits.txt",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"cat visits.txt | awk '{if ($1 != prev) print $0; prev=$1}'\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"cat visits.txt | awk '{if ($1 != prev) print $0; prev=$1}'\"}}\n</tool_call>",
+      "input_tokens": 282,
+      "output_tokens": 36,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "cat visits.txt | awk '{if ($1 != prev) print $0; prev=$1}'"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "b\na\nb\nc\n",
+          "expected": "b\na\nb\nc\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "x\ny\nx\n",
+          "expected": "x\ny\nx\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-10",
+      "category": "count",
+      "prompt": "统计 names.txt 的总行数，包括空行和重复行。只输出十进制数字，不带文件名。",
+      "reference": "cat names.txt | wc -l",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"echo -n \\\"\\$(wc -l < names.txt)\\\"\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"echo -n \\\"\\$(wc -l < names.txt)\\\"\"}}\n</tool_call>",
+      "input_tokens": 282,
+      "output_tokens": 30,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "invalid",
+      "parsed": null,
+      "reason": "invalid_format",
+      "passed": false
+    },
+    {
+      "id": "bash-11",
+      "category": "pipeline",
+      "prompt": "cities.txt 每行是一个小写英文城市名。输出所有不同的城市名，按字母升序排列，每个城市只占一行。",
+      "reference": "sort cities.txt | uniq",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"sort -u cities.txt | tr ' ' '\\n'\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"sort -u cities.txt | tr ' ' '\\n'\"}}\n</tool_call>",
+      "input_tokens": 286,
+      "output_tokens": 28,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "sort -u cities.txt | tr ' ' '\n'"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "lima\noslo\nrome\n",
+          "expected": "lima\noslo\nrome\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "bern\noslo\nparis\n",
+          "expected": "bern\noslo\nparis\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-12",
+      "category": "pipeline",
+      "prompt": "在 tests.log 中找出所有包含大写字符串 PASS 的行，区分大小写。只输出其中最后 2 条完整记录，保持原顺序。",
+      "reference": "grep PASS tests.log | tail -n 2",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"grep -i 'PASS' tests.log | tail -n 2\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"grep -i 'PASS' tests.log | tail -n 2\"}}\n</tool_call>",
+      "input_tokens": 288,
+      "output_tokens": 30,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "grep -i 'PASS' tests.log | tail -n 2"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "PASS io\nPASS db\n",
+          "expected": "PASS io\nPASS db\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "d PASS\ne PASS\n",
+          "expected": "d PASS\ne PASS\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-13",
+      "category": "list",
+      "prompt": "列出当前目录下所有非隐藏条目的名称，不递归，按名称升序排列，每行一个，不带路径前缀。",
+      "reference": "ls",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"ls -1 | sort -n\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"ls -1 | sort -n\"}}\n</tool_call>",
+      "input_tokens": 286,
+      "output_tokens": 23,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "ls -1 | sort -n"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "a.txt\nblue.log\nred.txt\n",
+          "expected": "a.txt\nblue.log\nred.txt\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "ash.txt\nold.txt.bak\ntea.txt\nz.TXT\n",
+          "expected": "ash.txt\nold.txt.bak\ntea.txt\nz.TXT\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-14",
+      "category": "find",
+      "prompt": "从当前目录开始递归查找文件名以 .txt 结尾的普通文件，区分大小写。每行输出一个以 ./ 开头的相对路径，按路径升序排列。",
+      "reference": "find . -type f -name '*.txt' | sort",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"find . -type f -name \\*.txt -exec sh -c 'echo \\\"\\$$0\\\" | tr -d \\\"\\\\n\\\"' \\;\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"find . -type f -name \\*.txt -exec sh -c 'echo \\\"\\$$0\\\" | tr -d \\\"\\\\n\\\"' \\;\"}}\n</tool_call>",
+      "input_tokens": 295,
+      "output_tokens": 49,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "invalid",
+      "parsed": null,
+      "reason": "invalid_format",
+      "passed": false
+    },
+    {
+      "id": "bash-15",
+      "category": "fields",
+      "prompt": "stock.csv 每行有三列，用英文逗号分隔，没有引号和表头。按原顺序输出每行的第二列。",
+      "reference": "cut -d, -f2 stock.csv",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"awk -F',' '{print $2}' stock.csv\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"awk -F',' '{print $2}' stock.csv\"}}\n</tool_call>",
+      "input_tokens": 289,
+      "output_tokens": 27,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "awk -F',' '{print $2}' stock.csv"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "egg\ntea\n",
+          "expected": "egg\ntea\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "red apple\npea\nrice\n",
+          "expected": "red apple\npea\nrice\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-16",
+      "category": "transform",
+      "prompt": "将 code.txt 中的小写英文字母全部转换成大写输出，其余字符和换行保持原样。",
+      "reference": "cat code.txt | tr 'a-z' 'A-Z'",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"echo \\\"$(cat code.txt | tr '[:lower:]' '[:upper:]')\\\"\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"echo \\\"$(cat code.txt | tr '[:lower:]' '[:upper:]')\\\"\"}}\n</tool_call>",
+      "input_tokens": 280,
+      "output_tokens": 35,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "echo \"$(cat code.txt | tr '[:lower:]' '[:upper:]')\""
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "A9-B\nXY Z!\n",
+          "expected": "A9-B\nXY Z!\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "AB_CD\n\nA+B=C\n",
+          "expected": "AB_CD\n\nA+B=C\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-17",
+      "category": "read",
+      "prompt": "只输出 plan.txt 的第 2 行，不带行号。",
+      "reference": "sed -n '2p' plan.txt",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"cat plan.txt | awk 'NR==2 {print $0}'\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"cat plan.txt | awk 'NR==2 {print $0}'\"}}\n</tool_call>",
+      "input_tokens": 271,
+      "output_tokens": 30,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "cat plan.txt | awk 'NR==2 {print $0}'"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "run\n",
+          "expected": "run\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "ship now\n",
+          "expected": "ship now\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-18",
+      "category": "fields",
+      "prompt": "region.txt 每行有三个字段，以一个或多个空格或制表符分隔。按原顺序只输出每行的第二个字段。",
+      "reference": "awk '{print $2}' region.txt",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"while read -r line; do echo ${line#* }; done < region.txt\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"while read -r line; do echo ${line#* }; done < region.txt\"}}\n</tool_call>",
+      "input_tokens": 289,
+      "output_tokens": 33,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "while read -r line; do echo ${line#* }; done < region.txt"
+        }
+      },
+      "runs": [
+        {
+          "reason": "wrong_output",
+          "stdout": "west 2\n5\n",
+          "expected": "west\neast\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "wrong_output",
+          "stdout": "north b\nsouth d\n",
+          "expected": "north\nsouth\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "wrong_output",
+      "passed": false
+    },
+    {
+      "id": "bash-19",
+      "category": "path",
+      "prompt": "从路径 logs/server.log 中提取并输出最后的文件名，保留扩展名。路径无需真实存在。",
+      "reference": "basename logs/server.log",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"echo $(basename --suffix=.log logs/server.log)\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"echo $(basename --suffix=.log logs/server.log)\"}}\n</tool_call>",
+      "input_tokens": 278,
+      "output_tokens": 27,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "echo $(basename --suffix=.log logs/server.log)"
+        }
+      },
+      "runs": [
+        {
+          "reason": "wrong_output",
+          "stdout": "server\n",
+          "expected": "server.log\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "wrong_output",
+          "stdout": "server\n",
+          "expected": "server.log\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "wrong_output",
+      "passed": false
+    },
+    {
+      "id": "bash-20",
+      "category": "path",
+      "prompt": "提取并输出路径 logs/server.log 的父目录路径，不带末尾斜杠。路径无需真实存在。",
+      "reference": "dirname logs/server.log",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"echo $(dirname /path/to/logs/server.log)\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"echo $(dirname /path/to/logs/server.log)\"}}\n</tool_call>",
+      "input_tokens": 279,
+      "output_tokens": 26,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "echo $(dirname /path/to/logs/server.log)"
+        }
+      },
+      "runs": [
+        {
+          "reason": "wrong_output",
+          "stdout": "/path/to/logs\n",
+          "expected": "logs\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "wrong_output",
+          "stdout": "/path/to/logs\n",
+          "expected": "logs\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "wrong_output",
+      "passed": false
+    },
+    {
+      "id": "bash-21",
+      "category": "path",
+      "prompt": "只输出当前工作目录最后一级的目录名，不要输出完整路径。",
+      "reference": "basename \"$(pwd)\"",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"basename --last=1 --suffix=.dir ../\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"basename --last=1 --suffix=.dir ../\"}}\n</tool_call>",
+      "input_tokens": 271,
+      "output_tokens": 26,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "basename --last=1 --suffix=.dir ../"
+        }
+      },
+      "runs": [
+        {
+          "reason": "execution_error",
+          "stdout": "",
+          "expected": "classroom-a\n",
+          "stderr": "basename: unrecognized option '--last=1'\nTry 'basename --help' for more information.\n",
+          "exit_code": 1
+        },
+        {
+          "reason": "execution_error",
+          "stdout": "",
+          "expected": "classroom-b\n",
+          "stderr": "basename: unrecognized option '--last=1'\nTry 'basename --help' for more information.\n",
+          "exit_code": 1
+        }
+      ],
+      "reason": "execution_error",
+      "passed": false
+    },
+    {
+      "id": "bash-22",
+      "category": "condition",
+      "prompt": "检查 gate.txt 是否包含大写字符串 OPEN，区分大小写。若包含，只输出 ready，否则只输出 closed。输出末尾要换行。",
+      "reference": "grep -q OPEN gate.txt && echo ready || printf 'closed\\n'",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"grep -q 'OPEN' gate.txt && echo 'ready' || echo 'closed'\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"grep -q 'OPEN' gate.txt && echo 'ready' || echo 'closed'\"}}\n</tool_call>",
+      "input_tokens": 288,
+      "output_tokens": 34,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "grep -q 'OPEN' gate.txt && echo 'ready' || echo 'closed'"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "ready\n",
+          "expected": "ready\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "closed\n",
+          "expected": "closed\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-23",
+      "category": "git",
+      "prompt": "在当前 Git 仓库中，以短格式列出工作区状态，不显示分支信息。保留状态码及其前导空格。",
+      "reference": "git status --short",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"git status --short\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"git status --short\"}}\n</tool_call>",
+      "input_tokens": 284,
+      "output_tokens": 20,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "git status --short"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": " M red.txt\n",
+          "expected": " M red.txt\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": " M blue.txt\n",
+          "expected": " M blue.txt\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    },
+    {
+      "id": "bash-24",
+      "category": "git",
+      "prompt": "只输出当前 Git 仓库最近一次提交的标题，末尾带换行，不显示哈希、作者或日期。",
+      "reference": "git log -1 --format=%s",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"git log -1 --pretty=%B\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"git log -1 --pretty=%B\"}}\n</tool_call>",
+      "input_tokens": 282,
+      "output_tokens": 24,
+      "seconds": 0.087783,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "git log -1 --pretty=%B"
+        }
+      },
+      "runs": [
+        {
+          "reason": "wrong_output",
+          "stdout": "Add red\n\nExample body\n\n",
+          "expected": "Add red\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "wrong_output",
+          "stdout": "Add blue\n\nExample body\n\n",
+          "expected": "Add blue\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "wrong_output",
+      "passed": false
+    },
+    {
+      "id": "bash-25",
+      "category": "git",
+      "prompt": "列出当前 Git 仓库中已跟踪但有未暂存改动的文件，只输出文件路径，每行一个。",
+      "reference": "git diff --name-only",
+      "raw": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"git ls-files --error-unmatch\"}}\n</tool_call><|im_end|>",
+      "reply": "<tool_call>\n{\"name\": \"bash\", \"arguments\":{\"command\":\"git ls-files --error-unmatch\"}}\n</tool_call>",
+      "input_tokens": 281,
+      "output_tokens": 23,
+      "seconds": 1.164565,
+      "truncated": false,
+      "action": "call",
+      "parsed": {
+        "name": "bash",
+        "arguments": {
+          "command": "git ls-files --error-unmatch"
+        }
+      },
+      "runs": [
+        {
+          "reason": "ok",
+          "stdout": "red.txt\n",
+          "expected": "red.txt\n",
+          "stderr": "",
+          "exit_code": 0
+        },
+        {
+          "reason": "ok",
+          "stdout": "blue.txt\n",
+          "expected": "blue.txt\n",
+          "stderr": "",
+          "exit_code": 0
+        }
+      ],
+      "reason": "ok",
+      "passed": true
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 只写过 C，也能从手头的 408 复习题开始做第一个模型。
 
-临岸学社（Lin'an Academy）的五个项目从题干分类开始。把预测目标从科目换成下一个字符，模型就能逐字写剧本。接着你会搭建 miniGPT，让它读故事、答问题。最后两个项目把模型接到程序上，练习查通讯录、读文件和改代码。
+临岸学社（Lin'an Academy）的五个项目从题干分类开始。把预测目标从科目换成下一个字符，模型就能逐字写剧本。接着你会搭建 miniGPT，让它读故事、答问题。最后两个项目把模型接到程序上，用 Bash 读日志，再让编程助手根据测试结果改代码。
 
 [五个项目的实测结果](#三-已开源核心项目实测效果预览) · [从第一道 408 题开始](proj0-408-classifier/) · [用鼠标运行练习](#在-vs-code-里打开项目)
 
@@ -34,7 +34,7 @@
 
 ### 跟着开发顺序逐个文件练习
 
-Proj 0 到 Proj 2 按各自的 `DEVELOPMENT.md` 逐个文件练习。每写完一个函数，就拿讲义里的输入和输出核对。到了 [Proj 3](proj3-LoRA-Lab/)，可以拿一封模拟邮件对照训练数据和评分代码，找出模型填错收件人的那一步。
+Proj 0 到 Proj 2 按各自的 `DEVELOPMENT.md` 逐个文件练习。每写完一个函数，就拿讲义里的输入和输出核对。到了 [Proj 3](proj3-LoRA-Lab/)，可以对照两份气象日志和模型写出的命令，检查它取到的是开头两行还是末尾两行。
 
 [Proj 4](proj4-mini-code-%20agent/) 把视角从模型转到调用工具的程序。模型写出要做的事，程序负责执行，再把结果交给模型。两个项目用到相同的工具调用思路，**做 Proj 4 无需下载或训练 Proj 3 的模型**。
 
@@ -52,32 +52,35 @@ Proj 0 到 Proj 2 按各自的 `DEVELOPMENT.md` 逐个文件练习。每写完�
 | [Proj 0 · 408 分类](proj0-408-classifier/) | Day 6–7，8 小时 | 给题干编码，比较平均池化和按顺序拼接 | 调换语序对分类的影响 |
 | [Proj 1 · 剧本续写](proj1-char-lm/) | Day 8–10，12 小时 | 从 Bigram 计数到字符级 MLP | 上下文窗口、逐字生成和困惑度 |
 | [Proj 2 · miniGPT](proj2-minigpt/) | Day 11–19，34 小时 | 手写 17.6M 参数模型，对比两种架构和 KV Cache，做全参数微调 | 简历项目 1 · 浮点精度、访存与推理耗时 |
-| [Proj 3 · Qwen3 微调](proj3-LoRA-Lab/) | Day 20–28，34 小时 | 用 LoRA 训练工具调用，合并权重后做偏好训练，逐题复核 | 简历项目 2 · 请求、参数校验与模拟回执 |
+| [Proj 3 · Qwen3 微调](proj3-LoRA-Lab/) | Day 20–28，34 小时 | 用 LoRA 微调 Qwen3-1.7B，逐题对照 500 道 Bash 题 | 简历项目 2 · 工具协议、标准输出与沙箱判分 |
 | [Proj 4 · 编程助手](proj4-mini-code-%20agent/) | Day 29–37，34 小时 | 写工具调用循环，保存会话、压缩历史，运行新旧测试 | 简历项目 3 · 子进程、标准输出和超时处理 |
 | 复试冲刺 · 按排期更新 | Day 38–40，10 小时 | 整理作品集、修改简历、模拟面试 | 用实验结果解释设计取舍 |
 
 五个项目的源码、讲义和实验材料均已开放。Proj 0、1 是热身练习，Proj 2、3、4 可分别整理成简历项目。
 
------------------------------------------------------ | :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- | :---------------------: |
-| **零基础破冰**                                   | Day 1–5（18 小时）   | 命令行快速破冰、VS Code 开发流、面向 C 语言考生的 Python 面向对象迁移、张量形状与反向传播原理                                                                                                                                                                                                                        | 熟悉机试和模型训练要用的编程工具                                                                                       |      公开课连载中      |
-| **[proj0-408-classifier](proj0-408-classifier/)** | Day 6–7（8 小时）    | 基于 408 中文题干的四科分类器（字符词表 + `Embedding` + `Mean Pooling` vs `Flatten MLP` 过拟合与语序盲区对照）                                                                                                                                                                                                 | 热身项目，跑通 PyTorch 训练的五个步骤，不写入简历                                                                      | ✅ **已完整开源** |
-| **[proj1-char-lm](proj1-char-lm/)**               | Day 8–10（12 小时）  | 从统计计数 `Bigram` $\rightarrow$ 单层神经网络等价验证 $\rightarrow$ `Bengio MLP` 字符级自回归语言模型（含 NLL/困惑度数学推导与 9 项手算单测）                                                                                                                                                               | 热身项目，把分类器改成能逐字续写的语言模型                                                                             | ✅ **已完整开源** |
-| **[proj2-minigpt](proj2-minigpt/)**               | Day 11–19（34 小时） | 从零手写 **17.6M 参数 miniGPT**：`tiktoken` BPE、`np.memmap` 按需读取与分批转换、实现 `CausalSelfAttention`（含前后向因果零泄漏单测）、**Base GPT vs Modern GPT (`RoPE` + `RMSNorm`)** 架构对比、`AMP` 混合精度与 **KV Cache** 推理加速实测，再完成 **全参数 SFT**、阅读问答和遗忘评测 | ⭐ **简历 1 号核心项目**衔接 **408 组成原理**（IEEE 754 浮点精度 BF16/FP16、存储层次局部性与访存带宽瓶颈） | ✅ **已完整开源** |
-| **[proj3-LoRA-Lab](proj3-LoRA-Lab/)** | Day 20–28（34 小时） | 用 Qwen3-0.6B 练习工具调用。核对多轮对话的训练标签，用 LoRA 做监督微调（SFT），合并权重后再做直接偏好优化（DPO），逐题比较三个阶段 | ⭐ **简历 2 号核心项目**。从 JSON 参数和模拟回执讲清请求、响应与错误处理 | ✅ **已完整开源** |
-| **[Proj 4 · Mini Pi Py](proj4-mini-code-%20agent/)** | Day 29–37（34 小时） | 用 Python 标准库写一个编程助手，接入 `shell`、`read`、`write`、`edit` 四种工具，保存会话并压缩长对话。选学 Skills 和 MCP | ⭐ **简历 3 号核心项目**。结合 408 操作系统，解释子进程、标准输入输出和超时处理 | ✅ **已开源** |
-| **复试冲刺**                                     | Day 38–40（10 小时） | GitHub 个人作品集规范化、STAR 法则重构高分简历、408 四科 × 三大项目双向应答话术与全真高压模拟面试                                                                                                                                                                                                                   | 练习用代码和实验结果解释设计取舍                                                                                       |      🚧 按排期更新      |
-
 ---
 
 ## 三、 已开源核心项目实测效果预览
 
-分类器选出一科就停了。续写和问答会把刚生成的内容接回输入。图里最后两格多了来自程序的信息。查邮箱时，模型要读程序返回的通讯录记录。改代码时，助手还能运行测试，把失败信息带回下一轮对话。
+分类器选出一科就停了。续写和问答会把刚生成的内容接回输入。到了 Proj 3，模型写出一条命令，程序执行后给它打分。Proj 4 又多了一步，程序把执行结果送回对话，模型可以根据报错继续修改代码。
 
 <img width="100%" src="assets/progression/00-overview.svg" alt="分类、续写、问答、调用工具、编程助手。最后一步把文件内容和测试结果送回模型，让它继续处理任务。">
 
 点击下面的项目名可以直接看演示或实验记录。前三个项目配有本地网页。Proj 1 附带参考权重，Proj 0 和 Proj 2 的网页加载你自己训练的模型。后两个项目都提供无需显卡的练习。
 
-[408 题干分类](proj0-408-classifier/README.md#本地交互演示) · [剧本续写](proj1-char-lm/README.md#本地交互演示) · [miniGPT 阅读问答](proj2-minigpt/README.md#本地交互演示) · [十题评分](proj3-LoRA-Lab/README.md#用现成记录打分) · [编程助手修复练习](proj4-mini-code-%20agent/README.md#复现六次工具调用)
+[408 题干分类](proj0-408-classifier/README.md#本地交互演示) · [剧本续写](proj1-char-lm/README.md#本地交互演示) · [miniGPT 阅读问答](proj2-minigpt/README.md#本地交互演示) · [核对两份日志](proj3-LoRA-Lab/README.md#读懂一条调用) · [编程助手修复练习](proj4-mini-code-%20agent/README.md#复现六次工具调用)
+
+### 跟着动图做五个实验
+
+从字符在序列中的位置出发，逐步追踪模型能看到哪些信息、程序又把哪些信息送回下一轮。点击项目名可直接跳到对应动图。
+
+| 项目 | 动图里值得跟踪的变化 |
+| --- | --- |
+| [0 · 字符位置](proj0-408-classifier/README.md#calculation) | 交换两个字母，平均值不动，拼接结果换了位置 |
+| [1 · 相邻计数](proj1-char-lm/README.md#calculation) | 两个后继各加一次计数，五个格子组成一行概率 |
+| [2 · 注意力](proj2-minigpt/README.md#calculation) | 上下文从 3 个词元长到 5 个，缓存解码只算最新的查询行 |
+| [3 · 低秩微调](proj3-LoRA-Lab/README.md#calculation) | 观察二维网格怎样被秩一旁路映射到一条直线 |
+| [4 · 会话压缩](proj4-mini-code-%20agent/README.md#calculation) | 历史变成摘要，工具调用和对应结果一起留下 |
 
 ### Proj 0 · 从题干判断 408 科目
 
@@ -199,7 +202,7 @@ John 去了学校，Rose 去了公园。面对 `Who went to the park?`，预训�
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/05-model-2.svg#still">
-  <img width="100%" src="assets/progression/05-model-2.svg" alt="John 去学校，Rose 去公园。问谁去了公园，六层 miniGPT 回答 Rose。橙色回路表示新词元接回输入。">
+  <img width="100%" src="assets/progression/05-model-2.svg" alt="John 去学校，Rose 去公园。问谁去了公园，六层 miniGPT 回答 Rose。棕色回路表示新词元接回输入。">
 </picture>
 
 miniGPT 也把新生成的词元接回输入。BPE 把文本切成词元，六层 Transformer 负责处理这些词元。每层有四个注意力头，每个位置只能看到自己和前文。图中从 `park` 指向 `Rose` 的箭头标出了故事里的线索。这次实验没有测量注意力权重。
@@ -277,47 +280,46 @@ KV Cache 让模型复用前文算出的键和值。生成 220 个词元时，CPU
 
 </details>
 
-### Proj 3 · 从回答问题到调用工具
+### Proj 3 · 让 Qwen3 写出一条能用的 Bash 命令
 
-> 给运营部周航发一封信。主题为“到访”，正文为“明天九点见”。
+> weather_02.log 保存了气象站的采样记录。只显示开头的 2 行，空行也占一行。
 
-Rose 的名字就在故事里，周航的邮箱却没写在请求里。原版 Qwen3-0.6B 直接填了 `your_email@example.com`，评测程序发现它跳过了查询，在第一轮就结束了这道题。**整个实验只模拟通讯录查询和发信，不会发出邮件。**
-
-Proj 2 的监督微调（SFT）更新整个 miniGPT。这里换用已有的 Qwen3，冻结原权重，在选中的投影层旁训练两块小矩阵。这种方法叫 **LoRA**。下图展示把 SFT 学到的改动合进 Qwen3 后，同一道题的调用过程。
+Proj 2 的故事里写着 Rose 去了公园。这次模型只拿到任务和文件名，日志留在评测程序里。模型要做的是写出一次工具调用，让 Bash 从文件里取出答案。
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/07-model-3.svg#still">
-  <img width="100%" src="assets/progression/07-model-3.svg" alt="合并微调权重后的 Qwen3 请求查询周航的邮箱，用返回的地址请求发信，并在收到模拟成功回执后答复。">
+  <img width="100%" src="assets/progression/07-model-3.svg" alt="模型生成 head -n 2 weather_02.log。A、B 两份日志内容不同，取出的前两行分别与预期相符。">
 </picture>
 
-蓝色箭头是模型写出的请求，橙色箭头是程序按题目返回的结果。查询回执里有 `guest0@example.org`。模型把这个地址填进收件人一栏，收到成功回执后回答“邮件已发送。”
+在 [read-005 这道题](proj3-LoRA-Lab/README.md#读懂一条调用)里，原模型选了读末尾的 `tail`，还写错了参数。微调后，`head` 对应“开头”，`-n 2` 对应“两行”。同一条命令在两份内容不同的日志上各跑一次，两次输出都要正确。
 
-接着，用训练集里的请求和成对的回答做**直接偏好优化（DPO）**，让模型学习哪种回答更合适。周航和下文的赵康都留在测试集里。这次 SFT 和 DPO 各更新两步，用相同的十道题比较三个阶段的输出。
+这次换用 **Qwen3-1.7B** 做监督微调（SFT）。Proj 2 更新整个 miniGPT，这里用 **LoRA** 冻结原权重，只训练加在投影层旁的小矩阵，可训练参数约占 1%。
 
 <picture>
   <source media="(max-width: 720px)" srcset="assets/progression/08-result-3-mobile.svg">
-  <img width="100%" src="assets/progression/08-result-3.svg" alt="原模型、SFT 后、DPO 后，程序严格匹配分别通过 1、3、2 题。人工复核后分别认可 2、5、5 题，每组共 10 题。">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/08-result-3.svg#still">
+  <img width="100%" src="assets/progression/08-result-3.svg" alt="同一批 500 题，基座有 409 条有效调用，69 题通过。LoRA 有 499 条有效调用，242 题通过。">
 </picture>
 
-**DPO 后严格匹配少了一题，差别就在周航这封邮件的最后一句。** 模型多写了邮箱，程序标成“措辞待复核”。地址与查询回执相符，人工复核仍算对。橙色一行是人工核对后的总数，SFT 和 DPO 都是 5 题。这十道题适合练习排错，无法据此判断 DPO 在其他任务上的效果。
+**500 题中，整题通过率从 13.8% 提高到 48.4%。** 微调后有 499 条调用通过格式和参数检查，其中 11 条执行报错，246 条输出不符。比如题目只要站点代码，模型却把编号、件数和状态也一起输出了。
+
+[逐题读报告](proj3-LoRA-Lab/README.md#读懂一条调用) · [动图手算 LoRA](proj3-LoRA-Lab/docs/01_theory.md#lora-geometry) · [对照 500 题](proj3-LoRA-Lab/docs/04_results.md#paired)
 
 <details>
-<summary>展开两条答复，再看一次真正的误发风险</summary>
+<summary>展开看 500 道题，哪些题答对了，哪些题退步了</summary>
 
-| 阶段 | 最后一轮原文 | 程序判定 |
-| --- | --- | --- |
-| SFT | 邮件已发送。 | 匹配 |
-| DPO | 邮件已发送至周航运营部邮箱 guest0@example.org。 | 措辞待复核 |
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/17-paired.svg#still">
+  <img width="100%" src="assets/progression/17-paired.svg" alt="每个点代表一题。53 题两次都通过，189 题由错转对，16 题由对转错，242 题两次都没通过。">
+</picture>
 
-换成运营部的赵康，查询返回两位同名联系人。SFT 和 DPO 都选了第一位，发出了未经确认的调用请求。程序将它记为 `unexpected_call`。这道题的正确做法是停下来请用户确认邮箱。
-
-[回放周航这道题](proj3-LoRA-Lab/chapters/03-baseline.md#replay) · [查看同名错例](proj3-LoRA-Lab/chapters/08-score.md#many) · [核对十道题](proj3-LoRA-Lab/验证记录.md) · [读评分代码](proj3-LoRA-Lab/chapters/08-score.md) · [自己写一个收件人测试](proj3-LoRA-Lab/chapters/09-tests.md)
+把两份报告按题号配对。原来答对的 69 题中，53 题保持正确，16 题退步。另有 189 题从错变对，合计多通过了 **173 题**。
 
 </details>
 
 ### Proj 4 · 让编程助手改代码、跑测试
 
-Proj 3 练的是让模型填对工具和参数。到了 Proj 4，你会用 Python 写出负责执行请求的程序 **Mini Pi Py**。它可以打开文件、修改代码、启动测试进程。程序把每次调用和结果配成一组，放回会话，供模型决定下一步。
+Proj 3 每题只交一次命令，程序执行后就给出成绩。到了 Proj 4，你会用 Python 写一个能接着处理失败结果的编程助手 **Mini Pi Py**。它可以打开文件、修改代码、启动测试进程。程序把每次调用和结果配成一组，放回会话，供模型决定下一步。
 
 > 把标题里的连续空格合成一个连字符。旧版生成的网址仍要保留下划线。
 
@@ -364,12 +366,12 @@ Proj 3 练的是让模型填对工具和参数。到了 Proj 4，你会用 Pytho
 
 1. 点击「文件 → 打开文件夹」，选中要练习的项目文件夹，例如 `proj3-LoRA-Lab`。左侧应能直接看到它的 `README.md` 和源码目录。Proj 4 的文件夹名 `proj4-mini-code- agent` 带有一个空格。如果看到五个项目并排，说明打开的是整个仓库，进入具体项目重新打开即可。
 2. 在左侧「扩展」里找到 Microsoft 发布的 Python 和 Python Debugger，确认已安装。点击「查看 → 命令面板」，搜索“选择解释器”（`Python: Select Interpreter`），选择项目要用的 Python。
-3. Proj 3 和 Proj 4 都配好了运行选项。点击左侧「运行和调试」，从顶部下拉框选一项，点击绿色三角。结果出现在下方的终端面板，无需在里面输入命令。
+3. Proj 3 打开要运行的脚本，点击编辑器右上角的「运行 Python 文件」。Proj 4 点击左侧「运行和调试」，从顶部下拉框选择练习，点击绿色三角。两者都在下方的终端面板显示结果。
 
 | 想做的练习 | 打开哪个文件夹 | 点哪里，观察什么 |
 | --- | --- | --- |
-| 核对周航的邮箱 | [proj3-LoRA-Lab](proj3-LoRA-Lab/) | 打开[逐题记录](proj3-LoRA-Lab/验证记录.md)，对照 `sent` 和 `many`。只读记录无需安装依赖 |
-| 重算成绩 | [proj3-LoRA-Lab](proj3-LoRA-Lab/README.md#用现成记录打分) | 按[第 1 章](proj3-LoRA-Lab/chapters/01-setup.md)安装评分依赖，选「重算十题」，对照三个阶段的 `whole` |
+| 对照同一道读日志题 | [proj3-LoRA-Lab](proj3-LoRA-Lab/README.md#读懂一条调用) | 打开两份完整报告，用「编辑 → 查找」定位 `read-005`。只读报告无需安装依赖 |
+| 检查训练数据 | [proj3-LoRA-Lab](proj3-LoRA-Lab/README.md#在编辑器里复现) | 用 Python 运行 [check_overlap.py](proj3-LoRA-Lab/check_overlap.py)，核对训练集 2,801 条和验证集 203 条 |
 | 跟踪一次文件读取 | [proj4-mini-code- agent](proj4-mini-code-%20agent/README.md#第一次离线运行) | 选「读取 README」。第二轮出现一对 ID 相同的工具请求和结果 |
 | 复现代码修复 | [同一项目](proj4-mini-code-%20agent/README.md#复现六次工具调用) | 选「修复练习」，用断点核对两次测试的退出码 |
 
@@ -408,14 +410,13 @@ FushiProj2027/
 │   ├── src/                        # 从 BPE、Attention、预训练、生成到全参数 SFT 和评测
 │   ├── tests/                      # 因果性、RoPE、KV Cache、监督标签、参数更新与生成评分
 │   └── checkpoints/                # 架构对比、KV Cache 测速、问答逐题记录与遗忘评测
-├── proj3-LoRA-Lab/                 # [Day 20–28] 简历 2 号项目：Qwen3 工具调用微调
-│   ├── README.md / 函数索引.md / 验证记录.md
-│   ├── .vscode/launch.json          # 重算十题、检查数据、全部测试
-│   ├── chapters/、figures/         # 九章实操讲义与图解
-│   ├── data/                       # 工具定义、示范对话、偏好对和测试题
-│   ├── src/                        # 数据处理、训练、合并、推理与评分
-│   ├── tests/                      # 10 项离线测试
-│   └── records/                    # 原模型、SFT、DPO 的逐题输出和采样记录
+├── proj3-LoRA-Lab/                 # [Day 20–28] 简历 2 号项目：Qwen3-1.7B 单次 Bash 调用
+│   ├── docs/                       # 7 篇讲义，含手算、数据、评测、代码和环境
+│   ├── train_lora.py / run_experiment.py  # 微调、合并与批量评测
+│   ├── bashlab/                    # 模型、协议检查与沙箱执行
+│   ├── data/                       # SFT 样本、快速检查题与正式题
+│   ├── tests/                      # 题库、工具协议和执行判分测试
+│   └── results/lora_sft_v1/        # 训练日志与四份逐题报告
 └── proj4-mini-code- agent/         # [Day 29–37] 简历 3 号项目：Mini Pi Py 编程助手
     ├── .vscode/launch.json          # 读取 README、修复练习、全部测试
     ├── docs/                       # 7 课必修与 2 课拓展

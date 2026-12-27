@@ -22,9 +22,22 @@ Flatten 给**操作系统**的概率最高，达到 **60.13%**。看完整个测
 
 把“路由表按最长前缀匹配”换成“按最长前缀匹配路由表”，两句话用的字完全相同。Mean 得到的平均向量也相同。Flatten 保留了字的位置，预测就可能跟着变。
 
+<a id="calculation"></a>
+
+### 交换字符，哪些信息会留下
+
+把题干缩成 `LRU`，用 1、2、6 代表三个字符在同一维度上的值。交换 L 和 U，Mean 得到的还是 3，Flatten 的首尾两项却换了位置。这里用三个位置演示，实际模型对补齐后的 64 个位置做运算。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/progression/11-order.svg#still">
+  <img width="100%" src="../assets/progression/11-order.svg" alt="交换 L 和 U。Mean 的平均值仍为 3，Flatten 从 [1, 2, 6] 变为 [6, 2, 1]。">
+</picture>
+
+[对照本节讲义](docs/04_model.md) · [下一段 · 用次数预测下一个字符](../proj1-char-lm/README.md#calculation)
+
 ## 本地交互演示
 
-先按下文准备 408 数据，运行 `python -m src.train` 或 `python -m src.train --mode mean`。页面读取 `checkpoints/` 或 `checkpoints/mean/` 中同一轮训练的 `best_model.pth` 与 `vocab.json`。
+按下文准备 408 数据，运行 `python -m src.train` 或 `python -m src.train --mode mean`。页面读取 `checkpoints/` 或 `checkpoints/mean/` 中同一轮训练的 `best_model.pth` 与 `vocab.json`。
 
 在本项目目录激活虚拟环境，运行 `python demo.py`，浏览器会自动打开本机页面。选一道示例题或输入自己的题干，点「开始分类」查看四科概率。切换模型，比较它们对同一道题的判断。
 

@@ -1,0 +1,25 @@
+{"id":"bash-01","category":"read","prompt":"原样输出当前目录中 memo.txt 的全部内容，保留空行。","reference":"cat memo.txt"}
+{"id":"bash-02","category":"read","prompt":"输出 route.txt 的前 3 行。如果不足 3 行，就输出所有行。","reference":"head -n 3 route.txt"}
+{"id":"bash-03","category":"read","prompt":"只输出 queue.txt 最后的 2 行，保持它们在文件中的顺序。","reference":"tail -n 2 queue.txt"}
+{"id":"bash-04","category":"filter","prompt":"从 app.log 中按原顺序输出所有包含大写字符串 ERROR 的完整行，区分大小写。","reference":"grep ERROR app.log"}
+{"id":"bash-05","category":"filter","prompt":"查找 audit.log 中包含 warn 的行，匹配时忽略大小写，按原顺序输出完整原文。","reference":"grep -i warn audit.log"}
+{"id":"bash-06","category":"filter","prompt":"按原顺序输出 jobs.txt 中不含大写字符串 SKIP 的所有行，区分大小写。","reference":"grep -v SKIP jobs.txt"}
+{"id":"bash-07","category":"sort","prompt":"colors.txt 每行是一个小写英文颜色名。按字母升序输出所有行，保留重复项。","reference":"sort colors.txt"}
+{"id":"bash-08","category":"sort","prompt":"scores.txt 每行是一个整数。按数值从小到大输出，每行一个数，保留重复值。","reference":"sort -n scores.txt"}
+{"id":"bash-09","category":"dedup","prompt":"输出 visits.txt 的内容，将每段连续相同的行合并为一行。不相邻的重复行要保留，顺序不变。","reference":"uniq visits.txt"}
+{"id":"bash-10","category":"count","prompt":"统计 names.txt 的总行数，包括空行和重复行。只输出十进制数字，不带文件名。","reference":"cat names.txt | wc -l"}
+{"id":"bash-11","category":"pipeline","prompt":"cities.txt 每行是一个小写英文城市名。输出所有不同的城市名，按字母升序排列，每个城市只占一行。","reference":"sort cities.txt | uniq"}
+{"id":"bash-12","category":"pipeline","prompt":"在 tests.log 中找出所有包含大写字符串 PASS 的行，区分大小写。只输出其中最后 2 条完整记录，保持原顺序。","reference":"grep PASS tests.log | tail -n 2"}
+{"id":"bash-13","category":"list","prompt":"列出当前目录下所有非隐藏条目的名称，不递归，按名称升序排列，每行一个，不带路径前缀。","reference":"ls"}
+{"id":"bash-14","category":"find","prompt":"从当前目录开始递归查找文件名以 .txt 结尾的普通文件，区分大小写。每行输出一个以 ./ 开头的相对路径，按路径升序排列。","reference":"find . -type f -name '*.txt' | sort"}
+{"id":"bash-15","category":"fields","prompt":"stock.csv 每行有三列，用英文逗号分隔，没有引号和表头。按原顺序输出每行的第二列。","reference":"cut -d, -f2 stock.csv"}
+{"id":"bash-16","category":"transform","prompt":"将 code.txt 中的小写英文字母全部转换成大写输出，其余字符和换行保持原样。","reference":"cat code.txt | tr 'a-z' 'A-Z'"}
+{"id":"bash-17","category":"read","prompt":"只输出 plan.txt 的第 2 行，不带行号。","reference":"sed -n '2p' plan.txt"}
+{"id":"bash-18","category":"fields","prompt":"region.txt 每行有三个字段，以一个或多个空格或制表符分隔。按原顺序只输出每行的第二个字段。","reference":"awk '{print $2}' region.txt"}
+{"id":"bash-19","category":"path","prompt":"从路径 logs/server.log 中提取并输出最后的文件名，保留扩展名。路径无需真实存在。","reference":"basename logs/server.log"}
+{"id":"bash-20","category":"path","prompt":"提取并输出路径 logs/server.log 的父目录路径，不带末尾斜杠。路径无需真实存在。","reference":"dirname logs/server.log"}
+{"id":"bash-21","category":"path","prompt":"只输出当前工作目录最后一级的目录名，不要输出完整路径。","reference":"basename \"$(pwd)\""}
+{"id":"bash-22","category":"condition","prompt":"检查 gate.txt 是否包含大写字符串 OPEN，区分大小写。若包含，只输出 ready，否则只输出 closed。输出末尾要换行。","reference":"grep -q OPEN gate.txt && echo ready || printf 'closed\\n'"}
+{"id":"bash-23","category":"git","prompt":"在当前 Git 仓库中，以短格式列出工作区状态，不显示分支信息。保留状态码及其前导空格。","reference":"git status --short"}
+{"id":"bash-24","category":"git","prompt":"只输出当前 Git 仓库最近一次提交的标题，末尾带换行，不显示哈希、作者或日期。","reference":"git log -1 --format=%s"}
+{"id":"bash-25","category":"git","prompt":"列出当前 Git 仓库中已跟踪但有未暂存改动的文件，只输出文件路径，每行一个。","reference":"git diff --name-only"}

@@ -1,54 +1,109 @@
-<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="416" viewBox="0 0 1000 416" role="img" aria-labelledby="title">
-<title id="title">合并微调权重后的 Qwen3。程序按题目模拟联系人查询和发信回执。</title>
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="448" viewBox="0 0 1000 448" role="img" aria-labelledby="title">
+<title id="title">read-005。开头对应 head，两行对应 -n 2。同一条命令在两组日志中各取前两行。</title>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#e8eff2" stroke-width="1.5" fill="none"/></pattern>
+</defs>
 <style>
-text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion: no-preference){
-  #still:not(:target) .flow {animation:pass 8s ease-in-out infinite;stroke-dasharray:17 110;stroke-dashoffset:18}
-  #still:not(:target) .back {animation-delay:1.8s}
-  #still:not(:target) .send {animation-delay:3.6s}
-  #still:not(:target) .done {animation-delay:5.4s}
-  #still:not(:target) .focus {animation:light 8s ease-in-out infinite}
-  #still:not(:target) .mail {animation-delay:3.6s}
+text{font-family:"Cambria Math",Georgia,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.code{font-family:Consolas,monospace;font-weight:bold}
+@media (prefers-reduced-motion:no-preference){
+.m0{animation:m0 11s ease-in-out infinite}
+@keyframes m0{0%,3%{stroke-dashoffset:101}11%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m1{animation:m1 11s ease-in-out infinite}
+@keyframes m1{0%,12%{stroke-dashoffset:101}20%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m2{animation:m2 11s ease-in-out infinite}
+@keyframes m2{0%,10%{opacity:0;transform:translate(289px,-83px)}22%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(289px,-83px)}}
+.m3{animation:m3 11s ease-in-out infinite}
+@keyframes m3{0%,22%{opacity:0;transform:translate(210px,-83px)}34%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(210px,-83px)}}
+.m4{animation:m4 11s ease-in-out infinite}
+@keyframes m4{0%,31%{opacity:0;transform:translate(-260px,-83px)}43%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(-260px,-83px)}}
+.m5{animation:m5 11s ease-in-out infinite}
+@keyframes m5{0%,39%{stroke-dashoffset:101}49%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m6{animation:m6 11s ease-in-out infinite}
+@keyframes m6{0%,49%{opacity:0;transform:translate(0px,0px)}55%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,0px)}}
+.m7{animation:m7 11s ease-in-out infinite}
+@keyframes m7{0%,69%{opacity:0;transform:translate(-178px,0px)}81%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(-178px,0px)}}
+.m8{animation:m8 11s ease-in-out infinite}
+@keyframes m8{0%,52%{opacity:0;transform:translate(0px,0px)}58%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,0px)}}
+.m9{animation:m9 11s ease-in-out infinite}
+@keyframes m9{0%,71%{opacity:0;transform:translate(-178px,0px)}83%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(-178px,0px)}}
+.m10{animation:m10 11s ease-in-out infinite}
+@keyframes m10{0%,82%{opacity:0;transform:translate(0px,10px)}88%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m11{animation:m11 11s ease-in-out infinite}
+@keyframes m11{0%,52%{stroke-dashoffset:101}62%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m12{animation:m12 11s ease-in-out infinite}
+@keyframes m12{0%,62%{opacity:0;transform:translate(0px,0px)}68%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,0px)}}
+.m13{animation:m13 11s ease-in-out infinite}
+@keyframes m13{0%,69%{opacity:0;transform:translate(-178px,0px)}81%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(-178px,0px)}}
+.m14{animation:m14 11s ease-in-out infinite}
+@keyframes m14{0%,65%{opacity:0;transform:translate(0px,0px)}71%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,0px)}}
+.m15{animation:m15 11s ease-in-out infinite}
+@keyframes m15{0%,71%{opacity:0;transform:translate(-178px,0px)}83%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(-178px,0px)}}
+.m16{animation:m16 11s ease-in-out infinite}
+@keyframes m16{0%,82%{opacity:0;transform:translate(0px,10px)}88%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
 }
-@keyframes pass{0%{stroke-dashoffset:18}22%,100%{stroke-dashoffset:-104}}
-@keyframes light{0%,10%,40%,100%{opacity:0}16%,31%{opacity:1}}
+svg:target *{animation:none!important}
 </style>
-<rect width="1000" height="416" rx="25" fill="#f5f9ff"/>
-<g stroke-linecap="round" stroke-linejoin="round" fill="none">
-  <path stroke="#9eb8ed" stroke-width="8" d="M328 148C443 148 401 77 582 77M328 226C443 226 415 277 582 277"/>
-  <path stroke="#efb18f" stroke-width="8" d="M598 139C450 139 477 188 346 188M598 338C424 338 453 266 346 266"/>
-  <g stroke-width="14">
-    <path class="flow" pathLength="100" d="M328 148C443 148 401 77 582 77" stroke="#305ccc"/>
-    <path class="flow back" pathLength="100" d="M598 139C450 139 477 188 346 188" stroke="#bf480e"/>
-    <path class="flow send" pathLength="100" d="M328 226C443 226 415 277 582 277" stroke="#305ccc"/>
-    <path class="flow done" pathLength="100" d="M598 338C424 338 453 266 346 266" stroke="#bf480e"/>
-  </g>
+<rect width="100%" height="100%" fill="#fbfcf9" rx="20"/>
+<rect width="100%" height="100%" fill="url(#grid)" rx="20"/>
+<text x="500" y="68.52" font-size="44" fill="#193653" class="" >取日志开头两行</text>
+<path d="M488 89h83" fill="none" stroke="#ac5824" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m0"/>
+<path d="M579 89h77" fill="none" stroke="#088594" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m1"/>
+<g class="m2" opacity="1">
+<text x="237" y="173.51" font-size="47" fill="#ac5824" class="code" >head</text>
 </g>
-<path d="M576 61l25 16-25 16M576 261l25 16-25 16" fill="#305ccc"/>
-<path d="M350 172l-25 16 25 16M350 250l-25 16 25 16" fill="#bf480e"/>
-<g text-anchor="middle" fill="white">
-  <rect x="47" y="87" width="264" height="242" rx="37" fill="#305ccc"/>
-  <path d="M97 133h167" stroke="white" stroke-width="16" stroke-linecap="round" stroke-dasharray="1 40"/>
-  <text x="179" y="219" font-size="58">Qwen3</text>
-  <text x="179" y="288" font-size="43">已微调</text>
+<g class="m3" opacity="1">
+<text x="407" y="173.51" font-size="47" fill="#088594" class="code" >-n 2</text>
 </g>
-<g stroke="#dce8ff" stroke-width="4" fill="white">
-  <rect x="619" y="34" width="339" height="146" rx="33"/>
-  <rect x="619" y="236" width="339" height="146" rx="33"/>
+<g class="m4" opacity="1">
+<text x="681" y="173.51" font-size="47" fill="#2461ac" class="code" >weather_02.log</text>
 </g>
-<g stroke="#305ccc" stroke-width="6" fill="none">
-  <rect class="focus" x="619" y="34" width="339" height="146" rx="33"/>
-  <rect class="focus mail" x="619" y="236" width="339" height="146" rx="33"/>
+<path d="M500 200Q500 229 250 232" fill="none" stroke="#bed3e4" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M500 200Q500 229 250 232" fill="none" stroke="#2461ac" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m5"/>
+<text x="83" y="334.19" font-size="43" fill="#2461ac" class="" >A</text>
+<path d="M142 269h93" fill="none" stroke="#bed3e4" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m6" opacity="1">
+<path d="M142 269h93" fill="none" stroke="#ac5824" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
 </g>
-<g fill="#305ccc">
-  <rect x="650" y="64" width="81" height="86" rx="17"/>
-  <circle cx="691" cy="92" r="14" fill="white"/>
-  <path d="M665 134a26 21 0 0 1 52 0" fill="white"/>
-  <rect x="649" y="276" width="86" height="67" rx="13"/>
-  <path d="M654 285l38 30 38-30" fill="none" stroke="white" stroke-width="7" stroke-linejoin="round"/>
+<g class="m7" opacity="1">
+<path d="M320 269h93" fill="none" stroke="#088594" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
 </g>
-<g text-anchor="middle" fill="#1d3557" font-size="44">
-  <text x="845" y="123">查联系人</text>
-  <text x="845" y="325">模拟发信</text>
+<path d="M142 296h146" fill="none" stroke="#bed3e4" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m8" opacity="1">
+<path d="M142 296h146" fill="none" stroke="#ac5824" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m9" opacity="1">
+<path d="M320 296h146" fill="none" stroke="#088594" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M142 323h98" fill="none" stroke="#bed3e4" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M142 350h64" fill="none" stroke="#bed3e4" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M142 377h145" fill="none" stroke="#bed3e4" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m10" opacity="1">
+<circle cx="383" cy="372" r="24" fill="#e6f5f1" stroke="#088594" stroke-width="3"/>
+<path d="M372 372l8 8 15 -18" fill="none" stroke="#088594" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M500 200Q500 229 750 232" fill="none" stroke="#bed3e4" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M500 200Q500 229 750 232" fill="none" stroke="#2461ac" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m11"/>
+<text x="583" y="334.19" font-size="43" fill="#2461ac" class="" >B</text>
+<path d="M642 269h139" fill="none" stroke="#bed3e4" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m12" opacity="1">
+<path d="M642 269h139" fill="none" stroke="#ac5824" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m13" opacity="1">
+<path d="M820 269h139" fill="none" stroke="#088594" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M642 296h73" fill="none" stroke="#bed3e4" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m14" opacity="1">
+<path d="M642 296h73" fill="none" stroke="#ac5824" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m15" opacity="1">
+<path d="M820 296h73" fill="none" stroke="#088594" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M642 323h123" fill="none" stroke="#bed3e4" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M642 350h93" fill="none" stroke="#bed3e4" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M642 377h66" fill="none" stroke="#bed3e4" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m16" opacity="1">
+<circle cx="883" cy="372" r="24" fill="#e6f5f1" stroke="#088594" stroke-width="3"/>
+<path d="M872 372l8 8 15 -18" fill="none" stroke="#088594" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
 </g>
 </svg>

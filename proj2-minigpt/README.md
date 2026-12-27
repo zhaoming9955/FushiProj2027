@@ -1,6 +1,6 @@
 # Proj 2 · 从零手搓 miniGPT（预训练、现代架构与全参数 SFT）
 
-用 Python 和 PyTorch 写一个只有解码器的 GPT，约 1760 万个参数。先在单卡 GPU 上用 TinyStories 训练它续写英文故事，再做[全参数 SFT 阅读问答实验](#全参数-sft-阅读问答实验)。
+用 Python 和 PyTorch 写一个只有解码器的 GPT，约 1760 万个参数。在单卡 GPU 上用 TinyStories 训练它续写英文故事，再做[全参数 SFT 阅读问答实验](#全参数-sft-阅读问答实验)。
 
 这是第一个简历项目，安排在 Day 11–19，共 34 小时。11 篇讲义从数据清洗讲到 AMP 训练、断点续训和问答评测，另有 11 项单元测试。
 
@@ -14,14 +14,14 @@ John 去了学校，Rose 去了公园。面对 `Who went to the park?`，预训�
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="../assets/progression/05-model-2.svg#still">
-  <img width="100%" src="../assets/progression/05-model-2.svg" alt="John 去学校，Rose 去公园。问谁去了公园，六层 miniGPT 回答 Rose。橙色回路表示新词元接回输入。">
+  <img width="100%" src="../assets/progression/05-model-2.svg" alt="John 去学校，Rose 去公园。问谁去了公园，六层 miniGPT 回答 Rose。棕色回路表示新词元接回输入。">
 </picture>
 
-Proj 1 把最近 16 个字符拼成一个长向量。这里先用 BPE 把文本切成词元，再送进六层 Transformer，最多一次读入 256 个词元。每层的四个注意力头都只能看当前位置和前文，接着由 MLP 分别处理各个位置。两次计算都通过残差连接加回各自的输入。
+Proj 1 把最近 16 个字符拼成一个长向量。这里用 BPE 把文本切成词元，再送进六层 Transformer，最多一次读入 256 个词元。每层的四个注意力头都只能看当前位置和前文，接着由 MLP 分别处理各个位置。两次计算都通过残差连接加回各自的输入。
 
-生成时，新词元仍然要接回输入。打开 KV Cache，模型就能复用前文的键和值。图中从 `park` 指向 `Rose` 的箭头标出了故事里的线索。这次实验没有测量注意力权重。
+生成时，新词元仍然要接回输入。打开 KV Cache，模型就能复用前文的键和值。图中连接 `park` 和 `Rose` 的弧线标出了故事里的线索。这次实验没有测量注意力权重。
 
-测试集有 100 篇双人合成故事，每篇出 4 道题。保持故事和答案不变，再把这 400 道题各改写一次。图中每个实色方格代表一道答对的题。评分时先忽略大小写、首尾空白和末尾的英文句号、问号、叹号，再比对整个答案。
+测试集有 100 篇双人合成故事，每篇出 4 道题。保持故事和答案不变，再把这 400 道题各改写一次。图中每个实色方格代表一道答对的题。评分时忽略大小写、首尾空白和末尾的英文句号、问号、叹号，再比对整个答案。
 
 <picture>
   <source media="(max-width: 720px)" srcset="../assets/progression/06-result-2-mobile.svg">
@@ -30,9 +30,22 @@ Proj 1 把最近 16 个字符拼成一个长向量。这里先用 BPE 把文本�
 
 微调前，两组题都得了零分。微调后，沿用训练时的问法，模型答对了全部 400 道题。换一种问法后，只答对了 234 道。
 
+<a id="calculation"></a>
+
+### 从一行概率到多行注意力
+
+Proj 1 的 Bigram 用相邻字符统计下一个字符的概率。这里每一行表示一个查询位置，每一列表示一个可供它读取的键。图中展示单个注意力头，叉号标出未来位置。输入从 3 个词元长到 5 个，右边复用历史的键和值，每新增一个词元只需要计算最新一行分数。浅色区域表示跳过的旧行，缓存里存的是 K 和 V。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/progression/13-kv.svg#still">
+  <img width="100%" src="../assets/progression/13-kv.svg" alt="读完三个词元后逐个加入两个词元。第 5 个位置到来时，全量注意力分数形状是 5×5，缓存解码只算新的一行 1×5。">
+</picture>
+
+[对照本节讲义](docs/07_generate.md) · [下一段 · 观察低秩投影](../proj3-LoRA-Lab/README.md#calculation)
+
 ## 本地交互演示
 
-先按下文准备数据，训练至少一种架构。页面读取 `checkpoints/modern/best_model.pth` 或 `checkpoints/gpt2/best_model.pth`。首次使用 GPT-2 分词器时可能需要联网。
+按下文准备数据，训练至少一种架构。页面读取 `checkpoints/modern/best_model.pth` 或 `checkpoints/gpt2/best_model.pth`。首次使用 GPT-2 分词器时可能需要联网。
 
 在本项目目录激活虚拟环境，运行 `python demo.py`，浏览器会自动打开本机页面。输入英文故事开头，切换 Greedy、Top-K、Top-P 或高温采样。选 Greedy 并固定长度，分别开关 KV Cache，观察输出和本机耗时。
 
@@ -138,7 +151,7 @@ python demo.py
 
 [训练日志](checkpoints/sft/metrics.json) · [评测明细](checkpoints/sft/evaluation.json) · [首轮失败与复盘](docs/11_evaluate_sft.md) · [标签与优化器单测](tests/test_sft.py)
 
-**下一步 · [从回答问题到调用工具](../proj3-LoRA-Lab/)**　Rose 的名字就在故事里。下一次，用户只给了收件人的姓名和部门。你会让 Qwen3 先查邮箱，再根据回执填写发信参数。手边没有显卡也能回放这段对话。
+**下一步 · [从回答问题到调用 Bash](../proj3-LoRA-Lab/)**　Rose 的名字就在故事里。换成读日志的题目，模型只能看到任务和文件名。你会让 Qwen3-1.7B 写一条命令，由评测程序在两份日志上验证输出。没有显卡也能读报告、对照错题。
 
 ---
 
@@ -215,7 +228,7 @@ python demo.py
 3. **开关缓存，生成的词元逐个相同。** 生成 220 个词元时，CPU 和 RTX 5060 的加速比分别为 `3.71×` 和 `1.13×`。表中比较了生成耗时和输出序列，无法据此判断每一步的浮点计算是否完全相同。
    [增量解码讲义](docs/07_generate.md)里可以看到，生成下一个词元时，模型只需为新位置计算键和值，前文的部分可以复用。
 
-4. **六层中的投影参数合计约 472 万个。** 注意力的 `q_proj`、`k_proj`、`v_proj`、`o_proj` 共约 157 万个参数，MLP 的 `fc_up` 和 `fc_down` 共约 315 万个。在 [Proj 3 的 LoRA 实验](../proj3-LoRA-Lab/chapters/05-sft.md)里，你会在 Qwen3 中认出这四个注意力投影，给它们加上可训练的小矩阵。
+4. **六层中的投影参数合计约 472 万个。** 注意力的 `q_proj`、`k_proj`、`v_proj`、`o_proj` 共约 157 万个参数，MLP 的 `fc_up` 和 `fc_down` 共约 315 万个。在 [Proj 3 的 LoRA 实验](../proj3-LoRA-Lab/docs/05_code_train.md)里，你会在 Qwen3 中认出这四个注意力投影，给它们加上可训练的小矩阵。
 
 ---
 

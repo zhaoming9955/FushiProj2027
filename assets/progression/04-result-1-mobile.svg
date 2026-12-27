@@ -1,89 +1,99 @@
-<svg id="still" xmlns="http://www.w3.org/2000/svg" width="480" height="534" viewBox="0 0 480 534" role="img" aria-labelledby="title">
-<title id="title">TinyShakespeare 第 10 条样本的开头与验证集困惑度</title>
-<style>text {font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion: no-preference){
-.c0{animation:show0 7.2s linear -4.5s infinite}
-@keyframes show0{0%,3%,100%{opacity:0}7%,93%{opacity:1}}
-.c1{animation:show1 7.2s linear -4.5s infinite}
-@keyframes show1{0%,11%,100%{opacity:0}15%,93%{opacity:1}}
-.c2{animation:show2 7.2s linear -4.5s infinite}
-@keyframes show2{0%,19%,100%{opacity:0}23%,93%{opacity:1}}
-.c3{animation:show3 7.2s linear -4.5s infinite}
-@keyframes show3{0%,27%,100%{opacity:0}31%,93%{opacity:1}}
-.c4{animation:show4 7.2s linear -4.5s infinite}
-@keyframes show4{0%,35%,100%{opacity:0}39%,93%{opacity:1}}
-.c5{animation:show5 7.2s linear -4.5s infinite}
-@keyframes show5{0%,43%,100%{opacity:0}47%,93%{opacity:1}}
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500" role="img" aria-labelledby="title">
+<title id="title">各自第十条样本前六个字符与验证集困惑度</title>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#e8eff2" stroke-width="1.5" fill="none"/></pattern>
+</defs>
+<style>
+text{font-family:"Cambria Math",Georgia,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.code{font-family:Consolas,monospace;font-weight:bold}
+@media (prefers-reduced-motion:no-preference){
+.m0{animation:m0 7s ease-in-out infinite}
+@keyframes m0{0%,5%{opacity:0;transform:translate(0px,-14px)}12%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m1{animation:m1 7s ease-in-out infinite}
+@keyframes m1{0%,13%{opacity:0;transform:translate(0px,-14px)}20%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m2{animation:m2 7s ease-in-out infinite}
+@keyframes m2{0%,21%{opacity:0;transform:translate(0px,-14px)}28%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m3{animation:m3 7s ease-in-out infinite}
+@keyframes m3{0%,29%{opacity:0;transform:translate(0px,-14px)}36%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m4{animation:m4 7s ease-in-out infinite}
+@keyframes m4{0%,37%{opacity:0;transform:translate(0px,-14px)}44%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m5{animation:m5 7s ease-in-out infinite}
+@keyframes m5{0%,45%{opacity:0;transform:translate(0px,-14px)}52%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m6{animation:m6 7s ease-in-out infinite}
+@keyframes m6{0%,59%{opacity:0;transform:translate(0px,10px)}65%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m7{animation:m7 7s ease-in-out infinite}
+@keyframes m7{0%,5%{opacity:0;transform:translate(0px,-14px)}12%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m8{animation:m8 7s ease-in-out infinite}
+@keyframes m8{0%,13%{opacity:0;transform:translate(0px,-14px)}20%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m9{animation:m9 7s ease-in-out infinite}
+@keyframes m9{0%,21%{opacity:0;transform:translate(0px,-14px)}28%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m10{animation:m10 7s ease-in-out infinite}
+@keyframes m10{0%,29%{opacity:0;transform:translate(0px,-14px)}36%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m11{animation:m11 7s ease-in-out infinite}
+@keyframes m11{0%,37%{opacity:0;transform:translate(0px,-14px)}44%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m12{animation:m12 7s ease-in-out infinite}
+@keyframes m12{0%,45%{opacity:0;transform:translate(0px,-14px)}52%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m13{animation:m13 7s ease-in-out infinite}
+@keyframes m13{0%,59%{opacity:0;transform:translate(0px,10px)}65%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
 }
 svg:target *{animation:none!important}
 </style>
-
-<rect width="100%" height="100%" rx="18" fill="#f5f9ff"/>
-<rect x="30" y="266" width="420" height="2" rx="0" fill="#9eb8ed"/>
-<text x="33" y="57" font-size="32" text-anchor="start" fill="#305ccc">Bigram</text>
-<rect x="33" y="84" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c0">
-<rect x="33" y="84" width="60" height="60" rx="11" fill="#ffffff"/>
-<text x="63" y="130.8" font-size="44" text-anchor="middle" fill="#1d3557">D</text>
+<rect width="100%" height="100%" fill="#fbfcf9" rx="20"/>
+<rect width="100%" height="100%" fill="url(#grid)" rx="20"/>
+<text x="300" y="58.86" font-size="42" fill="#2461ac" class="" >Bigram</text>
+<path d="M118.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m0" opacity="1">
+<text x="140.0" y="138.81" font-size="57" fill="#193653" class="code" >D</text>
 </g>
-<rect x="104" y="84" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c1">
-<rect x="104" y="84" width="60" height="60" rx="11" fill="#ffffff"/>
-<text x="134" y="130.8" font-size="44" text-anchor="middle" fill="#1d3557">O</text>
+<path d="M182.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m1" opacity="1">
+<text x="204.0" y="138.81" font-size="57" fill="#193653" class="code" >O</text>
 </g>
-<rect x="175" y="84" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c2">
-<rect x="175" y="84" width="60" height="60" rx="11" fill="#ffffff"/>
-<text x="205" y="130.8" font-size="44" text-anchor="middle" fill="#1d3557">L</text>
+<path d="M246.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m2" opacity="1">
+<text x="268.0" y="138.81" font-size="57" fill="#193653" class="code" >L</text>
 </g>
-<rect x="246" y="84" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c3">
-<rect x="246" y="84" width="60" height="60" rx="11" fill="#ffffff"/>
-<text x="276" y="130.8" font-size="44" text-anchor="middle" fill="#1d3557">A</text>
+<path d="M310.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m3" opacity="1">
+<text x="332.0" y="138.81" font-size="57" fill="#193653" class="code" >A</text>
 </g>
-<rect x="317" y="84" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c4">
-<rect x="317" y="84" width="60" height="60" rx="11" fill="#ffffff"/>
-<text x="347" y="130.8" font-size="44" text-anchor="middle" fill="#1d3557">g</text>
+<path d="M374.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m4" opacity="1">
+<text x="396.0" y="138.81" font-size="57" fill="#193653" class="code" >g</text>
 </g>
-<rect x="388" y="84" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c5">
-<rect x="388" y="84" width="60" height="60" rx="11" fill="#ffffff"/>
-<text x="418" y="130.8" font-size="44" text-anchor="middle" fill="#1d3557">r</text>
+<path d="M438.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m5" opacity="1">
+<text x="460.0" y="138.81" font-size="57" fill="#ac5824" class="code" >r</text>
 </g>
-<text x="33" y="226" font-size="33" text-anchor="start" fill="#1d3557">PPL</text>
-<text x="447" y="226" font-size="52" text-anchor="end" fill="#1d3557">11.65</text>
-<text x="33" y="323" font-size="32" text-anchor="start" fill="#305ccc">MLP</text>
-<rect x="33" y="350" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c0">
-<rect x="33" y="350" width="60" height="60" rx="11" fill="#ffffff"/>
-<text x="63" y="396.8" font-size="44" text-anchor="middle" fill="#1d3557">R</text>
+<g class="m6" opacity="1">
+<text x="300" y="222.86" font-size="42" fill="#2461ac" class="" >PPL   11.65</text>
 </g>
-<rect x="104" y="350" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c1">
-<rect x="104" y="350" width="60" height="60" rx="11" fill="#ffffff"/>
-<text x="134" y="396.8" font-size="44" text-anchor="middle" fill="#1d3557">O</text>
+<text x="300" y="302.86" font-size="42" fill="#088594" class="" >MLP</text>
+<path d="M118.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m7" opacity="1">
+<text x="140.0" y="382.81" font-size="57" fill="#193653" class="code" >R</text>
 </g>
-<rect x="175" y="350" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c2">
-<rect x="175" y="350" width="60" height="60" rx="11" fill="#ffffff"/>
-<text x="205" y="396.8" font-size="44" text-anchor="middle" fill="#1d3557">M</text>
+<path d="M182.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m8" opacity="1">
+<text x="204.0" y="382.81" font-size="57" fill="#193653" class="code" >O</text>
 </g>
-<rect x="246" y="350" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c3">
-<rect x="246" y="350" width="60" height="60" rx="11" fill="#ffffff"/>
-<text x="276" y="396.8" font-size="44" text-anchor="middle" fill="#1d3557">E</text>
+<path d="M246.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m9" opacity="1">
+<text x="268.0" y="382.81" font-size="57" fill="#193653" class="code" >M</text>
 </g>
-<rect x="317" y="350" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c4">
-<rect x="317" y="350" width="60" height="60" rx="11" fill="#ffffff"/>
-<text x="347" y="396.8" font-size="44" text-anchor="middle" fill="#1d3557">O</text>
+<path d="M310.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m10" opacity="1">
+<text x="332.0" y="382.81" font-size="57" fill="#193653" class="code" >E</text>
 </g>
-<rect x="388" y="350" width="60" height="60" rx="11" fill="#dce8ff"/>
-<g class="glyph c5">
-<rect x="388" y="350" width="60" height="60" rx="11" fill="#bf480e"/>
-<text x="418" y="396.8" font-size="44" text-anchor="middle" fill="#ffffff">:</text>
+<path d="M374.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m11" opacity="1">
+<text x="396.0" y="382.81" font-size="57" fill="#193653" class="code" >O</text>
 </g>
-<text x="33" y="492" font-size="33" text-anchor="start" fill="#1d3557">PPL</text>
-<text x="447" y="492" font-size="52" text-anchor="end" fill="#ad3c0c">6.83</text>
+<path d="M438.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m12" opacity="1">
+<text x="460.0" y="382.81" font-size="57" fill="#ac5824" class="code" >:</text>
+</g>
+<g class="m13" opacity="1">
+<text x="300" y="466.86" font-size="42" fill="#088594" class="" >PPL   6.83</text>
+</g>
 </svg>

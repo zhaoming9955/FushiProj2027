@@ -74,4 +74,4 @@ $$\operatorname{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \
 ---
 
 ## 三、设计思考与延伸
-六层合计，注意力投影约 157 万个参数，MLP 投影约 315 万个。后者占投影参数的三分之二。[Proj 3](../../proj3-LoRA-Lab/chapters/05-sft.md) 换用 Qwen3，前馈网络有 `gate_proj`、`up_proj` 和 `down_proj` 三个投影。对照 `--target attn` 和 `--target all`，试着列出后一种配置多训练了哪些适配器。
+六层合计，注意力投影约 157 万个参数，MLP 投影约 315 万个。后者占投影参数的三分之二。[Proj 3](../../proj3-LoRA-Lab/docs/01_theory.md#lora-geometry) 换用 Qwen3，前馈网络有 `gate_proj`、`up_proj` 和 `down_proj` 三个投影。试着对照层的输入和输出维度，算出每个投影新增的 LoRA 参数量。

@@ -9,6 +9,13 @@
 
 这里的“3 个批次”和“3 条工具结果”是两种单位。一条助手回复可以请求多次工具调用。预算只决定何时尝试压缩，压缩后仍可能超过预算。
 
+Proj 3 用一次执行结果判分，Proj 4 要把执行结果带到下一轮。图中复现[会话测试](../tests/test_session.py)里保留最近一个批次的例子。旧消息变成摘要，编号 `c1` 的读取请求和结果一起保留。上下两行是压缩前后的可见消息，磁盘上的原始记录仍在。 本例设置 `keep_batches=1`。`estimate_tokens` 对两份可见消息算得 1,306 和 132。这两个数不含系统提示，压缩时判断摘要是否更短，则只比较摘要正文和被替换的旧消息。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/progression/18-context.svg#still">
+  <img width="100%" src="../../assets/progression/18-context.svg" alt="旧历史缩成摘要，调用和结果的 ID 都是 c1，两条消息一起保留。可见消息的估算词元数由 1306 降至 132。">
+</picture>
+
 **本课修改文件**：
 - 在 `mini_pi/session.py` 末尾追加压缩函数
 - 补全 `tests/test_session.py`

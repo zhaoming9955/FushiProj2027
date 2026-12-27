@@ -1,101 +1,92 @@
-# Proj 3 · 用 Qwen3 练习 LoRA 微调与工具调用
+# Proj 3 · 用 LoRA 微调 Qwen3-1.7B，让它调用 Bash
 
-[课程首页](../README.md) · [上一个项目 · miniGPT](../proj2-minigpt/README.md#全参数-sft-阅读问答实验) · [九章讲义](#九章实操) · [函数索引](函数索引.md) · [验证记录](验证记录.md)
+同样一份气象日志，读开头用 `head`，读末尾用 `tail`。只差一个词，命令就可能取错数据。这个项目用 500 道题检查模型写出的命令，**微调前通过 69 题，微调后通过 242 题**。
 
-Proj 2 的故事里写着 Rose 去了公园，miniGPT 能从原文找出人名。换成下面这封邮件，用户没有写收件地址，模型得向通讯录查询。
+[课程首页](../README.md) · [上一个项目 · miniGPT](../proj2-minigpt/) · [读懂一条调用](#读懂一条调用) · [教学文档](#教学文档) · [在编辑器里复现](#在编辑器里复现)
 
-> 给运营部周航发一封信。主题为“到访”，正文为“明天九点见”。
+## 读懂一条调用
 
-原版 Qwen3-0.6B 填了 `your_email@example.com`，直接请求发信。程序拦住了这次调用。用 LoRA 做监督微调（SFT），把训练出的改动合并到原模型后，同一道题分三轮完成了。蓝色箭头表示请求，橙色箭头表示回执。**工具由程序模拟，不会真的发送邮件。**
+> weather_02.log 保存了气象站的采样记录。只显示开头的 2 行，空行也占一行。
+
+在 Proj 2，模型直接回答故事中的问题。这里模型看不到文件内容。它写下工具名 `bash` 和参数 `command`，评测程序检查格式，再把命令交给隔离环境执行。
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="../assets/progression/07-model-3.svg#still">
-  <img width="100%" src="../assets/progression/07-model-3.svg" alt="经 LoRA 监督微调的 Qwen3 请求查联系人，拿到邮箱后请求发信，再根据模拟回执答复。">
+  <img width="100%" src="../assets/progression/07-model-3.svg" alt="模型生成 head -n 2 weather_02.log。A、B 两份日志内容不同，取出的前两行分别与预期相符。">
 </picture>
 
-1. **查联系人。** 模型把“运营部周航”写成 `search_contacts` 的两个参数。程序核对姓名和部门，返回 `guest0@example.org`。
-2. **请求发信。** 模型把查到的地址填进 `send_email` 的 `to_email`，主题和正文照抄用户原话。
-3. **读回执。** 程序返回 `sent`，模型才回答“邮件已发送。”
+这是微调后模型在 `read-005` 上的完整 `reply`。图中只画了 `command` 里的命令。
 
-这个项目安排在 Day 20–28，共 34 小时。实验使用现成的 Qwen3，**无需 Proj 2 的权重**。没有显卡也能读记录、重算成绩和测试评分代码。
+```text
+<tool_call>{"name":"bash","arguments":{"command":"head -n 2 weather_02.log"}}</tool_call>
+```
 
-## 用现成记录打分
+**没有显卡也能核对这道题。** 在 VS Code 中打开 [基座报告](results/lora_sft_v1/base_full.json) 和 [微调报告](results/lora_sft_v1/lora_full.json)，用「编辑 → 查找」搜索 `read-005`。展开同一题的 `runs`，里面有两次执行记录。
 
-**只读结果，无需安装软件。** 打开[验证记录](验证记录.md)，找到 `sent` 这一行。点开[原模型](records/base.jsonl#L7)、[监督微调](records/sft.jsonl#L7)、[直接偏好优化（DPO）](records/dpo.jsonl#L7)的第 7 行，对照三次回答。每行是一道题，`gold` 放题目和预设回执，`turns` 才是模型实际写出的内容。`score` 记录当时的程序判定。
+| 观察位置 | 原始 Qwen3 | 合并 LoRA 后 |
+| --- | --- | --- |
+| `parsed.arguments.command` | `tail` 取末尾，还给 `-s` 传了无效的时间参数 | `head -n 2` 取开头两行 |
+| `runs` | 两次退出码都为 1，错误信息在 `stderr` | 两次退出码都为 0，各自的 `stdout` 都和 `expected` 相同 |
+| `reason` | `execution_error` | `ok` |
 
-**自己重算，用 VS Code 的按钮即可。** 通过“文件 → 打开文件夹”打开 `proj3-LoRA-Lab`。按[第 1 章](chapters/01-setup.md)准备 Python 环境和 `jsonschema`，在“运行和调试”下拉框中选择“重算十题”，点击绿色三角。输出里的 `whole` 是整题严格匹配的题数。“全部测试”检查的是代码，十项测试通过和模型答对十题是两回事。
+两份文件同名，内容不同。第一份的首行以 `005-0-00` 开头，第二份以 `005-1-00` 开头。把第一份的答案抄到第二份就会丢分。[题目和两份原始日志](data/benchmark/reading.jsonl)都在第 5 行。
+
+## 实验结果摘要
 
 <picture>
   <source media="(max-width: 720px)" srcset="../assets/progression/08-result-3-mobile.svg">
-  <img width="100%" src="../assets/progression/08-result-3.svg" alt="十题中，原模型、SFT 后、DPO 后严格匹配 1、3、2 题，逐题人工复核后分别认可 2、5、5 题。">
+  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/progression/08-result-3.svg#still">
+  <img width="100%" src="../assets/progression/08-result-3.svg" alt="同一批 500 题，基座有 409 条有效调用，69 题通过。LoRA 有 499 条有效调用，242 题通过。">
 </picture>
 
-图中**严格匹配**要求每轮工具和参数都对，有最终答复时还要命中参考句。**人工复核**结合调用、回执和答复含义判断任务是否完成。第二行数字来自[逐题记录](验证记录.md)，程序不会自动给出。
+| 评测内容 | 基座 | 合并 LoRA 后 | 逐题报告 |
+| --- | ---: | ---: | --- |
+| 快速检查，25 题 | 13 / 25（52.0%） | 23 / 25（92.0%） | [基座](results/lora_sft_v1/base_smoke.json) · [微调](results/lora_sft_v1/lora_smoke.json) |
+| 正式评测，有效调用 | 409 / 500（81.8%） | 499 / 500（99.8%） | [基座](results/lora_sft_v1/base_full.json) · [微调](results/lora_sft_v1/lora_full.json) |
+| 正式评测，整题通过 | 69 / 500（13.8%） | 242 / 500（48.4%） | [按题号配对](docs/04_results.md#paired) |
 
-`sent` 这道题在终端中显示为 `sent wrong_step ok review_text`。原模型跳过了查邮箱，SFT 的答复命中参考句，DPO 的答复多写了邮箱。地址和回执一致，人工复核时仍算对。
+**有效调用只说明程序能接收这条命令。** 在微调报告里查找 `field-007`。题目要求把前两行的站点代码转成小写。模型漏掉了提取第二列的操作，第一行输出了 `hub00,hub,14,rush`，标准答案只有 `hub`。命令正常退出，评测仍会记为 `wrong_output`。
 
-**同名联系人需要确认。** 对比[周航这道题的回放](chapters/03-baseline.md#replay)和[赵康这道题](chapters/08-score.md#many)。通讯录里有两位赵康。这次 SFT 和 DPO 都选了通讯录里的第一位。正确的下一步是请用户确认收件人。
+这次用 2,801 条训练样本做监督微调（SFT），另留 203 条验证。LoRA 给 28 个 Transformer 块中的 196 个线性层各加一对小矩阵，只更新约 1% 的参数。秩为 16，缩放系数为 32 / 16 = 2。在 RTX 3090 上训练两轮共 352 步，用时约 12.28 分钟，[验证损失](results/lora_sft_v1/train_log.json)从 2.4455 降到 0.4644。
 
-## 从全参数微调到 LoRA
+两组评测都关闭思考与随机采样，每批 24 题，最多生成 256 个词元。正式评测的平均生成耗时从每题 0.212 秒降到 0.072 秒，吞吐量从 253.9 增至 425.5 词元/秒。这个时间按批次分摊，未计入沙箱执行。[输出长度与耗时分析](docs/04_results.md)
 
-在 Proj 2，你给答案词元算损失，更新整个 miniGPT。到了这里，查联系人、填发信参数、报告结果都要学。程序把这样的三轮对话拆成三个训练样本，每次只给当前这轮助手输出算损失。模型能读到回执，回执由程序提供。
+<a id="calculation"></a>
 
-| 学习重点 | 这次动手做什么 |
+### 从全参数微调到低秩更新
+
+Proj 2 的监督微调更新全部参数。这里冻结原权重，给投影层加一条可训练的旁路。图中把秩缩到 1，输入取 `[u, v, 0]`。小矩阵 A 把它压成一个数 `u − v`，矩阵 B 决定增量的方向。试着追踪 `[2, 0, 0]` 和 `[1, −1, 0]`，两者的差值都是 2，最后落到同一个点。直线上的是旁路增量，原模型的输出仍然保留。实际实验用的秩为 16。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/progression/16-rank-one.svg#still">
+  <img width="100%" src="../assets/progression/16-rank-one.svg" alt="把输入限制在第三维为零的平面。秩一旁路把网格投影成一条直线，方向由 B 决定。">
+</picture>
+
+[跟着矩阵乘法算出直线方向](docs/01_theory.md#lora-geometry) · [下一段 · 把执行结果写回会话](../proj4-mini-code-%20agent/README.md#calculation)
+
+## 教学文档
+
+| 讲义 | 配套练习 |
 | --- | --- |
-| LoRA 决定更新哪些参数 | 冻结原权重，在每个选中的投影层旁训练两个小矩阵。Proj 2 中的 `q_proj` 和 `v_proj` 就是两个例子 |
-| SFT 用正确示范训练 | 把 32 条训练对话拆成 40 个助手回复目标，保存第一份适配器，再合并到原模型 |
-| DPO 用成对回答训练 | 从训练集选出 16 条请求，每条配一份更合适的回答和一份较差的回答。在合并模型上训练第二份适配器 |
+| [01 · 微调数学原理](docs/01_theory.md) | 移动标签，算三个位置的损失，再用向量相加看懂 LoRA |
+| [02 · 训练数据构造](docs/02_data.md) | 打开 [训练集](data/sft/train.jsonl) 第 1 行，找出稳定排序对应的参数 |
+| [03 · 评测验证方法](docs/03_evaluation.md) | 区分命令报错和输出不符 |
+| [04 · 实验结果分析](docs/04_results.md) | 对照 500 个题号，找出从对变错的 16 题 |
+| [05 · 训练代码函数详解](docs/05_code_train.md) | 在 `LoRALinear.forward` 中找出原输出和增量 |
+| [06 · 评测代码函数详解](docs/06_code_eval.md) | 跟踪一次调用从 `parse_reply` 到 `grade` 的过程 |
+| [07 · 环境安装指南](docs/07_setup.md) | 配置 Python、沙箱和本地模型 |
 
-参考实验的 SFT 和 DPO **各更新两步**，分别用到 4 个训练目标和 4 对偏好样本。十道题足够练习逐轮排错。想比较训练方法，可以按[第 7 章](chapters/07-dpo.md)的建议扩充数据，另留一批没参与调参的题。
+## 在编辑器里复现
 
-## 九章实操
+在 VS Code 里选择「文件 → 打开文件夹」，打开 `proj3-LoRA-Lab`。安装 Python 扩展，点击底部状态栏选择解释器。下表里的脚本都可以用右上角的「运行 Python 文件」启动。模型生成的命令只交给项目沙箱执行。
 
-**没有显卡**，从第 1、2 章开始，接着做[第 3.4 节回放](chapters/03-baseline.md#replay)，再读第 8、9 章。最后自己写一条测试，拦住格式正确、收件人却填错的调用。
-
-**准备训练**，按第 1 章装完整依赖，检查单卡 CUDA 和原生 BF16 支持，再顺读九章。第 4 章可以在 CPU 上运行，装好训练依赖后只需下载分词器文件。第一次用 0.6B 跑通，换 1.7B 时另建实验目录，从基线开始。仓库不含模型权重。
-
-| 章节 | 动手结果 |
-| --- | --- |
-| [第 1 章　用现成记录打分](chapters/01-setup.md) | 核对 10 项代码测试和三份成绩单 |
-| [第 2 章　检查工具定义和 JSONL 数据](chapters/02-data.md) | 找出合法枚举里的错误部门 |
-| [第 3 章　跑原模型，读懂一次工具调用](chapters/03-baseline.md) | 生成 `base.jsonl`，追踪一封模拟邮件 |
-| [第 4 章　拆开多轮对话，核对训练标签](chapters/04-mask.md) | 看清三个目标各自从哪里开始 |
-| [第 5 章　挂上 LoRA，完成两步 SFT](chapters/05-sft.md) | 保存适配器，读懂参数量、日志和验证结果 |
-| [第 6 章　合并权重，重载并收集错误](chapters/06-merge.md) | 比较合并前后输出，生成 8 条采样记录 |
-| [第 7 章　准备偏好对，训练第二个适配器](chapters/07-dpo.md) | 辨认正负例、核对结束符并运行 DPO |
-| [第 8 章　逐题比对三阶段结果](chapters/08-score.md) | 区分漏调、错参、措辞差异与实际退化 |
-| [第 9 章　用反例检查自己的改动](chapters/09-tests.md) | 逐个读懂测试，练习增加一条回归用例 |
-
-各章的 Python 片段配合源码阅读，运行时用章首命令调用完整脚本。遇到陌生函数，按[函数索引](函数索引.md)跳到讲解和对应源码。
-
-## 核对训练目录
-
-`sft/` 挂在原模型上，`dpo/` 挂在合并后的 `merged/` 上。表中的文件和目录都在 `$run` 下。自己跑实验时用新目录，保留随附的 `records/` 作对照。
-
-| 你要做的事 | 要用的输入 | 成功后得到 |
+| 要做的事 | 打开文件及设置 | 核对结果 |
 | --- | --- | --- |
-| 原模型评测 | `$model` | `base.jsonl` |
-| 监督微调 | `$model` 和 SFT 数据 | `sft/` |
-| 合并 | 同一原模型和 `sft/` | `merged/` |
-| SFT 评测、采样 | `merged/` | `sft.jsonl`、`mine.jsonl` |
-| 偏好训练 | `merged/` 和偏好对 | `dpo/` |
-| DPO 评测 | `merged/` 加 `dpo/` | `dpo.jsonl` |
-| 三阶段比较 | 三个阶段的 JSONL | 终端逐题打印结果 |
+| 检查数据，无需模型 | [check_overlap.py](check_overlap.py)，只需 Python 标准库 | 训练和验证文件未命中题库保留项 |
+| 验收参考命令，无需显卡 | 按[环境指南](docs/07_setup.md)配置 Linux 或 WSL 2 沙箱，运行 [verify_benchmark.py](verify_benchmark.py) | 参考命令应通过 500 / 500 题，这一步没有让模型作答 |
+| 评测基座 | 把权重放在 `models/Qwen3-1.7B/`，打开 [run_experiment.py](run_experiment.py)，保留 `SUITE = "smoke"` | 打开 `outputs/classroom.json`，查看 `summary` 和 `samples` |
+| 训练与合并 | [train_lora.py](train_lora.py) 文件顶部可调整训练参数 | `outputs/lora_qwen3_1_7b_adapter/` 保存适配器和日志，`outputs/lora_qwen3_1_7b/` 保存合并模型 |
+| 评测微调模型 | 将 `MODEL_DIR` 改为 `ROOT / "outputs" / "lora_qwen3_1_7b"`，给 `OUT_FILE` 换一个新文件名 | 保持相同题集和生成设置，对照两份报告。正式评测时两组都改用 `SUITE = "full"`，分别保存 |
+| 调试单题 | [infer.py](infer.py) 顶部可以改模型路径和问题 | 查看原始回复、生成长度和截断标志。此脚本不执行命令 |
 
-重新打开终端后，可按[第 1 章的终端设置](chapters/01-setup.md#shell)恢复变量。
-
-## 文件放在哪里
-
-| 目录 | 用法 |
-| --- | --- |
-| [data](data/) | 工具定义、示范对话、偏好对、采样题和测试题 |
-| [src](src/) | 数据处理、训练、推理和评分脚本 |
-| [tests](tests/) | 不加载模型的回归测试 |
-| [records](records/) | 随附参考结果，仅供读取和对照 |
-| `runs/demo` | 自己的训练和生成结果。仅在 `compare` 重算随附成绩时使用 `--out records` |
-
-## 下一步 · 让程序执行工具调用
-
-周航的邮箱来自题目里的预设回执。[评测程序](src/evaluate.py)只有在模型的工具名和参数符合题目要求时才把它交给模型。Proj 4 沿用的是请求和回执的处理思路，无需加载这里的模型或适配器。到了 [Proj 4 · Mini Pi Py](../proj4-mini-code-%20agent/README.md)，你会自己写一个循环，执行工具、收集真实结果，再把它交给下一轮对话。
-
-对照[第 3 章的回放](chapters/03-baseline.md#replay)和 Proj 4 的离线演示。两次演示中，历史都从一条消息变成三条，多出来的是助手的调用和工具的结果。区别在于，Proj 4 的 `read` 会打开本机的 README。
+**下一步 · [Proj 4 编程助手](../proj4-mini-code-%20agent/)**　这里每道题只有一次调用机会。在下一个项目里，测试失败会成为下一轮对话的输入，助手可以读报错、改代码、再跑测试。

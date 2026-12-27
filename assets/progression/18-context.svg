@@ -1,0 +1,70 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="442" viewBox="0 0 1000 442" role="img" aria-labelledby="title">
+<title id="title">测试中旧批次变成摘要，c1 请求和结果一起保留。可见消息的估算长度由 1306 降到 132，磁盘上的两个原始批次不变。</title>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#e8eff2" stroke-width="1.5" fill="none"/></pattern>
+</defs>
+<style>
+text{font-family:"Cambria Math",Georgia,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.code{font-family:Consolas,monospace;font-weight:bold}
+@media (prefers-reduced-motion:no-preference){
+.m0{animation:m0 12s ease-in-out infinite}
+@keyframes m0{0%,66%{opacity:0;transform:translate(0px,10px)}72%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m1{animation:m1 12s ease-in-out infinite}
+@keyframes m1{0%,5%{stroke-dashoffset:101}27%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m2{animation:m2 12s ease-in-out infinite}
+@keyframes m2{0%,25%{opacity:0;transform:translate(0px,10px)}31%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m3{animation:m3 12s ease-in-out infinite}
+@keyframes m3{0%,22%{opacity:0;transform:translate(120px,-148px)}43%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(120px,-148px)}}
+.m4{animation:m4 12s ease-in-out infinite}
+@keyframes m4{0%,36%{opacity:0;transform:translate(276px,-194px)}59%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(276px,-194px)}}
+.m5{animation:m5 12s ease-in-out infinite}
+@keyframes m5{0%,72%{opacity:0;transform:translate(0px,10px)}78%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+}
+svg:target *{animation:none!important}
+</style>
+<rect width="100%" height="100%" fill="#fbfcf9" rx="20"/>
+<rect width="100%" height="100%" fill="url(#grid)" rx="20"/>
+<text x="890" y="135.18" font-size="46" fill="#193653" class="" >1,306</text>
+<g class="m0" opacity="1">
+<text x="890" y="329.18" font-size="46" fill="#193653" class="" >132</text>
+</g>
+<text x="278" y="65.54" font-size="38" fill="#2461ac" class="" >历史</text>
+<text x="888" y="63.23" font-size="31" fill="#193653" class="" >估算量</text>
+<text x="604" y="64.88" font-size="36" fill="#088594" class="" >请求</text>
+<text x="737" y="64.88" font-size="36" fill="#ac5824" class="" >结果</text>
+<rect x="51" y="93" width="457" height="54" fill="#d9e8f4" rx="8" stroke="none" stroke-width="3"/>
+<path d="M76 108v24" fill="none" stroke="#2461ac" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M121 108v24" fill="none" stroke="#2461ac" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M166 108v24" fill="none" stroke="#2461ac" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M211 108v24" fill="none" stroke="#2461ac" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M256 108v24" fill="none" stroke="#2461ac" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M301 108v24" fill="none" stroke="#2461ac" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M346 108v24" fill="none" stroke="#2461ac" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M391 108v24" fill="none" stroke="#2461ac" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M436 108v24" fill="none" stroke="#2461ac" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M481 108v24" fill="none" stroke="#2461ac" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="553" y="92" width="102" height="56" fill="#ffffff" rx="8" stroke="#088594" stroke-width="3"/>
+<text x="604" y="132.21" font-size="37" fill="#088594" class="code" >c1</text>
+<rect x="686" y="92" width="102" height="56" fill="#ffffff" rx="8" stroke="#ac5824" stroke-width="3"/>
+<text x="737" y="132.21" font-size="37" fill="#ac5824" class="code" >c1</text>
+<path d="M559 161v10h223v-10" fill="none" stroke="#647f98" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M290 164C290 229 141 218 141 269" fill="none" stroke="#bed3e4" stroke-width="2.48" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M290 164C290 229 141 218 141 269" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m1"/>
+<g class="m2" opacity="1">
+<path d="M129 255l12 14 12 -14" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m3" opacity="1">
+<rect x="52" y="287" width="178" height="54" fill="#d9e8f4" rx="8" stroke="none" stroke-width="3"/>
+<text x="141" y="326.21" font-size="37" fill="#2461ac" class="" >摘要</text>
+</g>
+<g class="m4" opacity="1">
+<rect x="277" y="286" width="102" height="56" fill="#ffffff" rx="8" stroke="#088594" stroke-width="3"/>
+<text x="328" y="326.21" font-size="37" fill="#088594" class="code" >c1</text>
+<rect x="410" y="286" width="102" height="56" fill="#ffffff" rx="8" stroke="#ac5824" stroke-width="3"/>
+<text x="461" y="326.21" font-size="37" fill="#ac5824" class="code" >c1</text>
+<path d="M283 355v10h223v-10" fill="none" stroke="#647f98" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m5" opacity="1">
+<text x="756" y="411.54" font-size="38" fill="#647f98" class="" >⌈394 / 3⌉ = 132</text>
+</g>
+</svg>

@@ -71,4 +71,4 @@ GPTConfig(vocab_size=50257, block_size=256, n_layer=6, n_head=4, n_embd=256, arc
 ---
 
 ## 三、设计思考与延伸
-在 17.6M 参数里，**词表嵌入 `wte` 占 12.87M（约 73%）**，六层 Transformer 主体约 4.72M。固定词表大小和层数，隐藏维度 $d$ 翻倍时，词表嵌入的参数量 $Vd$ 翻倍，当前架构的投影参数量 $12Ld^2$ 则变为四倍。到了 [Proj 3](../../proj3-LoRA-Lab/chapters/05-sft.md)，先分清模型总参数和可训练参数。Qwen3 的原权重保持冻结，优化器只更新新加的 LoRA 参数。
+在 17.6M 参数里，**词表嵌入 `wte` 占 12.87M（约 73%）**，六层 Transformer 主体约 4.72M。固定词表大小和层数，隐藏维度 $d$ 翻倍时，词表嵌入的参数量 $Vd$ 翻倍，当前架构的投影参数量 $12Ld^2$ 则变为四倍。到了 [Proj 3](../../proj3-LoRA-Lab/docs/05_code_train.md)，要区分模型总参数和可训练参数。Qwen3 的原权重保持冻结，优化器只更新新加的 LoRA 参数。

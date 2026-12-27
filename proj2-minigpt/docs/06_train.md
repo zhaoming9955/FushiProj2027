@@ -70,4 +70,4 @@ if warmup_steps > 0 and step < warmup_steps:
 
 miniGPT 的 17.6M 个参数用 FP32 存储约占 70 MB。训练还要为梯度、优化器状态和中间结果留空间。以 `B=32, T=256, V=50257` 为例，输出 `logits` 有 $32 \times 256 \times 50257$ 个元素。单是这个张量，用 FP32 存储就约占 1.65 GB。
 
-[Proj 3](../../proj3-LoRA-Lab/chapters/05-sft.md) 训练 Qwen3-0.6B 时，LoRA 减少了需要保存梯度和优化器状态的参数。为了减少中间结果占用的显存，脚本还会在反向传播时重算部分激活值，每次只处理一个样本，累积两次梯度再更新。看[显存记录](../../proj3-LoRA-Lab/验证记录.md)时，记得把训练和验证两列分开读。
+[Proj 3](../../proj3-LoRA-Lab/docs/05_code_train.md) 训练 Qwen3-1.7B 时，LoRA 减少了需要保存梯度和优化器状态的参数。脚本还会在反向传播时重算部分激活值。默认每个微批处理 2 条样本，累积 8 个微批更新一次，每轮末尾不足 8 个微批也会更新。可对照[实验记录](../../proj3-LoRA-Lab/docs/04_results.md)核对训练步数。

@@ -1,8 +1,8 @@
 # Proj 1｜从 Bigram 到 MLP 的字符级语言模型
 
-用 TinyShakespeare 的英文剧本训练一个字符级语言模型。沿用 Proj 0 的字符编号、Embedding 和交叉熵，先统计相邻字符出现的次数，再用神经网络做同一道题。语料只含 ASCII 字符，参考实验在 CPU 上十几秒就能跑完。
+用 TinyShakespeare 的英文剧本训练一个字符级语言模型。沿用 Proj 0 的字符编号、Embedding 和交叉熵，从相邻字符的计数入手，再用神经网络做同一道题。语料只含 ASCII 字符，参考实验在 CPU 上十几秒就能跑完。
 
-这份独立讲义按 Day 10–14 安排，5 天共 25 小时。参加训练营的同学按首页的 Day 8–10 进度走，共 12 小时。先看[逐文件开发地图](DEVELOPMENT.md)，每写一个文件，先想好它接收什么、返回什么、怎么测。
+这份独立讲义按 Day 10–14 安排，5 天共 25 小时。参加训练营的同学按首页的 Day 8–10 进度走，共 12 小时。[逐文件开发地图](DEVELOPMENT.md)列出了每个文件的输入、输出和测试方法。
 
 讲义在 `docs/`，参考实现在 `src/`，9 项手算测试在 `tests/`，参考权重和生成样本在 `reference/`。
 
@@ -29,6 +29,19 @@ Bigram 只看前一个字符。图里截取了它和 MLP 各自第 10 条样本�
 </picture>
 
 这条样本有角色名、冒号和换行，台词却以 `Ofoul` 开头，写到长度上限就被截断了。参考 MLP 生成的 20 条样本里，有 3 条符合对白格式并自然结束。
+
+<a id="calculation"></a>
+
+### 从相邻字符的次数算出概率
+
+Proj 0 把整个题干归到一科。这里把每一对相邻字符都当成一道预测题。假设词表只有 0 和 1，跟在 0 后面的字符依次是 0、1、1。给两种后继各补一次计数，五格中有三格属于 1。下一步抽到 1 的概率就是 0.6。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/progression/12-bigram.svg#still">
+  <img width="100%" src="../assets/progression/12-bigram.svg" alt="0 后面出现一次 0、两次 1。每格加一后，两个后继的概率分别是 2/5 和 3/5。">
+</picture>
+
+[对照本节讲义](docs/02_bigram_count.md) · [下一段 · 只计算最新一行注意力](../proj2-minigpt/README.md#calculation)
 
 ## 本地交互演示
 
