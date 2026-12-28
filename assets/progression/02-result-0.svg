@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="338" viewBox="0 0 1140 338" role="img" aria-labelledby="title">
+<title id="title">Flatten 模型对页表淘汰算法LRU 的四科预测概率</title>
+<style>text {font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}</style>
+
+<rect width="100%" height="100%" rx="28" fill="#f5f9ff"/>
+<text x="44" y="79" font-size="37" text-anchor="start" fill="#ad3c0c">操作系统</text>
+<text x="1097" y="79" font-size="44" text-anchor="end" fill="#ad3c0c">60.13%</text>
+<rect x="335" y="52" width="560" height="25" rx="12.5" fill="#dce8ff"/>
+<rect x="335" y="52" width="336.73" height="25" rx="12.5" fill="#bf480e"/>
+<text x="44" y="148" font-size="37" text-anchor="start" fill="#1d3557">数据结构</text>
+<text x="1097" y="148" font-size="44" text-anchor="end" fill="#1d3557">22.87%</text>
+<rect x="335" y="121" width="560" height="25" rx="12.5" fill="#dce8ff"/>
+<rect x="335" y="121" width="128.07" height="25" rx="12.5" fill="#305ccc"/>
+<text x="44" y="217" font-size="37" text-anchor="start" fill="#1d3557">计算机组成原理</text>
+<text x="1097" y="217" font-size="44" text-anchor="end" fill="#1d3557">14.88%</text>
+<rect x="335" y="190" width="560" height="25" rx="12.5" fill="#dce8ff"/>
+<rect x="335" y="190" width="83.33" height="25" rx="12.5" fill="#305ccc"/>
+<text x="44" y="286" font-size="37" text-anchor="start" fill="#1d3557">计算机网络</text>
+<text x="1097" y="286" font-size="44" text-anchor="end" fill="#1d3557">2.12%</text>
+<rect x="335" y="259" width="560" height="25" rx="12.5" fill="#dce8ff"/>
+<rect x="335" y="259" width="11.87" height="25" rx="12.5" fill="#305ccc"/>
+</svg>

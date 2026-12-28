@@ -1,0 +1,99 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500" role="img" aria-labelledby="title">
+<title id="title">各自第十条样本前六个字符与验证集困惑度</title>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#e8eff2" stroke-width="1.5" fill="none"/></pattern>
+</defs>
+<style>
+text{font-family:"Cambria Math",Georgia,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.code{font-family:Consolas,monospace;font-weight:bold}
+@media (prefers-reduced-motion:no-preference){
+.m0{animation:m0 7s ease-in-out infinite}
+@keyframes m0{0%,5%{opacity:0;transform:translate(0px,-14px)}12%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m1{animation:m1 7s ease-in-out infinite}
+@keyframes m1{0%,13%{opacity:0;transform:translate(0px,-14px)}20%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m2{animation:m2 7s ease-in-out infinite}
+@keyframes m2{0%,21%{opacity:0;transform:translate(0px,-14px)}28%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m3{animation:m3 7s ease-in-out infinite}
+@keyframes m3{0%,29%{opacity:0;transform:translate(0px,-14px)}36%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m4{animation:m4 7s ease-in-out infinite}
+@keyframes m4{0%,37%{opacity:0;transform:translate(0px,-14px)}44%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m5{animation:m5 7s ease-in-out infinite}
+@keyframes m5{0%,45%{opacity:0;transform:translate(0px,-14px)}52%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m6{animation:m6 7s ease-in-out infinite}
+@keyframes m6{0%,59%{opacity:0;transform:translate(0px,10px)}65%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m7{animation:m7 7s ease-in-out infinite}
+@keyframes m7{0%,5%{opacity:0;transform:translate(0px,-14px)}12%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m8{animation:m8 7s ease-in-out infinite}
+@keyframes m8{0%,13%{opacity:0;transform:translate(0px,-14px)}20%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m9{animation:m9 7s ease-in-out infinite}
+@keyframes m9{0%,21%{opacity:0;transform:translate(0px,-14px)}28%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m10{animation:m10 7s ease-in-out infinite}
+@keyframes m10{0%,29%{opacity:0;transform:translate(0px,-14px)}36%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m11{animation:m11 7s ease-in-out infinite}
+@keyframes m11{0%,37%{opacity:0;transform:translate(0px,-14px)}44%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m12{animation:m12 7s ease-in-out infinite}
+@keyframes m12{0%,45%{opacity:0;transform:translate(0px,-14px)}52%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-14px)}}
+.m13{animation:m13 7s ease-in-out infinite}
+@keyframes m13{0%,59%{opacity:0;transform:translate(0px,10px)}65%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+}
+svg:target *{animation:none!important}
+</style>
+<rect width="100%" height="100%" fill="#fbfcf9" rx="20"/>
+<rect width="100%" height="100%" fill="url(#grid)" rx="20"/>
+<text x="300" y="58.86" font-size="42" fill="#2461ac" class="" >Bigram</text>
+<path d="M118.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m0" opacity="1">
+<text x="140.0" y="138.81" font-size="57" fill="#193653" class="code" >D</text>
+</g>
+<path d="M182.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m1" opacity="1">
+<text x="204.0" y="138.81" font-size="57" fill="#193653" class="code" >O</text>
+</g>
+<path d="M246.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m2" opacity="1">
+<text x="268.0" y="138.81" font-size="57" fill="#193653" class="code" >L</text>
+</g>
+<path d="M310.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m3" opacity="1">
+<text x="332.0" y="138.81" font-size="57" fill="#193653" class="code" >A</text>
+</g>
+<path d="M374.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m4" opacity="1">
+<text x="396.0" y="138.81" font-size="57" fill="#193653" class="code" >g</text>
+</g>
+<path d="M438.0 158h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m5" opacity="1">
+<text x="460.0" y="138.81" font-size="57" fill="#ac5824" class="code" >r</text>
+</g>
+<g class="m6" opacity="1">
+<text x="300" y="222.86" font-size="42" fill="#2461ac" class="" >PPL   11.65</text>
+</g>
+<text x="300" y="302.86" font-size="42" fill="#088594" class="" >MLP</text>
+<path d="M118.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m7" opacity="1">
+<text x="140.0" y="382.81" font-size="57" fill="#193653" class="code" >R</text>
+</g>
+<path d="M182.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m8" opacity="1">
+<text x="204.0" y="382.81" font-size="57" fill="#193653" class="code" >O</text>
+</g>
+<path d="M246.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m9" opacity="1">
+<text x="268.0" y="382.81" font-size="57" fill="#193653" class="code" >M</text>
+</g>
+<path d="M310.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m10" opacity="1">
+<text x="332.0" y="382.81" font-size="57" fill="#193653" class="code" >E</text>
+</g>
+<path d="M374.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m11" opacity="1">
+<text x="396.0" y="382.81" font-size="57" fill="#193653" class="code" >O</text>
+</g>
+<path d="M438.0 402h44" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m12" opacity="1">
+<text x="460.0" y="382.81" font-size="57" fill="#ac5824" class="code" >:</text>
+</g>
+<g class="m13" opacity="1">
+<text x="300" y="466.86" font-size="42" fill="#088594" class="" >PPL   6.83</text>
+</g>
+</svg>

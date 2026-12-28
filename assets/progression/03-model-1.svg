@@ -1,0 +1,88 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="368" viewBox="0 0 1000 368" role="img" aria-labelledby="title">
+<title id="title">生成冒号，更新输入窗口，再生成换行符。图中只显示窗口末尾。</title>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#e8eff2" stroke-width="1.5" fill="none"/></pattern>
+</defs>
+<style>
+text{font-family:"Cambria Math",Georgia,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.code{font-family:Consolas,monospace;font-weight:bold}
+@media (prefers-reduced-motion:no-preference){
+.m0{animation:m0 9s ease-in-out infinite}
+@keyframes m0{0%,4%{opacity:0;transform:translate(0,0)}5%,16%{opacity:1}17%,100%{opacity:0;transform:translate(178px,0px)}}
+.m1{animation:m1 9s ease-in-out infinite}
+@keyframes m1{0%,16%{opacity:0;transform:translate(0px,10px)}22%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m2{animation:m2 9s ease-in-out infinite}
+@keyframes m2{0%,25%{stroke-dashoffset:101}46%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m3{animation:m3 9s ease-in-out infinite}
+@keyframes m3{0%,42%{opacity:0;transform:translate(0px,10px)}48%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m4{animation:m4 9s ease-in-out infinite}
+@keyframes m4{0%,24%{opacity:0;transform:translate(24px,-173px)}46%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(24px,-173px)}}
+.m5{animation:m5 9s ease-in-out infinite}
+@keyframes m5{0%,25%{opacity:0;transform:translate(24px,-173px)}47%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(24px,-173px)}}
+.m6{animation:m6 9s ease-in-out infinite}
+@keyframes m6{0%,26%{opacity:0;transform:translate(24px,-173px)}48%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(24px,-173px)}}
+.m7{animation:m7 9s ease-in-out infinite}
+@keyframes m7{0%,27%{opacity:0;transform:translate(24px,-173px)}49%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(24px,-173px)}}
+.m8{animation:m8 9s ease-in-out infinite}
+@keyframes m8{0%,28%{opacity:0;transform:translate(24px,-173px)}50%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(24px,-173px)}}
+.m9{animation:m9 9s ease-in-out infinite}
+@keyframes m9{0%,29%{opacity:0;transform:translate(296px,-184px)}51%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(296px,-184px)}}
+.m10{animation:m10 9s ease-in-out infinite}
+@keyframes m10{0%,56%{opacity:0;transform:translate(0,0)}57%,66%{opacity:1}67%,100%{opacity:0;transform:translate(130px,0px)}}
+.m11{animation:m11 9s ease-in-out infinite}
+@keyframes m11{0%,66%{opacity:0;transform:translate(0px,10px)}72%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+}
+svg:target *{animation:none!important}
+</style>
+<rect width="100%" height="100%" fill="#fbfcf9" rx="20"/>
+<rect width="100%" height="100%" fill="url(#grid)" rx="20"/>
+<text x="120" y="134.44" font-size="68" fill="#2461ac" class="code" >R</text>
+<text x="204" y="134.44" font-size="68" fill="#2461ac" class="code" >O</text>
+<text x="288" y="134.44" font-size="68" fill="#2461ac" class="code" >M</text>
+<text x="372" y="134.44" font-size="68" fill="#2461ac" class="code" >E</text>
+<text x="456" y="134.44" font-size="68" fill="#2461ac" class="code" >O</text>
+<path d="M80 64.0H68v90h12" fill="none" stroke="#193653" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M500 64.0H512v90h-12" fill="none" stroke="#193653" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M549 110L731 110" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-13 -7.28L0 0L-13 7.28" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="translate(731 110) rotate(0.0)"/>
+<text x="636" y="78.21" font-size="37" fill="#193653" class="" >MLP</text>
+<g class="m0" opacity="0">
+<circle cx="550" cy="110" r="8" fill="#ac5824" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g class="m1" opacity="1">
+<text x="812" y="127.4" font-size="80" fill="#ac5824" class="code" >:</text>
+</g>
+<path d="M814 156C810 234 520 150 516 236" fill="none" stroke="#bed3e4" stroke-width="2.48" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M814 156C810 234 520 150 516 236" fill="none" stroke="#ac5824" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m2"/>
+<g class="m3" opacity="1">
+<path d="M504 220l12 16 13 -15" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m4" opacity="1">
+<text x="96" y="306.78" font-size="66" fill="#2461ac" class="code" >R</text>
+</g>
+<g class="m5" opacity="1">
+<text x="180" y="306.78" font-size="66" fill="#2461ac" class="code" >O</text>
+</g>
+<g class="m6" opacity="1">
+<text x="264" y="306.78" font-size="66" fill="#2461ac" class="code" >M</text>
+</g>
+<g class="m7" opacity="1">
+<text x="348" y="306.78" font-size="66" fill="#2461ac" class="code" >E</text>
+</g>
+<g class="m8" opacity="1">
+<text x="432" y="306.78" font-size="66" fill="#2461ac" class="code" >O</text>
+</g>
+<g class="m9" opacity="1">
+<text x="516" y="306.78" font-size="66" fill="#ac5824" class="code" >:</text>
+</g>
+<path d="M54 235.0H42v90h12" fill="none" stroke="#193653" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M551 235.0H563v90h-12" fill="none" stroke="#193653" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M598 281L730 281" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-13 -7.28L0 0L-13 7.28" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="translate(730 281) rotate(0.0)"/>
+<g class="m10" opacity="0">
+<circle cx="600" cy="281" r="8" fill="#ac5824" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g class="m11" opacity="1">
+<text x="858" y="304.1" font-size="70" fill="#088594" class="code" >\n</text>
+</g>
+</svg>

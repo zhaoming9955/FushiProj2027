@@ -1,0 +1,10 @@
+{"id":"museum-1","prompt":"展品 QZ-381 现在放在哪儿？","expected":{"name":"lookup_exhibit","arguments":{"item_id":"QZ-381"}}}
+{"id":"museum-2","prompt":"帮我看看借展单 L-7428 批下来了没有。","expected":{"name":"lookup_loan","arguments":{"loan_id":"L-7428"}}}
+{"id":"museum-3","prompt":"2025年11月6日，松风厅一共接待了多少参观者？","expected":{"name":"count_visitors","arguments":{"hall":"松风厅","date":"2025-11-06"}}}
+{"id":"museum-4","prompt":"借展单 L-3061 涉及展品 FH-902，只查这件展品的摆放位置。","expected":{"name":"lookup_exhibit","arguments":{"item_id":"FH-902"}}}
+{"id":"museum-5","prompt":"展品 BN-117 对应借展单 L-9052，我只想知道这张单的审批进度。","expected":{"name":"lookup_loan","arguments":{"loan_id":"L-9052"}}}
+{"id":"museum-6","prompt":"查一下听雨厅 2026-03-09 的客流量。","expected":{"name":"count_visitors","arguments":{"hall":"听雨厅","date":"2026-03-09"}}}
+{"id":"museum-7","prompt":"把“展品 MS-463 在哪里？”译成英语。","expected":null,"note":"翻译"}
+{"id":"museum-8","prompt":"帮我查听雨厅的参观人数，日期我还没告诉你。","expected":null,"note":"缺日期，先追问"}
+{"id":"museum-9","prompt":"写一句提醒游客在松风厅保持安静的标语。","expected":null,"note":"直接写标语"}
+{"id":"museum-10","prompt":"请撤销借展单 L-6481，别查审批进度。","expected":null,"note":"没有撤销工具"}

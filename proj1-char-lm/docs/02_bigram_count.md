@@ -11,6 +11,13 @@ Bigram（二元文法）假设下一个字符只依赖紧邻的前一个字符�
 * `count_probabilities(..., alpha=1)` 加 `1` 并按行归一化，得 `[[0.4, 0.6], [0.5, 0.5]]`（空行自动退化为均匀分布，不报 `NaN`）；
 * `mean_nll` 取出真实目标对应的概率并求平均负对数：`-(ln 0.4 + ln 0.6 + ln 0.6) / 3 ≈ 0.6460`。
 
+Proj 0 把整个题干归到一科。这里把每一对相邻字符都当成一道预测题。假设词表只有 0 和 1，跟在 0 后面的字符依次是 0、1、1。给两种后继各补一次计数，五格中有三格属于 1。下一步抽到 1 的概率就是 0.6。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/progression/12-bigram.svg#still">
+  <img width="100%" src="../../assets/progression/12-bigram.svg" alt="0 后面出现一次 0、两次 1。每格加一后，两个后继的概率分别是 2/5 和 3/5。">
+</picture>
+
 三个模型脚本的接力关系：
 1. `bigram_count.py`：用纯计数建立基线，暴露“记忆长度只有 1”的上限；
 2. `bigram_nn.py`：证明单层无偏置神经网络 + 交叉熵与本文件在数学上完全等价；

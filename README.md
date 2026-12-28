@@ -1,20 +1,10 @@
 # 2027 计算机 408 考研复试 · 大模型从零实战开源项目（FushiProj2027）
 
-> **临岸学社（Lin'an Academy）开源教研仓库** —— 专为刚完成全国硕士研究生初试（408 计算机学科专业基础 / 相关工科专业）、**只会 C 语言与 408 理论、零工程与项目经验**的同学打造。
->
-> **开源承诺**：本仓库完整公开核心项目的: 
->
-> **参考源码（`src/`）**
->
-> **单向开发路线图（`DEVELOPMENT.md`）**
->
-> **前置数学与张量导读（`PREREQUISITES.md`）**
->
-> **逐文件精读开发文档（`docs/`）**
->
-> **单元测试与实验基准（`tests/` & `checkpoints/`）**
->
-> 有一定工程基础的同学，仅凭本仓库文档与代码即可 100% 独立复现全部实验。
+只写过 C，也能从手头的 408 复习题开始做第一个模型。
+
+临岸学社（Lin'an Academy）的五个项目从题干分类开始。把预测目标从科目换成下一个字符，模型就能逐字写剧本。接着你会搭建 miniGPT，让它读故事、答问题。最后两个项目把模型接到程序上，用 Bash 读日志，再让编程助手根据测试结果改代码。
+
+[五个项目的实测结果](#三-已开源核心项目实测效果预览) · [从第一道 408 题开始](proj0-408-classifier/) · [用鼠标运行练习](#在-vs-code-里打开项目)
 
 <p align="center">
   <a href="assets/408-poster.png">
@@ -28,101 +18,214 @@
 
 ---
 
-## 一、 为什么要做这套项目？（告别复试“商城增删改查”重灾区）
+## 一、从写出代码到讲清实验
 
-许多初试高分同学面临三大复试困境：
-1. **简历空白或模板撞车**：临时找一套烂大街的图书管理/电商 CRUD 项目，面试官听两句就知道是网课模板；
+简历里写了“实现 KV Cache”，复试时就可以拿一组实测数据，讲清楚缓存存了什么、减少了哪些计算。
 
-2. **只会调包经不起面试拷打**：跑过现成脚本，但被问到如下问题时当场卡壳： 
-    - *“ Attention为什么要除以 √dk ”*、
-    - *“KV Cache省了什么计算、占了多少显存？”*
+以 Proj 2 为例，生成下一个词元时，模型可以复用前文算好的键和值，不必每次从头算起。在一次 CPU 测试里，同样生成 220 个词元，开启缓存后用时从 11.45 秒降到 3.09 秒。
 
+初试结束到复试通常约 90 天，真正能拿来学习的可能只有 70 天。机试、笔试、英语口语都得准备，有些同学还要联系导师。我们把项目练习安排在其中的 **40 天**。
 
-3. **项目与 408 专业课割裂**：未能把项目细节与导师最熟悉的**计算机组成原理、操作系统、计算机网络、数据结构**建立联系。
+### 用熟悉的 408 题学 Python 和 PyTorch
 
-初试结束后距离复试通常仅有90天。真正可用于学习的时间约70天。这70天中需要准备机试，笔试，英语口语；部分同学可能还需要提前写邮件联系导师。时间非常紧迫！ 
+读题干时学 Python 文件操作，分批训练时看张量形状，算损失时再学反向传播。终端、Git 和 PyTorch 都跟着项目用，示例代码尽量采用常见写法。
 
-因此，本课程的宗旨就是：**效率至上+极度务实**
+这 40 天集中做语言模型，暂不展开 CNN 等视觉模型。在第一个项目里写过的字符编码和训练循环，做第二个项目时还能用上。
 
----
+### 跟着开发顺序逐个文件练习
 
-### “ 效率至上 ”
-我们不会讲一堆终端命令，git指令；更不会大篇幅讲解Python语法和PyTorch工具。
+Proj 0 到 Proj 2 按各自的 `DEVELOPMENT.md` 逐个文件练习。每写完一个函数，就拿讲义里的输入和输出核对。到了 [Proj 3](proj3-LoRA-Lab/)，可以对照两份气象日志和模型写出的命令，检查它取到的是开头两行还是末尾两行。
 
-对于工具（终端，Python语法，PyTorch工具）的学习，为给你留足准备其他复试内容的时间与精力，我们花费大量精力重构代码去**删除替换炫技语法和冷门接口**，在保证你能看得懂代码且跟得上课程进度前提下，尽量减少你的学习负担。
+[Proj 4](proj4-mini-code-agent/) 把视角从模型转到调用工具的程序。模型写出要做的事，程序负责执行，再把结果交给模型。两个项目用到相同的工具调用思路，**做 Proj 4 无需下载或训练 Proj 3 的模型**。
 
-对于项目的选择，我们目前完全是选择教授语言模型，而不浪费精力在传统的CNN等视觉模型上。
-
-对于课程的讲解，我们会聚焦于当前学术界主流研究方向的同时，排除掉对复试学生短期无用的内容。保留大部分高校对于研一研二学生预期应具备的知识。
-
----
-
-### “ 极度务实 ”
-
-为了保证你的学习曲线平滑，并保证你能在学习过程中得到正向反馈并保持动力；临岸学社的研发团队在文档和代码的开发过程中制定了严格的规则：
-
-1. 项目文件必配”地图“：每个项目都有详细的 PREREQUISZTES.md 和 DEVELOPMENT.md 文档，这两个文档就像你的“开发地图”：
-    - PREREQUISITES文档：在写第一行代码前，先看清整个项目的目录结构--整体的架构是怎样的，每个文件在当中的功能是什么
-    - DEVELOPMENT文档：告诉读者整个项目的开发顺序与过程--先开发哪个文件，后开发哪个文件，一目了然
-
-2. 代码文件必配说明：每个需要你敲代码的文件都有对应的同名markdown文档来解释：
-    - 文档会说明，你写完了上一个文件后，实现了什么功能，还缺少什么功能，为什么还需要写这个文件。
-    - 文档还会描述该文件各部件（定义的函数或类）分别起什么作用
-    - 热身项目的部分文档还会专门介绍本文件中涉及的陌生 Python 或 PyTorch 语法
-
-3. 推崇可视化：对于较抽象的维度变换内容，我们尽全力开发可视化的图像/视频来辅助理解。
-
-4. 单向逐文件开发：绝大多数情况，我们写完一个文件后就绝不回头，以免学生在看文档和课程的时候因为开发顺序的反复横跳而出现困惑进而丧失动力。
-
-基于这四条严格规则，我们得到了这份学习曲线平滑且搭配精巧的的项目组合： 
-  
-  - 热身项目proj0的语料就是我们刚刚考过的408初试的内容，我们将教你如何拿到一批408的题干然后用模型对它们所属的科目进行分类
-  
-  - 热身项目proj1的核心工程技巧是我们在计算机网络里学过的“滑动窗口机制”
-  
-  - 简历项目proj2的主体内容是搭建一个迷你的 gpt 模型；而在搭建过程中我们会学到 Transformer 架构的大部分知识（这是现在 AI 领域的基石架构）
-  
-  - 简历项目proj3中，我们教你如何在大模型社区上像一个AI老手一样选取模型，进行微调、训练与评估。让自己不再局限于玩具项目而是一窥前沿AI界的真容
-  
-  - 毕业项目proj4，亲手搭建一个Agent。这是一个开放性的项目，我们会教你搭建一个Code Agent，授你以渔。你可以根据自己的研究方向去搭建特定的Agent，该项目能在简历中充分体现你的工程能力与AI知识储备。它很有可能会成为你复试的胜负手。
-
----
-
-课程共 **40 天、150 小时**，平均每天 **3 小时 45 分钟**。你将从 Python 和 PyTorch 入门，先用 **2 个热身项目** 练习建模和训练，再完成 **3 个核心项目**，最后整理作品集并练习复试答辩。
+课程共 **40 天、150 小时**，平均每天 **3 小时 45 分钟**。最后三天用来整理作品集和练习复试答辩。
 
 ---
 
 ## 二、40 天（150 小时）五大递进项目路线图
 
-下表按训练营的学习进度安排。各项目开发文档中的 Day 编号保留原有顺序，跟学时请按项目名称和任务顺序对照。
+下表是训练营的 40 天课表。Proj 1 在营内安排 12 小时，独立讲义按 5 天、25 小时展开。跟着讲义做时，按任务顺序对照即可，两套课时不用相加。
 
-| 阶段 / 目录 | 周期与学时 | 核心技术实现 | 简历定位 & 408 核心考点衔接 | 当前状态 |
-| :--- | :--- | :--- | :--- | :---: |
-| **零基础破冰** | Day 1–5（18 小时） | 命令行快速破冰、VS Code 开发流、面向 C 语言考生的 Python 面向对象迁移、张量形状与反向传播原理 | 打通机试与深度学习编程底座 | 公开课连载中 |
-| **[proj0-408-classifier](proj0-408-classifier/)** | Day 6–7（8 小时） | 基于 408 中文题干的四科分类器（字符词表 + `Embedding` + `Mean Pooling` vs `Flatten MLP` 过拟合与语序盲区对照） | 新手村通关（跑通 PyTorch 标准训练五步曲，不写入简历） | ✅ **已完整开源** |
-| **[proj1-char-lm](proj1-char-lm/)** | Day 8–10（12 小时） | 从统计计数 `Bigram` $\rightarrow$ 单层神经网络等价验证 $\rightarrow$ `Bengio MLP` 字符级自回归语言模型（含 NLL/困惑度数学推导与 9 项手算单测） | 语言模型启蒙（完成从“判别分类”到“逐字采样生成”跃迁） | ✅ **已完整开源** |
-| **[proj2-minigpt](proj2-minigpt/)** | Day 11–19（34 小时） | 从零手写 **17.6M 参数 miniGPT**：`tiktoken` BPE、`np.memmap` 零拷贝数据流、手撕 `CausalSelfAttention`（含前后向因果零泄漏单测）、**Base GPT vs Modern GPT (`RoPE` + `RMSNorm`)** 消融对照、`AMP` 混合精度与 **KV Cache** 推理加速实测，再完成 **全参数 SFT**、阅读问答和遗忘评测 | ⭐ **简历 1 号核心项目**<br>衔接 **408 组成原理**（IEEE 754 浮点精度 BF16/FP16、存储层次局部性与访存带宽瓶颈） | ✅ **已完整开源** |
-| **proj3-408-lora-sft** | Day 20–28（34 小时） | 基于魔搭社区与开源基座构造 **SFT** 指令数据集（混入通用数据防灾难性遗忘），用代码（`peft` / `ms-swift`）完成 **LoRA** 垂直微调、显存精算、微调前后量化对比评测、权重合并与 **FastAPI / Gradio** 部署 | ⭐ **简历 2 号核心项目**<br>衔接 **408 计算机网络**（HTTP 报文、REST API 接口设计与序列化通信） | 🚧 按排期开源更新 |
-| **proj4-code-agent** | Day 29–37（34 小时） | 拒绝黑盒框架，纯 Python 手写 **ReAct** 状态机搭建具备 **Self-Debug** 能力的 **Code Agent**；基于 `subprocess` + 临时隔离目录 + 超时控制构建本地安全沙盒，实现 `Traceback` 自动修复、15 题基准 **Pass Rate** 评测与 **Streamlit** 可视化 | ⭐ **简历 3 号核心项目**<br>衔接 **408 操作系统**（父子进程控制、匿名管道 Pipe、标准流重定向与超时中断） | 🚧 按排期开源更新 |
-| **复试冲刺** | Day 38–40（10 小时） | GitHub 个人作品集规范化、STAR 法则重构高分简历、408 四科 × 三大项目双向应答话术与全真高压模拟面试 | 将工程代码直接转化为复试考场高分表现 | 🚧 按排期更新 |
+| 阶段 | 课时 | 动手任务 | 学完能讲清楚的内容 |
+| --- | --- | --- | --- |
+| 零基础入门 · 连载中 | Day 1–5，18 小时 | 用 VS Code 写 Python，从 C 的数组过渡到 PyTorch 张量 | 张量形状、梯度和反向传播 |
+| [Proj 0 · 408 分类](proj0-408-classifier/) | Day 6–7，8 小时 | 给题干编码，比较平均池化和按顺序拼接 | 调换语序对分类的影响 |
+| [Proj 1 · 剧本续写](proj1-char-lm/) | Day 8–10，12 小时 | 从 Bigram 计数到字符级 MLP | 上下文窗口、逐字生成和困惑度 |
+| [Proj 2 · miniGPT](proj2-minigpt/) | Day 11–19，34 小时 | 手写 17.6M 参数模型，对比两种架构和 KV Cache，做全参数微调 | 简历项目 1 · 浮点精度、访存与推理耗时 |
+| [Proj 3 · Qwen3 微调](proj3-LoRA-Lab/) | Day 20–28，34 小时 | 用 LoRA 微调 Qwen3-1.7B，逐题对照 500 道 Bash 题 | 简历项目 2 · 工具协议、标准输出与沙箱判分 |
+| [Proj 4 · 编程助手](proj4-mini-code-agent/) | Day 29–37，34 小时 | 写工具调用循环，保存会话、压缩历史，运行新旧测试 | 简历项目 3 · 子进程、标准输出和超时处理 |
+| 复试冲刺 · 按排期更新 | Day 38–40，10 小时 | 整理作品集、修改简历、模拟面试 | 用实验结果解释设计取舍 |
+
+五个项目的源码、讲义和实验材料均已开放。Proj 0、1 是热身练习，Proj 2、3、4 可分别整理成简历项目。
 
 ---
 
 ## 三、 已开源核心项目实测效果预览
 
-在对应项目目录运行 `python demo.py`，浏览器就会打开本地演示。Proj 1 附带参考权重，Proj 0 和 Proj 2 加载你训练好的模型。
+分类器选出一科就停了。续写和问答会把刚生成的内容接回输入。到了 Proj 3，模型写出一条命令，程序执行后给它打分。Proj 4 又多了一步，程序把执行结果送回对话，模型可以根据报错继续修改代码。
 
-[408 题干分类](proj0-408-classifier/README.md#本地交互演示) · [剧本续写](proj1-char-lm/README.md#本地交互演示) · [miniGPT 续写与阅读问答](proj2-minigpt/README.md#本地交互演示)
+<img width="100%" src="assets/progression/00-overview.svg" alt="分类、续写、问答、调用工具、编程助手。最后一步把文件内容和测试结果送回模型，让它继续处理任务。">
+
+点击下面的项目名可以直接看演示或实验记录。前三个项目配有本地网页。Proj 1 附带参考权重，Proj 0 和 Proj 2 的网页加载你自己训练的模型。后两个项目都提供无需显卡的练习。
+
+[408 题干分类](proj0-408-classifier/README.md#本地交互演示) · [剧本续写](proj1-char-lm/README.md#本地交互演示) · [miniGPT 阅读问答](proj2-minigpt/README.md#本地交互演示) · [核对两份日志](proj3-LoRA-Lab/README.md#读懂一条调用) · [编程助手修复练习](proj4-mini-code-agent/README.md#复现六次工具调用)
+
+### 跟着动图做五个实验
+
+从字符在序列中的位置出发，逐步追踪模型能看到哪些信息、程序又把哪些信息送回下一轮。点击项目名可直接跳到对应动图。
+
+| 项目 | 动图里值得跟踪的变化 |
+| --- | --- |
+| [0 · 字符位置](proj0-408-classifier/README.md#calculation) | 交换两个字母，平均值不动，拼接结果换了位置 |
+| [1 · 相邻计数](proj1-char-lm/README.md#calculation) | 两个后继各加一次计数，五个格子组成一行概率 |
+| [2 · 注意力](proj2-minigpt/README.md#calculation) | 上下文从 3 个词元长到 5 个，缓存解码只算最新的查询行 |
+| [3 · 低秩微调](proj3-LoRA-Lab/README.md#calculation) | 观察二维网格怎样被秩一旁路映射到一条直线 |
+| [4 · 会话压缩](proj4-mini-code-agent/README.md#calculation) | 历史变成摘要，工具调用和对应结果一起留下 |
+
+### Proj 0 · 从题干判断 408 科目
+
+把「页表淘汰算法LRU」交给分类器。两个模型都用 Embedding 把每个字符转成向量，区别在于怎么合并这些向量。Mean 取平均，再交给线性层。Flatten 按原顺序把向量拼起来，再交给多层感知机（MLP）。图里只画了题干末尾的三个字母。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/01-model-0.svg#still">
+  <img width="100%" src="assets/progression/01-model-0.svg" alt="题干中的 LRU 经过分类器，四个出口中亮起的是操作系统。">
+</picture>
+
+Flatten 给**操作系统**的概率最高，达到 **60.13%**。看完整个测试集，249 道题里，Flatten 答对了 205 道，Mean 答对了 232 道。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="assets/progression/02-result-0-mobile.svg">
+  <img width="100%" src="assets/progression/02-result-0.svg" alt="页表淘汰算法LRU 的分类概率。操作系统 60.13%，数据结构 22.87%，计算机组成原理 14.88%，计算机网络 2.12%。">
+</picture>
+
+<details>
+<summary>展开分类界面与两种模型的混淆矩阵</summary>
+
+在演示页里选一道例题，或者输入自己的题干。切换模型，就能看到同一道题的四科概率怎样变化。
+
+![408 四分类器运行截图。输入页表淘汰算法LRU，界面列出预测科目和四科概率。](proj0-408-classifier/demo.png)
+
+**Mean 比 Flatten 多分对了 27 道题。** 两者的测试准确率分别为 **93.17%** 和 **82.33%**，相差 **10.84 个百分点**。下图每一行对应一个真实科目，对角线上的数字就是分对的题数。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="assets/408-confusion-mobile.png">
+  <img src="assets/408-confusion.png" alt="两个分类器的测试集混淆矩阵。按数据结构、计组、操作系统、计网的顺序，Flatten 分对 67、46、46、46 道，Mean 分对 66、55、59、52 道。">
+</picture>
+
+沿着「操作系统」这一行看，65 道题里，Mean 分对了 **59 道**，比 Flatten 多 13 道。两者在数据结构上则只差一道，Flatten 略高。
+
+</details>
+
+<details>
+<summary>四科预测动图与一次高置信度误判</summary>
+
+![Flatten 分别预测页表淘汰、二叉树遍历、滑动窗口协议和 Cache 地址映射所属的科目。](assets/408-classification.gif)
+
+「区分中继器与集线器」属于**计算机网络**。Flatten 却以 **96.57%** 的概率选了计算机组成原理。短题干只给出设备名称，缺少「物理层」「信号传输」等提示。
+
+[查看这道题和另外两次误判](proj0-408-classifier/README.md#终端验收与误判分析)
+
+</details>
+
+<details>
+<summary>调换语序后的概率变化、评测方法与训练曲线</summary>
+
+把「路由表按最长前缀匹配」换成「按最长前缀匹配路由表」。Mean 取平均后得到相同的向量，四科概率都没变。Flatten 保留了位置信息，单科概率的最大变化约为 **32.26 个百分点**。
+
+混淆矩阵由两套本地模型在同一份 `test.csv` 上逐题推理得到。每题取概率最高的科目，按真实科目和预测科目累计题数。两张矩阵的对角线之和分别为 205 和 232，与保存的测试准确率一致。
+
+[Flatten 指标](proj0-408-classifier/checkpoints/metrics.json) · [Mean 指标](proj0-408-classifier/checkpoints/mean/metrics.json) · [Flatten 训练曲线](proj0-408-classifier/checkpoints/learning_curve.png) · [Mean 训练曲线](proj0-408-classifier/checkpoints/mean/learning_curve.png) · [复现分类和语序实验](proj0-408-classifier/README.md)
+
+</details>
+
+### Proj 1 · 逐字续写一段剧本
+
+Proj 0 给四个科目打分，Proj 1 给每个可能接在后面的字符打分。参考 MLP 每次读最近 16 个字符，开头不够 16 个就用起始符从左边补齐。看第 10 条样本，模型写出 `ROMEO` 后抽到了冒号。窗口右移一格，模型读到 `ROMEO:`，接着生成换行符。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/03-model-1.svg#still">
+  <img width="100%" src="assets/progression/03-model-1.svg" alt="模型在 ROMEO 后生成冒号，再把冒号接回输入，接着生成换行符。">
+</picture>
+
+Bigram 只看前一个字符。图里截取了它和 MLP 各自第 10 条样本的前六个字符。两次生成都从空白开始，采样温度为 `0.8`。
+
+图里的六个字符只是样本开头，困惑度（PPL）用整个验证集计算。用同一份数据和词表比较时，PPL 越低，说明模型总体上给原文中实际出现的字符分配了更高的概率。
+
+<picture>
+  <source media="(max-width: 720px) and (prefers-reduced-motion: reduce)" srcset="assets/progression/04-result-1-mobile.svg#still">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/04-result-1.svg#still">
+  <source media="(max-width: 720px)" srcset="assets/progression/04-result-1-mobile.svg">
+  <img width="100%" src="assets/progression/04-result-1.svg" alt="第 10 条样本的开头。Bigram 生成 DOLAgr，验证集 PPL 为 11.65。MLP 生成 ROMEO:，验证集 PPL 为 6.83。">
+</picture>
+
+这条样本有角色名、冒号和换行，台词却以 `Ofoul` 开头，写到长度上限就被截断了。参考 MLP 生成的 20 条样本里，有 3 条符合对白格式并自然结束。
+
+<details>
+<summary>展开剧本生成界面与窗口长度对照</summary>
+
+把开头留空，采样温度设为 `0.8`，随机种子设为 `2027`。参考 MLP 自己写出了 **`ARTMIS:`**，换行后又接了两行对白。拼写还不稳定，剧本的格式已经可以辨认。
+
+![字符模型前端实测截图。输入为空，MLP 自主生成了角色名、冒号、换行与两行对白，并自然结束。](proj1-char-lm/demo.png)
+
+**这次实验中，16 个字符的窗口表现最好。** 在 TinyShakespeare 验证集上，Bigram 的 PPL 为 11.65，参考 MLP 为 **6.83**。保持批归一化开启，把窗口扩大到 32 个字符，PPL 反而升到 7.34。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="assets/char-performance-mobile.png">
+  <img src="assets/char-performance.png" alt="参考 MLP 的验证损失在第 3600 步降至 1.921，低于 Bigram 的 2.455。三组 MLP 中，16 字符窗口配合批归一化的验证集 PPL 最低。">
+</picture>
+
+</details>
+
+<details>
+<summary>看逐字生成动图 · 对比 Bigram 和 MLP 的第 10 条样本</summary>
+
+下面截取两个模型各自第 10 条样本的前 45 个字符。留意 MLP 第一行生成的 `ROMEO:` 和紧接着的换行。
+
+![Bigram 生成连续的字母片段，MLP 写出了 ROMEO、冒号和换行。](assets/char-lm.gif)
+
+[Bigram 的 20 条样本](proj1-char-lm/reference/bigram_count/samples.txt) · [MLP 的 20 条样本](proj1-char-lm/reference/mlp/samples.txt)
+
+</details>
+
+<details>
+<summary>窗口从 16 扩到 32，第一层多了 65,536 个参数</summary>
+
+同样开启 BatchNorm、训练 3,600 步，窗口从 16 扩大到 32 后，参数量从 76,707 增到 142,243。因为每个新位置都需要一组独立权重，仅第一层就多了 **65,536 个参数**。
+
+[Bigram 指标](proj1-char-lm/reference/bigram_count/metrics.json) · [MLP 指标](proj1-char-lm/reference/mlp/metrics.json) · [字符转移热力图](proj1-char-lm/reference/bigram_count/heatmap.png) · [完整窗口对照表](proj1-char-lm/README.md#参考实验)
+
+</details>
 
 ### Proj 2 · 从续写故事到回答问题
 
-**谁去了公园？** John 去了学校，Rose 去了公园。把同一段英文和问题交给两个模型，预训练的 miniGPT 接着编起了对白，全参数微调后只写了一个词 **Rose**。
+John 去了学校，Rose 去了公园。面对 `Who went to the park?`，预训练模型接着编起了对白。用故事和问答做完监督微调（SFT），再给它同一道题，模型只写了 **Rose**。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/05-model-2.svg#still">
+  <img width="100%" src="assets/progression/05-model-2.svg" alt="John 去学校，Rose 去公园。问谁去了公园，六层 miniGPT 回答 Rose。棕色回路表示新词元接回输入。">
+</picture>
+
+miniGPT 也把新生成的词元接回输入。BPE 把文本切成词元，六层 Transformer 负责处理这些词元。每层有四个注意力头，每个位置只能看到自己和前文。图中从 `park` 指向 `Rose` 的箭头标出了故事里的线索。这次实验没有测量注意力权重。
+
+测试集有 100 篇双人合成故事，每篇出 4 道题。保持故事和答案不变，再把这 400 道题各改写一次。图中每个实色方格代表一道答对的题。评分程序比对整个答案，忽略大小写、首尾空白和末尾的英文句号、问号、叹号。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="assets/progression/06-result-2-mobile.svg">
+  <img width="100%" src="assets/progression/06-result-2.svg" alt="微调后，400 道原题全部答对，改写后答对 234 道。">
+</picture>
+
+微调前，两组题都得了零分。微调后，沿用训练时的问法，模型答对了全部 400 道题。换一种问法后，只答对了 234 道。
+
+<details>
+<summary>展开微调问答、预训练续写与推理测速记录</summary>
+
+问“谁去了公园”，微调前的回答以 `"I'm so excited! I found` 开头。微调后，模型写完 `Rose` 就停了。
 
 ![在微调前后对比页面，两个模型分别生成对白和人名 Rose](proj2-minigpt/sft-demo.png)
 
-**换个问法，模型还会吗？** 试试页面里的「地点」和「地点改写」。同一篇故事，问 `Where did John go?` 得到 `school`，换成 `Which place did John visit?`，它却答成了 `Rose`。
+在演示页里切换「地点」和「地点改写」，可以看到同一篇故事的两种回答。问 `Where did John go?`，模型答 `school`。换成 `Which place did John visit?`，它却答成了 `Rose`。
 
-用 **1,500 步 Modern GPT** 做起点，开放全部 **17,587,712** 个参数，训练 **3,200 步**。在 100 篇未见过的双人合成故事上，原问法的短答完全匹配从 **0/400 提升到 400/400**。同一批题改写后只答对 **234/400（58.5%）**，其中地点题仅答对 **15/100**。原故事测试集困惑度从 **14.05 升至 30.71**，说明续写能力也有损失。
+微调从预训练 **1,500 步的 Modern GPT** 开始，全部 **17,587,712** 个参数再训练 **3,200 步**。改写后，模型答对 **234/400（58.5%）**，其中地点题只答对 **15/100**。回到原来的故事续写任务，测试集 PPL 从 **14.05 升到 30.71**，预测表现也变差了。
 
 ![原问法与改写题得分、问答损失、四类问题表现及原故事测试困惑度](proj2-minigpt/checkpoints/sft/performance.png)
 
@@ -134,17 +237,19 @@
 
 ![miniGPT 实际运行界面。左侧调整提示词、采样策略和 KV Cache，右侧展示续写的故事、生成长度和耗时。](proj2-minigpt/demo.png)
 
-**换架构，预测有多大改善？** 在 TinyStories 的 **3,000 步对照实验**中，Modern GPT 的测试集困惑度（PPL）从 Base GPT 的 9.78 降至 9.16，降低 **6.3%**。在同一数据集和分词方式下，PPL 越低，预测表现越好。
+**架构对比用的是另一组实验。** Base GPT 和 Modern GPT 在 TinyStories 上各预训练 **3,000 步**，测试集 PPL 分别为 9.78 和 9.16，后者低约 **6.3%**。这次同时改了位置编码和归一化方式。
 
-**开缓存，能快多少？** 生成相同的 220 个 token，CPU 用时从 11.45 秒缩短至 3.09 秒，提速 **3.71 倍**。同长度下，RTX 5060 单条推理提速 **1.13 倍**。
+两台设备都用贪心解码生成 220 个词元。开启 KV Cache 后，CPU 的生成速度是原来的 **3.71 倍**，RTX 5060 单条推理的速度是原来的 **1.13 倍**。
 
 <picture>
   <source media="(max-width: 720px)" srcset="assets/minigpt-performance-mobile.png">
   <img src="assets/minigpt-performance.png" alt="miniGPT 验证集 PPL 随训练步数下降，最终 Base 为 9.45、Modern 为 8.88。生成 64、128、220 个 token 时，CPU 加速比分别为 2.82、3.25、3.71 倍，GPU 为 1.01、1.12、1.13 倍。">
 </picture>
 
+</details>
+
 <details>
-<summary>看续写动图 · 同一个开头，Lily 为什么去了两个地方？</summary>
+<summary>同一个故事开头，贪心解码带 Lily 去公园，Top-K 采样带她去商店</summary>
 
 用训练 3,000 步的模型，每次都选概率最高的 token，Lily 去了**公园**。从概率最高的 40 个候选中抽样，她走进了**商店**，还赶上了一场派对。
 
@@ -163,9 +268,9 @@
 </details>
 
 <details>
-<summary>看测速动图与训练记录 · 为什么 CPU 和 GPU 的加速比差这么多？</summary>
+<summary>KV Cache 测速动图、CPU 和 GPU 实测记录</summary>
 
-生成下一个 token 时，KV Cache 可以复用前文算出的键和值。本次 CPU 测试中，开启缓存后省下了 **8.36 秒**，两次贪心解码的输出逐个 token 一致。在 RTX 5060 上，这个小模型每次只生成一条序列，逐步启动 GPU 计算任务的开销仍然存在，耗时从 4.49 秒降到 3.99 秒。
+KV Cache 让模型复用前文算出的键和值。生成 220 个词元时，CPU 省下了 **8.36 秒**，RTX 5060 的用时从 4.49 秒降到 3.99 秒。两台设备各自开关缓存做贪心解码，生成的词元逐个相同。
 
 ![CPU 上关闭和开启 KV Cache 的耗时对比](assets/kv-cache.gif)
 
@@ -175,98 +280,106 @@
 
 </details>
 
-### Proj 0 · 看题干，猜 408 科目
+### Proj 3 · 让 Qwen3 写出一条能用的 Bash 命令
 
-选一道例题，或者输入自己的题干。输入「页表淘汰算法LRU」时，Flatten 给**操作系统**的概率最高，达到 **60.13%**，其次是数据结构（22.87%）。
+> weather_02.log 保存了气象站的采样记录。只显示开头的 2 行，空行也占一行。
 
-![408 四分类器运行截图。输入页表淘汰算法LRU，界面列出预测科目和四科概率。](proj0-408-classifier/demo.png)
-
-**换成更简单的模型，哪些题分得更准？** 在相同的 249 道测试题上，Mean + Linear 比 Flatten + MLP 多分对 **27 道**，准确率从 82.33% 提升到 **93.17%**。
+Proj 2 的故事里写着 Rose 去了公园。这次模型只拿到任务和文件名，日志留在评测程序里。模型要做的是写出一次工具调用，让 Bash 从文件里取出答案。
 
 <picture>
-  <source media="(max-width: 720px)" srcset="assets/408-confusion-mobile.png">
-  <img src="assets/408-confusion.png" alt="两个分类器的测试集混淆矩阵。按数据结构、计组、操作系统、计网的顺序，Flatten 分对 67、46、46、46 道，Mean 分对 66、55、59、52 道。">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/07-model-3.svg#still">
+  <img width="100%" src="assets/progression/07-model-3.svg" alt="模型生成 head -n 2 weather_02.log。A、B 两份日志内容不同，取出的前两行分别与预期相符。">
 </picture>
 
-沿着「操作系统」这一行看，65 道题里，Mean 分对了 **59 道**，比 Flatten 多 13 道。两者在数据结构上则只差一道，Flatten 略高。
+在 [read-005 这道题](proj3-LoRA-Lab/README.md#读懂一条调用)里，原模型选了读末尾的 `tail`，还写错了参数。微调后，`head` 对应“开头”，`-n 2` 对应“两行”。同一条命令在两份内容不同的日志上各跑一次，两次输出都要正确。
 
-<details>
-<summary>看四科预测动图 · 区分中继器与集线器，模型会选对吗？</summary>
-
-![Flatten 分别预测页表淘汰、二叉树遍历、滑动窗口协议和 Cache 地址映射所属的科目。](assets/408-classification.gif)
-
-「区分中继器与集线器」属于**计算机网络**。Flatten 却以 **96.57%** 的概率选了计算机组成原理。短题干只给出设备名称，缺少「物理层」「信号传输」等提示。
-
-[查看这道题和另外两次误判](proj0-408-classifier/README.md#终端验收与误判分析)
-
-</details>
-
-<details>
-<summary>看评测方法与训练曲线 · 换一下语序，哪个模型会改变判断？</summary>
-
-把「路由表按最长前缀匹配」换成「按最长前缀匹配路由表」。Mean 取平均后得到相同的向量，四科概率都没变。Flatten 保留了位置信息，单科概率的最大变化约为 **32.26 个百分点**。
-
-混淆矩阵由两套本地模型在同一份 `test.csv` 上逐题推理得到。每题取概率最高的科目，按真实科目和预测科目累计题数。两张矩阵的对角线之和分别为 205 和 232，与保存的测试准确率一致。
-
-[Flatten 指标](proj0-408-classifier/checkpoints/metrics.json) · [Mean 指标](proj0-408-classifier/checkpoints/mean/metrics.json) · [Flatten 训练曲线](proj0-408-classifier/checkpoints/learning_curve.png) · [Mean 训练曲线](proj0-408-classifier/checkpoints/mean/learning_curve.png) · [复现分类和语序实验](proj0-408-classifier/README.md)
-
-</details>
-
-### Proj 1 · 模型何时学会了剧本格式？
-
-把开头留空，采样温度设为 `0.8`，随机种子设为 `2027`。参考 MLP 自己写出了 **`ARTMIS:`**，换行后又接了两行对白。拼写还不稳定，剧本的格式已经可以辨认。
-
-![字符模型前端实测截图。输入为空，MLP 自主生成了角色名、冒号、换行与两行对白，并自然结束。](proj1-char-lm/demo.png)
-
-**多看几个字符，预测会更准吗？** 在 TinyShakespeare 验证集上，Bigram 只看前一个字符，PPL 为 11.65。回看 16 个字符的参考 MLP 将它降至 **6.83**，降低约 **41.4%**。同样开启批归一化，把窗口扩大到 32 个字符，PPL 反而升至 7.34。
+这次换用 **Qwen3-1.7B** 做监督微调（SFT）。Proj 2 更新整个 miniGPT，这里用 **LoRA** 冻结原权重，只训练加在投影层旁的小矩阵，可训练参数约占 1%。
 
 <picture>
-  <source media="(max-width: 720px)" srcset="assets/char-performance-mobile.png">
-  <img src="assets/char-performance.png" alt="参考 MLP 的验证损失在第 3600 步降至 1.921，低于 Bigram 的 2.455。三组 MLP 中，16 字符窗口配合批归一化的验证集 PPL 最低。">
+  <source media="(max-width: 720px)" srcset="assets/progression/08-result-3-mobile.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/08-result-3.svg#still">
+  <img width="100%" src="assets/progression/08-result-3.svg" alt="同一批 500 题，基座有 409 条有效调用，69 题通过。LoRA 有 499 条有效调用，242 题通过。">
 </picture>
 
+**500 题中，整题通过率从 13.8% 提高到 48.4%。** 微调后有 499 条调用通过格式和参数检查，其中 11 条执行报错，246 条输出不符。比如题目只要站点代码，模型却把编号、件数和状态也一起输出了。
+
+[逐题读报告](proj3-LoRA-Lab/README.md#读懂一条调用) · [动图手算 LoRA](proj3-LoRA-Lab/docs/01_theory.md#lora-geometry) · [对照 500 题](proj3-LoRA-Lab/docs/04_results.md#paired)
+
 <details>
-<summary>看逐字生成动图 · 对比 Bigram 和 MLP 的第 10 条样本</summary>
+<summary>展开看 500 道题，哪些题答对了，哪些题退步了</summary>
 
-下面截取两个模型各自第 10 条样本的前 45 个字符。留意 MLP 第一行生成的 `ROMEO:` 和紧接着的换行。
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/17-paired.svg#still">
+  <img width="100%" src="assets/progression/17-paired.svg" alt="每个点代表一题。53 题两次都通过，189 题由错转对，16 题由对转错，242 题两次都没通过。">
+</picture>
 
-![Bigram 生成连续的字母片段，MLP 写出了 ROMEO、冒号和换行。](assets/char-lm.gif)
-
-[Bigram 的 20 条样本](proj1-char-lm/reference/bigram_count/samples.txt) · [MLP 的 20 条样本](proj1-char-lm/reference/mlp/samples.txt)
+把两份报告按题号配对。原来答对的 69 题中，53 题保持正确，16 题退步。另有 189 题从错变对，合计多通过了 **173 题**。
 
 </details>
 
+### Proj 4 · 让编程助手改代码、跑测试
+
+Proj 3 每题只交一次命令，程序执行后就给出成绩。到了 Proj 4，你会用 Python 写一个能接着处理失败结果的编程助手 **Mini Pi Py**。它可以打开文件、修改代码、启动测试进程。程序把每次调用和结果配成一组，放回会话，供模型决定下一步。
+
+> 把标题里的连续空格合成一个连字符。旧版生成的网址仍要保留下划线。
+
+下图取自[毕业练习的离线测试](proj4-mini-code-agent/tests/test_e2e.py)。脚本指定了调用顺序、补丁和摘要，**文件操作和测试在临时目录里实际执行**。接入模型服务后，工具选择和修改内容才由模型生成。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/09-model-4.svg#still">
+  <img width="100%" src="assets/progression/09-model-4.svg" alt="编程助手在模型和工具之间传递消息。读取规范和源码，写入并运行测试，修改代码后复测。每次调用及其结果一起写入会话。">
+</picture>
+
+右侧四个动作对应读文件、写文件、运行命令和修改文本。这里用 `shell` 跑了两次测试。第一次只测新版函数，在 `Hello` 和 `World` 之间放三个空格，结果生成了三个连字符。修改后再跑一次，这回连旧版函数也一起检查。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="assets/progression/10-result-4-mobile.svg">
+  <img width="100%" src="assets/progression/10-result-4.svg" alt="新版输入三个空格，输出从 hello---world 变为 hello-world。旧版输入一个空格，输出一直是 hello_world。">
+</picture>
+
+修复后，新入口 `slugify` 把三个空格合成一个 `-`，旧入口 `legacy_slug` 仍把一个空格换成 `_`。两项测试一起通过，确认这次改动保留了旧行为。
+
 <details>
-<summary>看窗口对照实验 · 窗口扩大一倍，要多学多少参数？</summary>
+<summary>展开六次调用，查看第一次失败和最后一次复测</summary>
 
-同样开启 BatchNorm、训练 3,600 步，窗口从 16 扩大到 32 后，参数量从 76,707 增到 142,243。因为每个新位置都需要一组独立权重，仅第一层就多了 **65,536 个参数**。
+| 调用 | 工具 | 在临时目录里发生的事 |
+| --- | --- | --- |
+| 1、2 | `read` | 读 `docs_spec.md` 和 `slug.py`，找到新旧两个函数 |
+| 3 | `write` | 新建 `test_slugify.py`，要求连续三个空格只生成一个连字符 |
+| 4 | `shell` | 新测试失败，得到 `hello---world`，期望 `hello-world` |
+| 5 | `edit` | 只修改 `slugify`，让它一次替换整段连续空白 |
+| 6 | `shell` | 同时运行新旧测试，退出码为 `0` |
 
-[Bigram 指标](proj1-char-lm/reference/bigram_count/metrics.json) · [MLP 指标](proj1-char-lm/reference/mlp/metrics.json) · [字符转移热力图](proj1-char-lm/reference/bigram_count/heatmap.png) · [完整窗口对照表](proj1-char-lm/README.md#参考实验)
+在 VS Code 的「运行和调试」中选择「修复练习」。屏幕上显示的 `Ran 1 test` 指这一整项练习。第 4 次和第 6 次调用的结果保存在测试内部，跟着[断点示例](proj4-mini-code-agent/README.md#复现六次工具调用)能看到两次退出码。
+
+[看调用脚本和断言](proj4-mini-code-agent/tests/test_e2e.py) · [自己做毕业练习](proj4-mini-code-agent/docs/07-cli-and-capstone.md#capstone)
 
 </details>
 
-> 截图来自本地前端实际运行。动图按仓库保存的样本和测速记录回放，文字出现的速度仅用于演示。
+> 动画示意计算和调用顺序，播放节奏不代表推理速度。截图来自本地演示，生成样本和测速数据取自仓库里的实验记录。
 
 ---
 
-## 四、 推荐自学与复现方法（严格遵守“单向逐文件开发”原则）
+## 四、按开发顺序自学和复现
 
-为了降低零基础同学的复现阻力，本仓库每个子项目均采用高度一致的工程与文档组织规范：
+### 在 VS Code 里打开项目
 
-1. **第一步：先读 `PREREQUISITES.md`（或 `BIGRAM_MATH.md`）与 `DEVELOPMENT.md`**
-   * 在写第一行代码前，先看清整个项目的目录结构、单向文件开发顺序（**每次只聚焦开发并跑通一个 `.py` 文件，验收通过后再进入下一个文件，不来回翻改旧代码**）以及模块间的张量形状（Tensor Shape）契约。
-2. **第二步：对照 `docs/01_*.md ~ 07_*.md` 逐文件精读与手写**
-   * `docs/` 目录下的每篇文档均与 `src/` 下的代码文件一一对应，详细拆解了：**① 本文件承上启下的职责；② 内部每个函数/类的数学与工程细节；③ 常见维度报错与复试高频追问**。
-   * **强烈建议**：切勿直接复制粘贴 `src/` 代码（尤其是 `proj2-minigpt/src/attention.py`），请自己新建空白文件配合讲义手敲一遍，并用每个模块内置的自测命令与 `tests/` 单元测试核对。
-3. **第三步：快速环境启动**
-   * 推荐使用 Python 3.10–3.12，在各子项目根目录下创建独立 `.venv` 虚拟环境：
-     ```powershell
-     cd proj0-408-classifier   # 或 proj1-char-lm / proj2-minigpt
-     python -m venv .venv
-     .\.venv\Scripts\Activate.ps1
-     python -m pip install -r requirements.txt
-     ```
-   * 具体的数据准备、冒烟自测、训练与对照实验命令详见各子项目目录下的 `README.md`。
+1. 点击「文件 → 打开文件夹」，选中要练习的项目文件夹，例如 `proj3-LoRA-Lab`。左侧应能直接看到它的 `README.md` 和源码目录。如果看到五个项目并排，说明打开的是整个仓库，进入具体项目重新打开即可。
+2. 在左侧「扩展」里找到 Microsoft 发布的 Python 和 Python Debugger，确认已安装。点击「查看 → 命令面板」，搜索“选择解释器”（`Python: Select Interpreter`），选择项目要用的 Python。
+3. Proj 3 打开要运行的脚本，点击编辑器右上角的「运行 Python 文件」。Proj 4 点击左侧「运行和调试」，从顶部下拉框选择练习，点击绿色三角。两者都在下方的终端面板显示结果。
+
+| 想做的练习 | 打开哪个文件夹 | 点哪里，观察什么 |
+| --- | --- | --- |
+| 对照同一道读日志题 | [proj3-LoRA-Lab](proj3-LoRA-Lab/README.md#读懂一条调用) | 打开两份完整报告，用「编辑 → 查找」定位 `read-005`。只读报告无需安装依赖 |
+| 检查训练数据 | [proj3-LoRA-Lab](proj3-LoRA-Lab/README.md#在编辑器里复现) | 用 Python 运行 [check_overlap.py](proj3-LoRA-Lab/check_overlap.py)，核对训练集 2,801 条和验证集 203 条 |
+| 跟踪一次文件读取 | [proj4-mini-code-agent](proj4-mini-code-agent/README.md#第一次离线运行) | 选「读取 README」。第二轮出现一对 ID 相同的工具请求和结果 |
+| 复现代码修复 | [同一项目](proj4-mini-code-agent/README.md#复现六次工具调用) | 选「修复练习」，用断点核对两次测试的退出码 |
+
+「读取 README」和「修复练习」是两项独立的离线演示。前者固定读本地文件，后者按脚本走完六次调用。想让模型自己决定如何修改代码，可以继续做[第 07 课的毕业题](proj4-mini-code-agent/docs/07-cli-and-capstone.md#capstone)。
+
+### 从头写前三个模型
+
+从 [Proj 0 的前置知识](proj0-408-classifier/PREREQUISITES.md)、[Proj 1 的 Bigram 推导](proj1-char-lm/BIGRAM_MATH.md)或 [Proj 2 的前置知识](proj2-minigpt/PREREQUISITES.md)进入。每个项目单独建环境，推荐 Python 3.10–3.12。按各自的 `DEVELOPMENT.md` 逐个文件练习，对照 `docs/` 核对张量形状。准备好数据和模型后，打开 `demo.py`，点击编辑器右上角的「运行 Python 文件」即可启动网页演示。
 
 ---
 
@@ -277,6 +390,7 @@ FushiProj2027/
 ├── README.md                       # 课程总览、40 天路线图与自学复现指南
 ├── LICENSE                         # 代码 MIT 开源协议 & 教学讲义 CC BY-NC-SA 4.0 声明
 ├── assets/
+│   ├── progression/                # 五个项目的演进总览、架构动画与实测图
 │   └── tensor_dim_overview.png     # 文本到张量维度流转全景图
 ├── proj0-408-classifier/           # [Day 6–7]  408 中文题干四分类（Mean vs Flatten 对照）
 │   ├── README.md / PREREQUISITES.md / DEVELOPMENT.md
@@ -290,21 +404,33 @@ FushiProj2027/
 │   ├── src/                        # lm_data / bigram_count / bigram_nn / mlp_lm / app
 │   ├── tests/                      # 9 项纯 ASCII 手算对齐单元测试
 │   └── reference/                  # 预跑热力图、Loss 曲线、生成样张与轻量参考权重
-└── proj2-minigpt/                  # [Day 11–19] 简历 1 号项目：从零手搓 17.6M miniGPT
-    ├── README.md / PREREQUISITES.md / DEVELOPMENT.md
-    ├── docs/                       # 01_config.md ~ 11_evaluate_sft.md 逐文件精读讲义
-    ├── src/                        # 从 BPE、Attention、预训练、生成到全参数 SFT 和评测
-    ├── tests/                      # 因果性、RoPE、KV Cache、监督标签、参数更新与生成评分
-    └── checkpoints/                # 架构消融、KV Cache 测速、问答逐题记录与遗忘评测
+├── proj2-minigpt/                  # [Day 11–19] 简历 1 号项目：从零手搓 17.6M miniGPT
+│   ├── README.md / PREREQUISITES.md / DEVELOPMENT.md
+│   ├── docs/                       # 01_config.md ~ 11_evaluate_sft.md 逐文件精读讲义
+│   ├── src/                        # 从 BPE、Attention、预训练、生成到全参数 SFT 和评测
+│   ├── tests/                      # 因果性、RoPE、KV Cache、监督标签、参数更新与生成评分
+│   └── checkpoints/                # 架构对比、KV Cache 测速、问答逐题记录与遗忘评测
+├── proj3-LoRA-Lab/                 # [Day 20–28] 简历 2 号项目：Qwen3-1.7B 单次 Bash 调用
+│   ├── docs/                       # 7 篇讲义，含手算、数据、评测、代码和环境
+│   ├── train_lora.py / run_experiment.py  # 微调、合并与批量评测
+│   ├── bashlab/                    # 模型、协议检查与沙箱执行
+│   ├── data/                       # SFT 样本、快速检查题与正式题
+│   ├── tests/                      # 题库、工具协议和执行判分测试
+│   └── results/lora_sft_v1/        # 训练日志与四份逐题报告
+└── proj4-mini-code-agent/          # [Day 29–37] 简历 3 号项目：Mini Pi Py 编程助手
+    ├── .vscode/launch.json          # 读取 README、修复练习、全部测试
+    ├── docs/                       # 7 课必修与 2 课拓展
+    ├── mini_pi/                    # 模型接口、工具、对话循环和会话管理
+    ├── exercises/                  # slugify 练习的起始代码、旧测试与新规范
+    └── tests/                      # 18 项离线测试，含完整的改码与复测过程
 ```
 
 ---
 
 ## 六、 关于临岸学社（Lin'an Academy）
 
-我们是一支由 **985 / 211 高校电子信息与计算机方向在读研究生**组成的教研与开发团队，致力于用真代码、真评测与严谨的 408 理论映射，帮助缺乏工程背景的考研同学跨过从“初试做题”到“复试科研与工程实践”的鸿沟。
+临岸学社的成员来自 985、211 高校，是电子信息和计算机相关专业的研究生。我们把复试里常被问到的 408 知识放进项目，配合代码和实验记录讲解。命令行、Python 和深度学习入门视频，以及各项目的讲解会在 B 站更新。
 
-* **公开课与更新动态**：配套零基础入门扫盲视频（命令行破冰、Python 速通、深度学习基础）及各项目专题解析课将于 B 站同步更新；
-* **说明**：本公开仓库面向所有同学永久免费开放参考源码与完整开发文档。针对希望获得 `TODO` 挖空实操脚手架、防同校复试撞车多领域数据集、985 助教全程答疑、简历精修与模拟面试督学服务的同学，可通过公开课置顶指引联系学社教研顾问了解陪跑营详情。
+仓库里的参考代码和完整开发文档永久免费。如果你还需要带 `TODO` 的练习代码、不同领域的数据集、985 高校助教答疑、简历修改或模拟面试，可以通过公开课置顶指引联系学社，了解陪跑营。
 
-如果本项目对你的复试备考或大模型入门有帮助，欢迎点亮右上角 **Star ⭐** 支持开源教研！
+如果这套项目帮到了你，欢迎给仓库点个 Star。

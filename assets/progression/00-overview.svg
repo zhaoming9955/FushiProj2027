@@ -1,0 +1,140 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1100" height="286" viewBox="0 0 1100 286" role="img" aria-labelledby="title">
+<title id="title">五个项目，从分类、续写、阅读问答到单次 Bash 调用和多轮编程助手</title>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#e8eff2" stroke-width="1.5" fill="none"/></pattern>
+</defs>
+<style>
+text{font-family:"Cambria Math",Georgia,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.code{font-family:Consolas,monospace;font-weight:bold}
+@media (prefers-reduced-motion:no-preference){
+.m0{animation:m0 12s ease-in-out infinite}
+@keyframes m0{0%,0%,22%,100%{opacity:0}3%,19%{opacity:1}}
+.m1{animation:m1 12s ease-in-out infinite}
+@keyframes m1{0%,17%,39%,100%{opacity:0}20%,36%{opacity:1}}
+.m2{animation:m2 12s ease-in-out infinite}
+@keyframes m2{0%,34%,56%,100%{opacity:0}37%,53%{opacity:1}}
+.m3{animation:m3 12s ease-in-out infinite}
+@keyframes m3{0%,51%,73%,100%{opacity:0}54%,70%{opacity:1}}
+.m4{animation:m4 12s ease-in-out infinite}
+@keyframes m4{0%,68%,90%,100%{opacity:0}71%,87%{opacity:1}}
+.m5{animation:m5 12s ease-in-out infinite}
+@keyframes m5{0%,20%{stroke-dashoffset:101}33%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m6{animation:m6 12s ease-in-out infinite}
+@keyframes m6{0%,68%{stroke-dashoffset:101}72%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m7{animation:m7 12s ease-in-out infinite}
+@keyframes m7{0%,71%{stroke-dashoffset:101}75%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m8{animation:m8 12s ease-in-out infinite}
+@keyframes m8{0%,74%{stroke-dashoffset:101}78%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m9{animation:m9 12s ease-in-out infinite}
+@keyframes m9{0%,77%{stroke-dashoffset:101}81%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m10{animation:m10 12s ease-in-out infinite}
+@keyframes m10{0%,80%{stroke-dashoffset:101}84%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m11{animation:m11 12s ease-in-out infinite}
+@keyframes m11{0%,83%{stroke-dashoffset:101}87%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+}
+svg:target *{animation:none!important}
+</style>
+<rect width="100%" height="100%" fill="#fbfcf9" rx="20"/>
+<rect width="100%" height="100%" fill="url(#grid)" rx="20"/>
+<text x="110" y="243.86" font-size="42" fill="#193653" class="" >分类</text>
+<path d="M198 108L235 108" fill="none" stroke="#647f98" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10 -5.6L0 0L-10 5.6" fill="none" stroke="#647f98" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="translate(235 108) rotate(0.0)"/>
+<g class="m0" opacity="0">
+<path d="M60 264h100" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="330" y="243.86" font-size="42" fill="#193653" class="" >续写</text>
+<path d="M418 108L455 108" fill="none" stroke="#647f98" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10 -5.6L0 0L-10 5.6" fill="none" stroke="#647f98" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="translate(455 108) rotate(0.0)"/>
+<g class="m1" opacity="0">
+<path d="M280 264h100" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="550" y="243.86" font-size="42" fill="#193653" class="" >问答</text>
+<path d="M638 108L675 108" fill="none" stroke="#647f98" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10 -5.6L0 0L-10 5.6" fill="none" stroke="#647f98" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="translate(675 108) rotate(0.0)"/>
+<g class="m2" opacity="0">
+<path d="M500 264h100" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="770" y="243.86" font-size="42" fill="#193653" class="" >Bash</text>
+<path d="M858 108L895 108" fill="none" stroke="#647f98" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10 -5.6L0 0L-10 5.6" fill="none" stroke="#647f98" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="translate(895 108) rotate(0.0)"/>
+<g class="m3" opacity="0">
+<path d="M720 264h100" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<text x="990" y="242.54" font-size="38" fill="#193653" class="" >编程助手</text>
+<g class="m4" opacity="0">
+<path d="M940 264h100" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M55 80L108 60" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 80L108 92" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 80L108 124" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 80L108 156" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 110L108 60" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 110L108 92" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 110L108 124" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 110L108 156" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 140L108 60" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 140L108 92" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 140L108 124" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 140L108 156" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 60L161 70" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 60L161 110" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 60L161 150" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 92L161 70" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 92L161 110" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 92L161 150" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 124L161 70" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 124L161 110" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 124L161 150" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 156L161 70" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 156L161 110" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M108 156L161 150" fill="none" stroke="#bed3e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="55" cy="80" r="7" fill="#ffffff" stroke="#2461ac" stroke-width="3"/>
+<circle cx="55" cy="110" r="7" fill="#ffffff" stroke="#2461ac" stroke-width="3"/>
+<circle cx="55" cy="140" r="7" fill="#ffffff" stroke="#2461ac" stroke-width="3"/>
+<circle cx="108" cy="60" r="7" fill="#ffffff" stroke="#088594" stroke-width="3"/>
+<circle cx="108" cy="92" r="7" fill="#ffffff" stroke="#088594" stroke-width="3"/>
+<circle cx="108" cy="124" r="7" fill="#ffffff" stroke="#088594" stroke-width="3"/>
+<circle cx="108" cy="156" r="7" fill="#ffffff" stroke="#088594" stroke-width="3"/>
+<circle cx="161" cy="70" r="7" fill="#ffffff" stroke="#2461ac" stroke-width="3"/>
+<circle cx="161" cy="110" r="7" fill="#ffffff" stroke="#2461ac" stroke-width="3"/>
+<circle cx="161" cy="150" r="7" fill="#ffffff" stroke="#2461ac" stroke-width="3"/>
+<circle cx="161" cy="110" r="9" fill="#ac5824" stroke="none" stroke-width="3"/>
+<text x="266" y="118.89" font-size="33" fill="#2461ac" class="code" >R</text>
+<text x="292" y="118.89" font-size="33" fill="#2461ac" class="code" >O</text>
+<text x="318" y="118.89" font-size="33" fill="#2461ac" class="code" >M</text>
+<text x="344" y="118.89" font-size="33" fill="#2461ac" class="code" >E</text>
+<text x="370" y="118.89" font-size="33" fill="#2461ac" class="code" >O</text>
+<text x="396" y="118.89" font-size="33" fill="#ac5824" class="code" >:</text>
+<path d="M381 140C381 190 273 190 273 140" fill="none" stroke="#bed3e4" stroke-width="2.48" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M381 140C381 190 273 190 273 140" fill="none" stroke="#088594" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m5"/>
+<path d="M265 150l8 -10 8 10" fill="none" stroke="#088594" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="484" y="61" width="74" height="78" fill="#ffffff" rx="5" stroke="#2461ac" stroke-width="3"/>
+<rect x="496" y="81" width="74" height="78" fill="#ffffff" rx="5" stroke="#2461ac" stroke-width="3"/>
+<rect x="508" y="101" width="74" height="78" fill="#ffffff" rx="5" stroke="#2461ac" stroke-width="3"/>
+<text x="545" y="156.52" font-size="44" fill="#088594" class="" >?</text>
+<text x="604" y="105.84" font-size="48" fill="#ac5824" class="" >A</text>
+<text x="715" y="122.19" font-size="43" fill="#2461ac" class="code" >&gt;_</text>
+<path d="M750 108Q772 108 783 65H836" fill="none" stroke="#088594" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="822" cy="65" r="8" fill="#ac5824" stroke="none" stroke-width="3"/>
+<path d="M750 108Q772 108 783 151H836" fill="none" stroke="#088594" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="822" cy="151" r="8" fill="#ac5824" stroke="none" stroke-width="3"/>
+<path d="M1058.0 110.0A68 68 0 0 1 1024.0 168.9" fill="none" stroke="#bed3e4" stroke-width="2.48" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1058.0 110.0A68 68 0 0 1 1024.0 168.9" fill="none" stroke="#088594" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m6"/>
+<circle cx="1058" cy="110" r="7" fill="#2461ac" stroke="none" stroke-width="3"/>
+<path d="M1024.0 168.9A68 68 0 0 1 956.0 168.9" fill="none" stroke="#bed3e4" stroke-width="2.48" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1024.0 168.9A68 68 0 0 1 956.0 168.9" fill="none" stroke="#088594" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m7"/>
+<circle cx="1024" cy="169" r="7" fill="#2461ac" stroke="none" stroke-width="3"/>
+<path d="M956.0 168.9A68 68 0 0 1 922.0 110.0" fill="none" stroke="#bed3e4" stroke-width="2.48" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M956.0 168.9A68 68 0 0 1 922.0 110.0" fill="none" stroke="#088594" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m8"/>
+<circle cx="956" cy="169" r="7" fill="#2461ac" stroke="none" stroke-width="3"/>
+<path d="M922.0 110.0A68 68 0 0 1 956.0 51.1" fill="none" stroke="#bed3e4" stroke-width="2.48" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M922.0 110.0A68 68 0 0 1 956.0 51.1" fill="none" stroke="#088594" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m9"/>
+<circle cx="922" cy="110" r="7" fill="#2461ac" stroke="none" stroke-width="3"/>
+<path d="M956.0 51.1A68 68 0 0 1 1024.0 51.1" fill="none" stroke="#bed3e4" stroke-width="2.48" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M956.0 51.1A68 68 0 0 1 1024.0 51.1" fill="none" stroke="#088594" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m10"/>
+<circle cx="956" cy="51" r="7" fill="#2461ac" stroke="none" stroke-width="3"/>
+<path d="M1024.0 51.1A68 68 0 0 1 1058.0 110.0" fill="none" stroke="#bed3e4" stroke-width="2.48" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1024.0 51.1A68 68 0 0 1 1058.0 110.0" fill="none" stroke="#088594" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m11"/>
+<circle cx="1024" cy="51" r="7" fill="#ac5824" stroke="none" stroke-width="3"/>
+<text x="990" y="123.86" font-size="42" fill="#193653" class="code" >{ }</text>
+</svg>

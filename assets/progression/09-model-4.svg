@@ -1,0 +1,186 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="456" viewBox="0 0 1000 456" role="img" aria-labelledby="title">
+<title id="title">六次调用依次为读规范、读代码、写测试、测试失败、改代码、复测通过。每次结果写回会话。</title>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#e8eff2" stroke-width="1.5" fill="none"/></pattern>
+</defs>
+<style>
+text{font-family:"Cambria Math",Georgia,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.code{font-family:Consolas,monospace;font-weight:bold}
+@media (prefers-reduced-motion:no-preference){
+.m0{animation:m0 12s ease-in-out infinite}
+@keyframes m0{0%,0%,15%,100%{opacity:0}3%,12%{opacity:1}}
+.m1{animation:m1 12s ease-in-out infinite}
+@keyframes m1{0%,7%,17%,100%{opacity:0}10%,14%{opacity:1}}
+.m2{animation:m2 12s ease-in-out infinite}
+@keyframes m2{0%,9%{opacity:0;transform:translate(0,0)}10%,14%{opacity:1}15%,100%{opacity:0;transform:translate(0px,-144px)}}
+.m3{animation:m3 12s ease-in-out infinite}
+@keyframes m3{0%,8%{opacity:0;transform:translate(0px,10px)}12%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m4{animation:m4 12s ease-in-out infinite}
+@keyframes m4{0%,15%,30%,100%{opacity:0}18%,27%{opacity:1}}
+.m5{animation:m5 12s ease-in-out infinite}
+@keyframes m5{0%,22%,32%,100%{opacity:0}25%,29%{opacity:1}}
+.m6{animation:m6 12s ease-in-out infinite}
+@keyframes m6{0%,24%{opacity:0;transform:translate(0,0)}25%,29%{opacity:1}30%,100%{opacity:0;transform:translate(0px,-144px)}}
+.m7{animation:m7 12s ease-in-out infinite}
+@keyframes m7{0%,23%{opacity:0;transform:translate(0px,10px)}27%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m8{animation:m8 12s ease-in-out infinite}
+@keyframes m8{0%,30%,45%,100%{opacity:0}33%,42%{opacity:1}}
+.m9{animation:m9 12s ease-in-out infinite}
+@keyframes m9{0%,37%,47%,100%{opacity:0}40%,44%{opacity:1}}
+.m10{animation:m10 12s ease-in-out infinite}
+@keyframes m10{0%,39%{opacity:0;transform:translate(0,0)}40%,44%{opacity:1}45%,100%{opacity:0;transform:translate(0px,-144px)}}
+.m11{animation:m11 12s ease-in-out infinite}
+@keyframes m11{0%,38%{opacity:0;transform:translate(0px,10px)}42%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m12{animation:m12 12s ease-in-out infinite}
+@keyframes m12{0%,45%,60%,100%{opacity:0}48%,57%{opacity:1}}
+.m13{animation:m13 12s ease-in-out infinite}
+@keyframes m13{0%,52%,62%,100%{opacity:0}55%,59%{opacity:1}}
+.m14{animation:m14 12s ease-in-out infinite}
+@keyframes m14{0%,54%{opacity:0;transform:translate(0,0)}55%,59%{opacity:1}60%,100%{opacity:0;transform:translate(0px,-144px)}}
+.m15{animation:m15 12s ease-in-out infinite}
+@keyframes m15{0%,53%{opacity:0;transform:translate(0px,10px)}57%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m16{animation:m16 12s ease-in-out infinite}
+@keyframes m16{0%,60%,75%,100%{opacity:0}63%,72%{opacity:1}}
+.m17{animation:m17 12s ease-in-out infinite}
+@keyframes m17{0%,67%,77%,100%{opacity:0}70%,74%{opacity:1}}
+.m18{animation:m18 12s ease-in-out infinite}
+@keyframes m18{0%,69%{opacity:0;transform:translate(0,0)}70%,74%{opacity:1}75%,100%{opacity:0;transform:translate(0px,-144px)}}
+.m19{animation:m19 12s ease-in-out infinite}
+@keyframes m19{0%,68%{opacity:0;transform:translate(0px,10px)}72%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m20{animation:m20 12s ease-in-out infinite}
+@keyframes m20{0%,75%,90%,100%{opacity:0}78%,87%{opacity:1}}
+.m21{animation:m21 12s ease-in-out infinite}
+@keyframes m21{0%,82%,92%,100%{opacity:0}85%,89%{opacity:1}}
+.m22{animation:m22 12s ease-in-out infinite}
+@keyframes m22{0%,84%{opacity:0;transform:translate(0,0)}85%,89%{opacity:1}90%,100%{opacity:0;transform:translate(0px,-144px)}}
+.m23{animation:m23 12s ease-in-out infinite}
+@keyframes m23{0%,83%{opacity:0;transform:translate(0px,10px)}87%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+}
+svg:target *{animation:none!important}
+</style>
+<rect width="100%" height="100%" fill="#fbfcf9" rx="20"/>
+<rect width="100%" height="100%" fill="url(#grid)" rx="20"/>
+<text x="169" y="110.18" font-size="46" fill="#2461ac" class="" >模型</text>
+<text x="169" y="363.18" font-size="46" fill="#ac5824" class="" >会话</text>
+<path d="M166 300L166 151" fill="none" stroke="#647f98" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-13 -7.28L0 0L-13 7.28" fill="none" stroke="#647f98" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="translate(166 151) rotate(-90.0)"/>
+<path d="M242 94Q398 94 388 163M388 287Q398 350 242 350" fill="none" stroke="#bed3e4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="452" cy="225" r="89" fill="#ffffff" stroke="#2461ac" stroke-width="4"/>
+<text x="452" y="241.5" font-size="50" fill="#193653" class="" >Agent</text>
+<text x="852" y="79.19" font-size="43" fill="#193653" class="" >读文件</text>
+<path d="M541 225 C650 225 638 65 743 65" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="852" y="187.19" font-size="43" fill="#193653" class="" >写文件</text>
+<path d="M541 225 C650 225 638 173 743 173" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="852" y="295.19" font-size="43" fill="#193653" class="" >跑测试</text>
+<path d="M541 225 C650 225 638 281 743 281" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="852" y="403.19" font-size="43" fill="#193653" class="" >改代码</text>
+<path d="M541 225 C650 225 638 389 743 389" fill="none" stroke="#bed3e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<g class="m0" opacity="0">
+<path d="M242 94Q398 94 388 163" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 65 743 65" fill="none" stroke="#2461ac" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M729 55l14 10 -14 10" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M785 98h135" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m1" opacity="0">
+<path d="M388 287Q398 350 242 350" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 65 743 65" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M555 214l-14 11 14 11" fill="none" stroke="#ac5824" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m2" opacity="0">
+<circle cx="166" cy="298" r="8" fill="#088594" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g class="m3" opacity="1">
+<circle cx="300" cy="404" r="19" fill="#ffffff" stroke="#088594" stroke-width="3"/>
+<circle cx="300" cy="404" r="6" fill="#2461ac" stroke="none" stroke-width="3"/>
+</g>
+<g class="m4" opacity="0">
+<path d="M242 94Q398 94 388 163" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 65 743 65" fill="none" stroke="#2461ac" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M729 55l14 10 -14 10" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M785 98h135" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m5" opacity="0">
+<path d="M388 287Q398 350 242 350" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 65 743 65" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M555 214l-14 11 14 11" fill="none" stroke="#ac5824" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m6" opacity="0">
+<circle cx="166" cy="298" r="8" fill="#088594" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g class="m7" opacity="1">
+<circle cx="359" cy="404" r="19" fill="#ffffff" stroke="#088594" stroke-width="3"/>
+<circle cx="359" cy="404" r="6" fill="#2461ac" stroke="none" stroke-width="3"/>
+</g>
+<g class="m8" opacity="0">
+<path d="M242 94Q398 94 388 163" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 173 743 173" fill="none" stroke="#2461ac" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M729 163l14 10 -14 10" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M785 206h135" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m9" opacity="0">
+<path d="M388 287Q398 350 242 350" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 173 743 173" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M555 214l-14 11 14 11" fill="none" stroke="#ac5824" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m10" opacity="0">
+<circle cx="166" cy="298" r="8" fill="#088594" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g class="m11" opacity="1">
+<circle cx="418" cy="404" r="19" fill="#ffffff" stroke="#088594" stroke-width="3"/>
+<circle cx="418" cy="404" r="6" fill="#2461ac" stroke="none" stroke-width="3"/>
+</g>
+<g class="m12" opacity="0">
+<path d="M242 94Q398 94 388 163" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 281 743 281" fill="none" stroke="#2461ac" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M729 271l14 10 -14 10" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M785 314h135" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m13" opacity="0">
+<path d="M388 287Q398 350 242 350" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 281 743 281" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M555 214l-14 11 14 11" fill="none" stroke="#ac5824" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m14" opacity="0">
+<circle cx="166" cy="298" r="8" fill="#088594" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g class="m15" opacity="1">
+<circle cx="477" cy="404" r="19" fill="#ffffff" stroke="#ac5824" stroke-width="3"/>
+<path d="M470 397l14 14m0 -14l-14 14" fill="none" stroke="#ac5824" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m16" opacity="0">
+<path d="M242 94Q398 94 388 163" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 389 743 389" fill="none" stroke="#2461ac" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M729 379l14 10 -14 10" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M785 422h135" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m17" opacity="0">
+<path d="M388 287Q398 350 242 350" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 389 743 389" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M555 214l-14 11 14 11" fill="none" stroke="#ac5824" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m18" opacity="0">
+<circle cx="166" cy="298" r="8" fill="#088594" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g class="m19" opacity="1">
+<circle cx="536" cy="404" r="19" fill="#ffffff" stroke="#088594" stroke-width="3"/>
+<circle cx="536" cy="404" r="6" fill="#2461ac" stroke="none" stroke-width="3"/>
+</g>
+<g class="m20" opacity="0">
+<path d="M242 94Q398 94 388 163" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 281 743 281" fill="none" stroke="#2461ac" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M729 271l14 10 -14 10" fill="none" stroke="#2461ac" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M785 314h135" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m21" opacity="0">
+<path d="M388 287Q398 350 242 350" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M541 225 C650 225 638 281 743 281" fill="none" stroke="#ac5824" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M555 214l-14 11 14 11" fill="none" stroke="#ac5824" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="m22" opacity="0">
+<circle cx="166" cy="298" r="8" fill="#088594" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g class="m23" opacity="1">
+<circle cx="595" cy="404" r="19" fill="#ffffff" stroke="#088594" stroke-width="3"/>
+<path d="M586 403l7 7 11 -13" fill="none" stroke="#088594" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

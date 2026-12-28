@@ -1,0 +1,96 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="title">
+<title id="title">秩一旁路。输入与 A 的对应分量相乘求和得 −1.5，再乘 B 的转置和缩放系数 2。</title>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#e8eff2" stroke-width="1.5" fill="none"/></pattern>
+</defs>
+<style>
+text{font-family:"Cambria Math",Georgia,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.code{font-family:Consolas,monospace;font-weight:bold}
+@media (prefers-reduced-motion:no-preference){
+.m0{animation:m0 13s ease-in-out infinite}
+@keyframes m0{0%,6%,21%,100%{opacity:0}9%,18%{opacity:1}}
+.m1{animation:m1 13s ease-in-out infinite}
+@keyframes m1{0%,10%{opacity:0;transform:translate(0px,-39px)}17%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-39px)}}
+.m2{animation:m2 13s ease-in-out infinite}
+@keyframes m2{0%,17%,32%,100%{opacity:0}20%,29%{opacity:1}}
+.m3{animation:m3 13s ease-in-out infinite}
+@keyframes m3{0%,21%{opacity:0;transform:translate(0px,-39px)}28%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-39px)}}
+.m4{animation:m4 13s ease-in-out infinite}
+@keyframes m4{0%,21%{opacity:0;transform:translate(0px,10px)}27%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m5{animation:m5 13s ease-in-out infinite}
+@keyframes m5{0%,28%,43%,100%{opacity:0}31%,40%{opacity:1}}
+.m6{animation:m6 13s ease-in-out infinite}
+@keyframes m6{0%,32%{opacity:0;transform:translate(0px,-39px)}39%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,-39px)}}
+.m7{animation:m7 13s ease-in-out infinite}
+@keyframes m7{0%,32%{opacity:0;transform:translate(0px,10px)}38%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m8{animation:m8 13s ease-in-out infinite}
+@keyframes m8{0%,42%{opacity:0;transform:translate(0px,10px)}48%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m9{animation:m9 13s ease-in-out infinite}
+@keyframes m9{0%,49%{stroke-dashoffset:101}61%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m10{animation:m10 13s ease-in-out infinite}
+@keyframes m10{0%,55%{opacity:0;transform:translate(0px,10px)}61%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m11{animation:m11 13s ease-in-out infinite}
+@keyframes m11{0%,60%{opacity:0;transform:translate(0px,10px)}66%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m12{animation:m12 13s ease-in-out infinite}
+@keyframes m12{0%,65%{opacity:0;transform:translate(0px,10px)}71%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m13{animation:m13 13s ease-in-out infinite}
+@keyframes m13{0%,73%{opacity:0;transform:translate(0px,10px)}79%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+}
+svg:target *{animation:none!important}
+</style>
+<rect width="100%" height="100%" fill="#fbfcf9" rx="20"/>
+<rect width="100%" height="100%" fill="url(#grid)" rx="20"/>
+<text x="290" y="83.84" font-size="48" fill="#2461ac" class="" >1</text>
+<text x="290" y="174.84" font-size="48" fill="#088594" class="" >1</text>
+<g class="m0" opacity="0">
+<rect x="229" y="24" width="122" height="181" fill="none" rx="15" stroke="#ac5824" stroke-width="3"/>
+</g>
+<g class="m1" opacity="1">
+<text x="290" y="265.51" font-size="47" fill="#ac5824" class="" >1</text>
+</g>
+<text x="460" y="83.84" font-size="48" fill="#2461ac" class="" >2</text>
+<text x="460" y="174.84" font-size="48" fill="#088594" class="" >−1</text>
+<g class="m2" opacity="0">
+<rect x="399" y="24" width="122" height="181" fill="none" rx="15" stroke="#ac5824" stroke-width="3"/>
+</g>
+<g class="m3" opacity="1">
+<text x="460" y="265.51" font-size="47" fill="#ac5824" class="" >(−2)</text>
+</g>
+<g class="m4" opacity="1">
+<text x="375" y="262.54" font-size="38" fill="#193653" class="" >+</text>
+</g>
+<text x="630" y="83.84" font-size="48" fill="#2461ac" class="" >−1</text>
+<text x="630" y="174.84" font-size="48" fill="#088594" class="" >0.5</text>
+<g class="m5" opacity="0">
+<rect x="569" y="24" width="122" height="181" fill="none" rx="15" stroke="#ac5824" stroke-width="3"/>
+</g>
+<g class="m6" opacity="1">
+<text x="630" y="265.51" font-size="47" fill="#ac5824" class="" >(−0.5)</text>
+</g>
+<g class="m7" opacity="1">
+<text x="545" y="262.54" font-size="38" fill="#193653" class="" >+</text>
+</g>
+<text x="119" y="84.83" font-size="51" fill="#2461ac" class="" >X</text>
+<path d="M215 35.0H203v66h12" fill="none" stroke="#2461ac" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M705 35.0H717v66h-12" fill="none" stroke="#2461ac" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="119" y="175.83" font-size="51" fill="#088594" class="" >A</text>
+<path d="M215 126.0H203v66h12" fill="none" stroke="#088594" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M705 126.0H717v66h-12" fill="none" stroke="#088594" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="106" y="263.86" font-size="42" fill="#193653" class="" >XAᵀ</text>
+<g class="m8" opacity="1">
+<text x="846" y="265.18" font-size="46" fill="#193653" class="" >= −1.5</text>
+</g>
+<path d="M847 283C847 355 177 282 177 346" fill="none" stroke="#ac5824" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m9"/>
+<g class="m10" opacity="1">
+<text x="104" y="401.53" font-size="41" fill="#193653" class="" >2 ×</text>
+</g>
+<g class="m11" opacity="1">
+<text x="231" y="401.53" font-size="41" fill="#ac5824" class="" >(−1.5)</text>
+</g>
+<g class="m12" opacity="1">
+<text x="473" y="401.53" font-size="41" fill="#2461ac" class="" >× [0.3, −0.6]</text>
+</g>
+<g class="m13" opacity="1">
+<text x="780" y="401.53" font-size="41" fill="#088594" class="" >= [−0.9, 1.8]</text>
+</g>
+</svg>

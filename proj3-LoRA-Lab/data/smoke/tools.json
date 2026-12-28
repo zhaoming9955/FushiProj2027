@@ -1,0 +1,74 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "lookup_exhibit",
+      "description": "查询某件展品的位置，需要展品编号。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "展品编号，如 ZX-123",
+            "pattern": "^[A-Z]{2}-[0-9]{3}$"
+          }
+        },
+        "required": [
+          "item_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "lookup_loan",
+      "description": "查询借展单的审批状态，需要借展单号。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "借展单号，如 L-1234",
+            "pattern": "^L-[0-9]{4}$"
+          }
+        },
+        "required": [
+          "loan_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "count_visitors",
+      "description": "查询指定展厅在指定日期的参观人数。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "hall": {
+            "type": "string",
+            "description": "展厅名称",
+            "enum": [
+              "松风厅",
+              "听雨厅"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "description": "日期 YYYY-MM-DD",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          }
+        },
+        "required": [
+          "hall",
+          "date"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

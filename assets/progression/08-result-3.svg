@@ -1,0 +1,57 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="1000" height="394" viewBox="0 0 1000 394" role="img" aria-labelledby="title">
+<title id="title">500 题对照。基座有效调用 409，整题通过 69。LoRA 有效调用 499，整题通过 242。</title>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#e8eff2" stroke-width="1.5" fill="none"/></pattern>
+</defs>
+<style>
+text{font-family:"Cambria Math",Georgia,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-weight:600;text-anchor:middle;font-variant-numeric:tabular-nums}
+.code{font-family:Consolas,monospace;font-weight:bold}
+@media (prefers-reduced-motion:no-preference){
+.m0{animation:m0 9s ease-in-out infinite}
+@keyframes m0{0%,8%{opacity:0;transform:translate(0px,10px)}18%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m1{animation:m1 9s ease-in-out infinite}
+@keyframes m1{0%,10%{stroke-dashoffset:101}33%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m2{animation:m2 9s ease-in-out infinite}
+@keyframes m2{0%,41%{opacity:0;transform:translate(0px,10px)}51%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m3{animation:m3 9s ease-in-out infinite}
+@keyframes m3{0%,43%{stroke-dashoffset:101}66%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m4{animation:m4 9s ease-in-out infinite}
+@keyframes m4{0%,8%{opacity:0;transform:translate(0px,10px)}18%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m5{animation:m5 9s ease-in-out infinite}
+@keyframes m5{0%,10%{stroke-dashoffset:101}33%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+.m6{animation:m6 9s ease-in-out infinite}
+@keyframes m6{0%,41%{opacity:0;transform:translate(0px,10px)}51%,93%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0px,10px)}}
+.m7{animation:m7 9s ease-in-out infinite}
+@keyframes m7{0%,43%{stroke-dashoffset:101}66%,93%{stroke-dashoffset:0}100%{stroke-dashoffset:-101}}
+}
+svg:target *{animation:none!important}
+</style>
+<rect width="100%" height="100%" fill="#fbfcf9" rx="20"/>
+<rect width="100%" height="100%" fill="url(#grid)" rx="20"/>
+<text x="250" y="77.52" font-size="44" fill="#193653" class="" >基座</text>
+<text x="44" y="196.88" font-size="36" fill="#647f98" class="" style="text-anchor:start">有效调用</text>
+<g class="m0" opacity="1">
+<text x="457" y="198.86" font-size="42" fill="#2461ac" class="" style="text-anchor:end">409 / 500</text>
+</g>
+<path d="M50 235h400" fill="none" stroke="#bed3e4" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M50 235h327.2" fill="none" stroke="#2461ac" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m1"/>
+<text x="44" y="323.88" font-size="36" fill="#647f98" class="" style="text-anchor:start">整题通过</text>
+<g class="m2" opacity="1">
+<text x="457" y="325.86" font-size="42" fill="#ac5824" class="" style="text-anchor:end">69 / 500</text>
+</g>
+<path d="M50 362h400" fill="none" stroke="#bed3e4" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M50 362h55.2" fill="none" stroke="#ac5824" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m3"/>
+<text x="750" y="77.52" font-size="44" fill="#193653" class="" >LoRA</text>
+<text x="544" y="196.88" font-size="36" fill="#647f98" class="" style="text-anchor:start">有效调用</text>
+<g class="m4" opacity="1">
+<text x="957" y="198.86" font-size="42" fill="#2461ac" class="" style="text-anchor:end">499 / 500</text>
+</g>
+<path d="M550 235h400" fill="none" stroke="#bed3e4" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M550 235h399.2" fill="none" stroke="#2461ac" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m5"/>
+<text x="544" y="323.88" font-size="36" fill="#647f98" class="" style="text-anchor:start">整题通过</text>
+<g class="m6" opacity="1">
+<text x="957" y="325.86" font-size="42" fill="#ac5824" class="" style="text-anchor:end">242 / 500</text>
+</g>
+<path d="M550 362h400" fill="none" stroke="#bed3e4" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M550 362h193.6" fill="none" stroke="#ac5824" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100 102" class="m7"/>
+</svg>

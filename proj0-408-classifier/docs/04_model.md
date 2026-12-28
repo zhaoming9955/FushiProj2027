@@ -30,6 +30,13 @@
 | `mean` | `embeddings.mean(dim=1)` 沿字符维平均 | `(32, 64, 64)` -> `(32, 64)` | 字符集合与次数相同，结果完全一致（忽略浮点舍入） |
 | `flatten` | `embeddings.flatten(start_dim=1)` 按位拼接 | `(32, 64, 64)` -> `(32, 4096)` | 字符换位置会改变拼接向量，输出得分随之变化 |
 
+把题干缩成 `LRU`，用 1、2、6 代表三个字符在同一维度上的值。交换 L 和 U，Mean 得到的还是 3，Flatten 的首尾两项却换了位置。这里用三个位置演示，实际模型对补齐后的 64 个位置做运算。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/progression/11-order.svg#still">
+  <img width="100%" src="../../assets/progression/11-order.svg" alt="交换 L 和 U。Mean 的平均值仍为 3，Flatten 从 [1, 2, 6] 变为 [6, 2, 1]。">
+</picture>
+
 > **细节提醒**：`mean` 模式下，补齐位置虽然是全零向量，但仍计入长度 `64` 的分母（课堂可在掌握主流程后讨论“按真实长度 mask 求均值”的改进）。`flatten` 模式因为第一层 `Linear` 输入宽度固定为 `max_len * embed_dim`，要求输入长度与初始化配置一致。
 
 两种模式最终都输出 `(32, 4)` 的原始得分 **logits**：训练时直接送给 `CrossEntropyLoss`，预测时再经 `softmax(dim=1)` 转为四科概率。
