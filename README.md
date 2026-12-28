@@ -36,7 +36,7 @@
 
 Proj 0 到 Proj 2 按各自的 `DEVELOPMENT.md` 逐个文件练习。每写完一个函数，就拿讲义里的输入和输出核对。到了 [Proj 3](proj3-LoRA-Lab/)，可以对照两份气象日志和模型写出的命令，检查它取到的是开头两行还是末尾两行。
 
-[Proj 4](proj4-mini-code-%20agent/) 把视角从模型转到调用工具的程序。模型写出要做的事，程序负责执行，再把结果交给模型。两个项目用到相同的工具调用思路，**做 Proj 4 无需下载或训练 Proj 3 的模型**。
+[Proj 4](proj4-mini-code-agent/) 把视角从模型转到调用工具的程序。模型写出要做的事，程序负责执行，再把结果交给模型。两个项目用到相同的工具调用思路，**做 Proj 4 无需下载或训练 Proj 3 的模型**。
 
 课程共 **40 天、150 小时**，平均每天 **3 小时 45 分钟**。最后三天用来整理作品集和练习复试答辩。
 
@@ -53,7 +53,7 @@ Proj 0 到 Proj 2 按各自的 `DEVELOPMENT.md` 逐个文件练习。每写完�
 | [Proj 1 · 剧本续写](proj1-char-lm/) | Day 8–10，12 小时 | 从 Bigram 计数到字符级 MLP | 上下文窗口、逐字生成和困惑度 |
 | [Proj 2 · miniGPT](proj2-minigpt/) | Day 11–19，34 小时 | 手写 17.6M 参数模型，对比两种架构和 KV Cache，做全参数微调 | 简历项目 1 · 浮点精度、访存与推理耗时 |
 | [Proj 3 · Qwen3 微调](proj3-LoRA-Lab/) | Day 20–28，34 小时 | 用 LoRA 微调 Qwen3-1.7B，逐题对照 500 道 Bash 题 | 简历项目 2 · 工具协议、标准输出与沙箱判分 |
-| [Proj 4 · 编程助手](proj4-mini-code-%20agent/) | Day 29–37，34 小时 | 写工具调用循环，保存会话、压缩历史，运行新旧测试 | 简历项目 3 · 子进程、标准输出和超时处理 |
+| [Proj 4 · 编程助手](proj4-mini-code-agent/) | Day 29–37，34 小时 | 写工具调用循环，保存会话、压缩历史，运行新旧测试 | 简历项目 3 · 子进程、标准输出和超时处理 |
 | 复试冲刺 · 按排期更新 | Day 38–40，10 小时 | 整理作品集、修改简历、模拟面试 | 用实验结果解释设计取舍 |
 
 五个项目的源码、讲义和实验材料均已开放。Proj 0、1 是热身练习，Proj 2、3、4 可分别整理成简历项目。
@@ -68,7 +68,7 @@ Proj 0 到 Proj 2 按各自的 `DEVELOPMENT.md` 逐个文件练习。每写完�
 
 点击下面的项目名可以直接看演示或实验记录。前三个项目配有本地网页。Proj 1 附带参考权重，Proj 0 和 Proj 2 的网页加载你自己训练的模型。后两个项目都提供无需显卡的练习。
 
-[408 题干分类](proj0-408-classifier/README.md#本地交互演示) · [剧本续写](proj1-char-lm/README.md#本地交互演示) · [miniGPT 阅读问答](proj2-minigpt/README.md#本地交互演示) · [核对两份日志](proj3-LoRA-Lab/README.md#读懂一条调用) · [编程助手修复练习](proj4-mini-code-%20agent/README.md#复现六次工具调用)
+[408 题干分类](proj0-408-classifier/README.md#本地交互演示) · [剧本续写](proj1-char-lm/README.md#本地交互演示) · [miniGPT 阅读问答](proj2-minigpt/README.md#本地交互演示) · [核对两份日志](proj3-LoRA-Lab/README.md#读懂一条调用) · [编程助手修复练习](proj4-mini-code-agent/README.md#复现六次工具调用)
 
 ### 跟着动图做五个实验
 
@@ -80,7 +80,7 @@ Proj 0 到 Proj 2 按各自的 `DEVELOPMENT.md` 逐个文件练习。每写完�
 | [1 · 相邻计数](proj1-char-lm/README.md#calculation) | 两个后继各加一次计数，五个格子组成一行概率 |
 | [2 · 注意力](proj2-minigpt/README.md#calculation) | 上下文从 3 个词元长到 5 个，缓存解码只算最新的查询行 |
 | [3 · 低秩微调](proj3-LoRA-Lab/README.md#calculation) | 观察二维网格怎样被秩一旁路映射到一条直线 |
-| [4 · 会话压缩](proj4-mini-code-%20agent/README.md#calculation) | 历史变成摘要，工具调用和对应结果一起留下 |
+| [4 · 会话压缩](proj4-mini-code-agent/README.md#calculation) | 历史变成摘要，工具调用和对应结果一起留下 |
 
 ### Proj 0 · 从题干判断 408 科目
 
@@ -323,7 +323,7 @@ Proj 3 每题只交一次命令，程序执行后就给出成绩。到了 Proj 4
 
 > 把标题里的连续空格合成一个连字符。旧版生成的网址仍要保留下划线。
 
-下图取自[毕业练习的离线测试](proj4-mini-code-%20agent/tests/test_e2e.py)。脚本指定了调用顺序、补丁和摘要，**文件操作和测试在临时目录里实际执行**。接入模型服务后，工具选择和修改内容才由模型生成。
+下图取自[毕业练习的离线测试](proj4-mini-code-agent/tests/test_e2e.py)。脚本指定了调用顺序、补丁和摘要，**文件操作和测试在临时目录里实际执行**。接入模型服务后，工具选择和修改内容才由模型生成。
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/progression/09-model-4.svg#still">
@@ -350,9 +350,9 @@ Proj 3 每题只交一次命令，程序执行后就给出成绩。到了 Proj 4
 | 5 | `edit` | 只修改 `slugify`，让它一次替换整段连续空白 |
 | 6 | `shell` | 同时运行新旧测试，退出码为 `0` |
 
-在 VS Code 的「运行和调试」中选择「修复练习」。屏幕上显示的 `Ran 1 test` 指这一整项练习。第 4 次和第 6 次调用的结果保存在测试内部，跟着[断点示例](proj4-mini-code-%20agent/README.md#复现六次工具调用)能看到两次退出码。
+在 VS Code 的「运行和调试」中选择「修复练习」。屏幕上显示的 `Ran 1 test` 指这一整项练习。第 4 次和第 6 次调用的结果保存在测试内部，跟着[断点示例](proj4-mini-code-agent/README.md#复现六次工具调用)能看到两次退出码。
 
-[看调用脚本和断言](proj4-mini-code-%20agent/tests/test_e2e.py) · [自己做毕业练习](proj4-mini-code-%20agent/docs/07-cli-and-capstone.md#capstone)
+[看调用脚本和断言](proj4-mini-code-agent/tests/test_e2e.py) · [自己做毕业练习](proj4-mini-code-agent/docs/07-cli-and-capstone.md#capstone)
 
 </details>
 
@@ -364,7 +364,7 @@ Proj 3 每题只交一次命令，程序执行后就给出成绩。到了 Proj 4
 
 ### 在 VS Code 里打开项目
 
-1. 点击「文件 → 打开文件夹」，选中要练习的项目文件夹，例如 `proj3-LoRA-Lab`。左侧应能直接看到它的 `README.md` 和源码目录。Proj 4 的文件夹名 `proj4-mini-code- agent` 带有一个空格。如果看到五个项目并排，说明打开的是整个仓库，进入具体项目重新打开即可。
+1. 点击「文件 → 打开文件夹」，选中要练习的项目文件夹，例如 `proj3-LoRA-Lab`。左侧应能直接看到它的 `README.md` 和源码目录。如果看到五个项目并排，说明打开的是整个仓库，进入具体项目重新打开即可。
 2. 在左侧「扩展」里找到 Microsoft 发布的 Python 和 Python Debugger，确认已安装。点击「查看 → 命令面板」，搜索“选择解释器”（`Python: Select Interpreter`），选择项目要用的 Python。
 3. Proj 3 打开要运行的脚本，点击编辑器右上角的「运行 Python 文件」。Proj 4 点击左侧「运行和调试」，从顶部下拉框选择练习，点击绿色三角。两者都在下方的终端面板显示结果。
 
@@ -372,10 +372,10 @@ Proj 3 每题只交一次命令，程序执行后就给出成绩。到了 Proj 4
 | --- | --- | --- |
 | 对照同一道读日志题 | [proj3-LoRA-Lab](proj3-LoRA-Lab/README.md#读懂一条调用) | 打开两份完整报告，用「编辑 → 查找」定位 `read-005`。只读报告无需安装依赖 |
 | 检查训练数据 | [proj3-LoRA-Lab](proj3-LoRA-Lab/README.md#在编辑器里复现) | 用 Python 运行 [check_overlap.py](proj3-LoRA-Lab/check_overlap.py)，核对训练集 2,801 条和验证集 203 条 |
-| 跟踪一次文件读取 | [proj4-mini-code- agent](proj4-mini-code-%20agent/README.md#第一次离线运行) | 选「读取 README」。第二轮出现一对 ID 相同的工具请求和结果 |
-| 复现代码修复 | [同一项目](proj4-mini-code-%20agent/README.md#复现六次工具调用) | 选「修复练习」，用断点核对两次测试的退出码 |
+| 跟踪一次文件读取 | [proj4-mini-code-agent](proj4-mini-code-agent/README.md#第一次离线运行) | 选「读取 README」。第二轮出现一对 ID 相同的工具请求和结果 |
+| 复现代码修复 | [同一项目](proj4-mini-code-agent/README.md#复现六次工具调用) | 选「修复练习」，用断点核对两次测试的退出码 |
 
-「读取 README」和「修复练习」是两项独立的离线演示。前者固定读本地文件，后者按脚本走完六次调用。想让模型自己决定如何修改代码，可以继续做[第 07 课的毕业题](proj4-mini-code-%20agent/docs/07-cli-and-capstone.md#capstone)。
+「读取 README」和「修复练习」是两项独立的离线演示。前者固定读本地文件，后者按脚本走完六次调用。想让模型自己决定如何修改代码，可以继续做[第 07 课的毕业题](proj4-mini-code-agent/docs/07-cli-and-capstone.md#capstone)。
 
 ### 从头写前三个模型
 
@@ -417,7 +417,7 @@ FushiProj2027/
 │   ├── data/                       # SFT 样本、快速检查题与正式题
 │   ├── tests/                      # 题库、工具协议和执行判分测试
 │   └── results/lora_sft_v1/        # 训练日志与四份逐题报告
-└── proj4-mini-code- agent/         # [Day 29–37] 简历 3 号项目：Mini Pi Py 编程助手
+└── proj4-mini-code-agent/          # [Day 29–37] 简历 3 号项目：Mini Pi Py 编程助手
     ├── .vscode/launch.json          # 读取 README、修复练习、全部测试
     ├── docs/                       # 7 课必修与 2 课拓展
     ├── mini_pi/                    # 模型接口、工具、对话循环和会话管理
