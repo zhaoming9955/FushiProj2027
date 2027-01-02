@@ -7,7 +7,7 @@
       "request": "launch",
       "module": "mini_pi.cli",
       "args": ["--demo", "--no-session", "--debug-messages", "帮我看看 README.md"],
-      "cwd": "${workspaceFolder}/proj4-mini-code- agent",
+      "cwd": "${workspaceFolder}/proj4-mini-code-agent",
       "console": "integratedTerminal",
       "subProcess": false
     },
@@ -17,7 +17,7 @@
       "request": "launch",
       "module": "unittest",
       "args": ["discover", "-s", "tests", "-p", "test_e2e.py", "-v"],
-      "cwd": "${workspaceFolder}/proj4-mini-code- agent",
+      "cwd": "${workspaceFolder}/proj4-mini-code-agent",
       "console": "integratedTerminal",
       "subProcess": false
     },
@@ -27,7 +27,7 @@
       "request": "launch",
       "module": "unittest",
       "args": ["discover", "-s", "tests", "-v"],
-      "cwd": "${workspaceFolder}/proj4-mini-code- agent",
+      "cwd": "${workspaceFolder}/proj4-mini-code-agent",
       "console": "integratedTerminal",
       "subProcess": false
     }

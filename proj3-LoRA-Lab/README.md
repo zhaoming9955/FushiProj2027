@@ -62,7 +62,7 @@ Proj 2 的监督微调更新全部参数。这里冻结原权重，给投影层�
   <img width="100%" src="../assets/progression/16-rank-one.svg" alt="把输入限制在第三维为零的平面。秩一旁路把网格投影成一条直线，方向由 B 决定。">
 </picture>
 
-[跟着矩阵乘法算出直线方向](docs/01_theory.md#lora-geometry) · [下一段 · 把执行结果写回会话](../proj4-mini-code-%20agent/README.md#calculation)
+[跟着矩阵乘法算出直线方向](docs/01_theory.md#lora-geometry) · [下一段 · 把执行结果写回会话](../proj4-mini-code-agent/README.md#calculation)
 
 ## 教学文档
 
@@ -89,4 +89,4 @@ Proj 2 的监督微调更新全部参数。这里冻结原权重，给投影层�
 | 评测微调模型 | 将 `MODEL_DIR` 改为 `ROOT / "outputs" / "lora_qwen3_1_7b"`，给 `OUT_FILE` 换一个新文件名 | 保持相同题集和生成设置，对照两份报告。正式评测时两组都改用 `SUITE = "full"`，分别保存 |
 | 调试单题 | [infer.py](infer.py) 顶部可以改模型路径和问题 | 查看原始回复、生成长度和截断标志。此脚本不执行命令 |
 
-**下一步 · [Proj 4 编程助手](../proj4-mini-code-%20agent/)**　这里每道题只有一次调用机会。在下一个项目里，测试失败会成为下一轮对话的输入，助手可以读报错、改代码、再跑测试。
+**下一步 · [Proj 4 编程助手](../proj4-mini-code-agent/)**　这里每道题只有一次调用机会。在下一个项目里，测试失败会成为下一轮对话的输入，助手可以读报错、改代码、再跑测试。

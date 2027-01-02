@@ -35,7 +35,7 @@ Proj 3 里，模型写出一条 Bash 命令，评测程序用两份文件验证�
 ## 第一次离线运行
 
 1. 在 VS Code 中打开整个课程仓库，确认已安装 Microsoft 的 **Python** 扩展。
-2. 展开 `proj4-mini-code- agent`，打开 [main.py](main.py)。点击底部的 Python 版本，选择[仓库根目录的共享环境](../README.md#五个项目共用一个环境)。只做本项目的离线演示时，也可以直接选择已有的 Python 3.10 或更高版本。
+2. 展开 `proj4-mini-code-agent`，打开 [main.py](main.py)。点击底部的 Python 版本，选择[仓库根目录的共享环境](../README.md#五个项目共用一个环境)。只做本项目的离线演示时，也可以直接选择已有的 Python 3.10 或更高版本。
 3. 点击编辑器右上角的「运行 Python 文件」，在下方终端对照两轮消息。
 
 [第 00 到 09 课的示例](docs/README.md#逐课离线演示)也用同一个按钮运行。打开 `examples/` 中对应编号的文件即可，各课互相独立。`mini_pi/` 里的文件供程序导入，直接运行 `cli.py` 或 `agent.py` 会丢失[包名信息](docs/00-python-basics.md#包和入口文件)。
