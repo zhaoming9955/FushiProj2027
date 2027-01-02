@@ -47,38 +47,21 @@ Proj 0 把整个题干归到一科。这里把每一对相邻字符都当成一�
 
 安装依赖后可直接体验仓库附带的 `reference/mlp/model.pt`。运行 `python -m src.mlp_lm` 后，页面优先读取你训练的 `runs/mlp/model.pt`。
 
-在本项目目录激活虚拟环境，运行 `python demo.py`，浏览器会自动打开本机页面。输入英文开头，调整温度、续写长度和随机种子，点「续写剧本」。保留种子、改变温度，观察拼写与对白格式的变化。
+选好[仓库共享环境](../README.md#五个项目共用一个环境)，打开 [demo.py](demo.py)，点击「运行 Python 文件」，浏览器会自动打开本机页面。输入英文开头，调整温度、续写长度和随机种子，点「续写剧本」。保留种子、改变温度，观察拼写与对白格式的变化。
 
 ![项目交互演示截图](demo.png)
 
 页面共用仓库根目录的 [demo_ui](../demo_ui/)，请保留该目录。运行时保持终端开启，按 Ctrl+C 停止。若新增权重，重启演示即可。端口占用时可用 `python demo.py --port 0` 自动选择空闲端口。
 
-## 第一次运行（统一使用本地 `.venv`）
+## 环境准备与运行
 
-1. 从 [Python 官网](https://www.python.org/downloads/windows/) 安装 64 位 Python 3.12 或 3.13。在项目根目录 `proj1-char-lm/` 打开终端，创建并激活本项目的 `.venv` 虚拟环境：
+按[仓库共享环境](../README.md#五个项目共用一个环境)选中根目录的 `.venv`。需要运行下面的命令时，在 VS Code 左侧右键 `proj1-char-lm`，选择「在集成终端中打开」。
 
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   python -m pip install -r requirements.txt
-   python -c "import torch, matplotlib; print(torch.__version__, matplotlib.__version__)"
-   ```
+随项目附带的参考模型可以直接续写剧本。下例用 `ROMEO:` 开头。
 
-   **macOS / Linux：**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   python -m pip install -r requirements.txt
-   python -c "import torch, matplotlib; print(torch.__version__, matplotlib.__version__)"
-   ```
-
-   > 若 PowerShell 执行 `.\.venv\Scripts\Activate.ps1` 提示“禁止运行脚本”，可运行一次 `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`；也可以不激活环境，直接把下文所有 `python` 替换为 `.\.venv\Scripts\python.exe`。
-
-2. 用随项目附带的参考模型续写一段剧本对白。`--prefix` 指定开头，命令行会以 `"ROMEO:"` 开头续写：
-
-   ```powershell
-   python -m src.app --prefix "ROMEO:"
-   ```
+```powershell
+python -m src.app --prefix "ROMEO:"
+```
 
 训练默认用 CPU（十余秒即可完成 3,600 步）。如已安装 CUDA 版 PyTorch，也可给 MLP 加 `--device cuda`。
 
@@ -213,7 +196,7 @@ What me to mastit bistest why bearch londespee a lomberised.
 | 第一批窗口都在重复 BOS | 只有每段的第一道题应该是全 BOS。观察第二道题，最右边应当是该段的第一个字符。检查 `context = context[1:] + [next_id]` 是否在循环里。 |
 | 交叉熵提示类型或形状不对 | `logits` 应是 `(B, V)` 浮点张量，`Y` 是 `(B,)` 的 `torch.long` 字符编号。 |
 | 单条续写触发 BatchNorm 报错 | 先执行 `model.eval()`。有 BatchNorm 的训练批大小至少为 2。 |
-| Anaconda 导入 PyTorch 出现 `OMP: Error #15` | 用上面的独立 `.venv`。若本机复用 Anaconda + MKL 环境，在 PowerShell 当前会话设置 `$env:MKL_THREADING_LAYER = 'SEQUENTIAL'`。 |
+| Anaconda 导入 PyTorch 出现 `OMP: Error #15` | 选择仓库根目录的 `.venv`。若本机复用 Anaconda + MKL 环境，在 PowerShell 当前会话设置 `$env:MKL_THREADING_LAYER = 'SEQUENTIAL'`。 |
 | One-hot 与 Embedding | One-hot 是只有一个位置为 1 的指示向量，乘权重矩阵等价于取出权重的一行。Embedding 直接索引该行，向量维度可以远小于词表。 |
 | 交叉熵与极大似然 | 序列的条件概率相乘，取对数后各步概率的对数相加。在真实字符上最小化平均负对数概率，等价于最大化训练序列似然。 |
 | MLP 的窗口长度与参数量 | 首层权重形状是 `(H, T × D)`，窗口从 16 扩到 32 增加 65,536 个位置专属权重，且缺乏位置共享（实测 Val Loss 反而从 1.9213 退化到 1.9939）。Attention 让不同位置共享变换并可直接交互。 |

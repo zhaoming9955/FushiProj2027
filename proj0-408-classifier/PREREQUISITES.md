@@ -3,7 +3,7 @@
 这份讲义面向刚学完 Python 基础（变量、循环、字典、函数、类与文件读写）、第一次做深度学习项目的同学。Proj 0 的任务是给一条 408 题干判断所属科目：依次把文字换成整数、把整数送进模型，再用模型输出的四个得分确定科目。
 
 **动手前的最低要求**：
-1. 能在项目根目录激活虚拟环境并运行 Python；
+1. 能选用仓库共享环境并运行 Python；
 2. 能用 `for` 循环和字典把几个字符转换成整数 ID。
 
 做到这两件事就可以开始写 `vocab.py`。读 CSV、看张量形状、做反向传播和加载模型，都在写到对应文件时边做边学。
@@ -47,18 +47,11 @@
 
 ## 二、开工前确认终端与虚拟环境
 
-先分清两件事：**当前工作目录**（决定去哪里找 `data/train.csv`）和**当前 Python 环境**（决定能导入哪些库）。
+**工作目录**决定程序从哪里读取 `data/train.csv`，**Python 环境**决定程序能导入哪些库。
 
-在项目根目录 `proj0-408-classifier/` 打开 VS Code 终端，激活本项目的 `.venv` 虚拟环境并执行：
+按[共享环境说明](../README.md#五个项目共用一个环境)完成安装。在 VS Code 左侧右键 `proj0-408-classifier`，选择「在集成终端中打开」，运行 `uv run --locked python -m src.vocab`。
 
-```powershell
-.\.venv\Scripts\Activate.ps1      # macOS/Linux: source .venv/bin/activate
-Get-Location                      # macOS/Linux: pwd
-python --version
-python -m src.vocab
-```
-
-`-m src.vocab` 表示把项目根目录加入模块搜索路径，并运行 `src` 包下的 `vocab.py`。如果尚未创建 `.venv` 或安装依赖，先查看 [README.md](README.md#环境准备与运行统一使用本地-venv)。Git 起步阶段先掌握 `git status --short`，并读懂 [.gitignore](.gitignore) 对题库和权重的忽略规则。
+这里的 `-m src.vocab` 会从当前目录找到 `src` 包并运行其中的 `vocab.py`。提交练习时，用 `git status --short` 检查文件列表，对照[仓库忽略规则](../.gitignore)确认题库和权重留在本机。
 
 ---
 
@@ -198,4 +191,4 @@ print(logits.shape, loss.item())
 - [ ] 能独立写出循环把「进程龘」编码为 `[2, 3, 1, 0, 0]`，并说明 `1` 和 `0` 的区别。
 - [ ] 能说出训练集、验证集、测试集各自的作用。
 
-全部打勾后，请按 [DEVELOPMENT.md](DEVELOPMENT.md#实际开发顺序) 的顺序逐文件推进。
+全部打勾后，请按 [DEVELOPMENT.md](DEVELOPMENT.md#实际开发顺序day-89共-10-小时) 的顺序逐文件推进。

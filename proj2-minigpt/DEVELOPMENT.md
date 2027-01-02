@@ -13,8 +13,6 @@ proj2-minigpt/
 ├── README.md                  # 总览：定位、.venv 环境、真实双架构与 KV Cache 实验结果、深度观察点、排错
 ├── PREREQUISITES.md           # 开工前必读：Attention 与 √d_k 方差推导、张量形状表、新解锁语法、云端运维
 ├── DEVELOPMENT.md             # 本文档：文件地图、Day 11–19 排期、接口契约与复盘自测题
-├── requirements.txt           # 依赖清单（放宽次版本区间，减少学生装包失败）
-├── .gitignore                 # 忽略原始语料、.bin/.json 数据、模型权重及训练断点
 ├── docs/                      # 逐文件精读讲义（按开发顺序与 src/ 一一对应）
 │   ├── 01_config.md
 │   ├── 02_prepare_data.md
@@ -63,13 +61,13 @@ proj2-minigpt/
 
 ## 实际开发顺序（Day 11–19，共 34 小时）
 
-所有命令均在项目根目录 `proj2-minigpt/` 下激活本地 `.venv` 环境后执行。
+选用[仓库共享环境](../README.md#五个项目共用一个环境)，在 `proj2-minigpt/` 目录中执行。
 
 建议前 6 天用 24 小时完成预训练与推理，最后 3 天用 10 小时完成微调和回测。下面是参考版命令。
 
 | 阶段 | 文件 | 写之前先确认它负责什么 | 写完怎么验收 |
 | --- | --- | --- | --- |
-| Step 0 · Day 11 上午 | `requirements.txt`、`.gitignore`、`src/__init__.py` | 装齐依赖、确认 `nvidia-smi` 与 `tiktoken`、配置大文件与权重忽略规则。 | `git check-ignore data/train.bin checkpoints/gpt2/best_model.pth`。 |
+| Step 0 · Day 11 上午 | [仓库依赖](../pyproject.toml)、[仓库忽略规则](../.gitignore)、`src/__init__.py` | 装齐依赖、确认 `nvidia-smi` 与 `tiktoken`、配置大文件与权重忽略规则。 | `git check-ignore data/train.bin checkpoints/gpt2/best_model.pth`。 |
 | Step 1 · Day 11 下午 | [src/config.py](src/config.py) | `@dataclass` 封装超参，拦截 `n_embd % n_head != 0`，核对 $12 L d^2 + V d$ 参数量。 | `python -m src.config`：输出 `gpt2` 17.65M / `modern` 17.59M，非法配置报错。 |
 | Step 2 · Day 12 上午 | [src/prepare_data.py](src/prepare_data.py) | 清洗残句、文档级去重、按 90/5/5 划分并用 `tiktoken("gpt2")` 存为 `uint16` `.bin`。 | `python -m src.prepare_data`：过滤残句并通过离线自测，生成三份 `.bin`。 |
 | Step 3 · Day 12 下午 | [src/dataset.py](src/dataset.py) | 用 `np.memmap` 零拷贝映射 `.bin`，切出错位 1 步的 `(x, y)` 训练批与确定性评估批。 | `python -m src.dataset`：验证 `(B, T)` 为 `int64` 且 `x[:, 1:] == y[:, :-1]`。 |

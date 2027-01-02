@@ -47,7 +47,7 @@ Proj 1 的 Bigram 用相邻字符统计下一个字符的概率。这里每一�
 
 按下文准备数据，训练至少一种架构。页面读取 `checkpoints/modern/best_model.pth` 或 `checkpoints/gpt2/best_model.pth`。首次使用 GPT-2 分词器时可能需要联网。
 
-在本项目目录激活虚拟环境，运行 `python demo.py`，浏览器会自动打开本机页面。输入英文故事开头，切换 Greedy、Top-K、Top-P 或高温采样。选 Greedy 并固定长度，分别开关 KV Cache，观察输出和本机耗时。
+选好[仓库共享环境](../README.md#五个项目共用一个环境)，打开 [demo.py](demo.py)，点击「运行 Python 文件」，浏览器会自动打开本机页面。输入英文故事开头，切换 Greedy、Top-K、Top-P 或高温采样。选 Greedy 并固定长度，分别开关 KV Cache，观察输出和本机耗时。
 
 完成[全参数 SFT 阅读问答实验](#全参数-sft-阅读问答实验)后，切换到「阅读问答」可选题或改写故事和问题。「微调前后对比」按文件指纹找回本轮基座，同题实时推理。示例会对照参考答案，自定义题由你判断。试试「地点」和「地点改写」，并解释为什么第二次回答错了。
 
@@ -64,29 +64,10 @@ Proj 1 的 Bigram 用相邻字符统计下一个字符的概率。这里每一�
 
 页面共用仓库根目录的 [demo_ui](../demo_ui/)，请保留该目录。运行时保持终端开启，按 Ctrl+C 停止。若新增权重，重启演示即可。端口占用时可用 `python demo.py --port 0` 自动选择空闲端口。
 
-## 环境准备与运行（统一使用本地 `.venv`）
+## 环境准备与运行
 
-在 `proj2-minigpt/` 根目录打开终端（Windows PowerShell 或云端魔搭 PAI-DSW / AutoDL Linux 均可），在项目目录下创建并激活专属 `.venv` 虚拟环境（支持 Python 3.9–3.12）：
+按[仓库共享环境](../README.md#五个项目共用一个环境)选中根目录的 `.venv`。需要运行下面的命令时，在 VS Code 左侧右键 `proj2-minigpt`，选择「在集成终端中打开」。
 
-**Windows PowerShell：**
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-# 若需使用本机 NVIDIA GPU（如 RTX 50 系列需 CUDA 12.8），按 PyTorch 官网补装 CUDA 版 torch：
-# python -m pip install --upgrade torch --index-url https://download.pytorch.org/whl/cu128
-nvidia-smi
-```
-
-**Linux / macOS（含云端 PAI-DSW / AutoDL）：**
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-nvidia-smi
-```
-
-> **Windows 终端提示**：若 `.\.venv\Scripts\Activate.ps1` 提示“禁止运行脚本”，执行一次 `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`；也可以不激活环境，直接用 `.\.venv\Scripts\python.exe` 运行下文命令。
 > **云端 Linux 运维提示**：在魔搭 PAI-DSW / AutoDL 上启动训练前，建议先执行 `tmux new -s train` 开启后台会话，防止本地断网中断训练；断线重连后用 `tmux attach -t train` 回到训练终端。
 
 在项目根目录统一使用 `python -m src.<模块名>` 运行各阶段任务：

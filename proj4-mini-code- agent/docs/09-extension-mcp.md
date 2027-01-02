@@ -1,5 +1,7 @@
 # 第 09 课（拓展 B）：MCP 最小客户端
 
+**离线演示**　打开 [09_mcp.py](../examples/09_mcp.py)，点击「运行 Python 文件」。本机启动一个教学用工具服务。观察客户端发现 `mcp_add_numbers`，再通过它算出 17 + 25 = 42。
+
 MCP（Model Context Protocol）用于把“外部工具进程”与“Agent 主程序”解耦。最常见的本地传输方式是通过标准输入输出（`stdio`）收发每行一条 JSON-RPC 2.0 消息，整个流程只有 4 步：
 1. `initialize`（握手）
 2. `notifications/initialized`（确认就绪）

@@ -4,7 +4,7 @@
 
 **动手前的最低要求**：
 1. 已掌握 Proj 0–1 的核心流程：Embedding 查表、自回归滑窗下一词预测、交叉熵损失与 `torch.multinomial` 采样；
-2. 能在本地或云端 GPU 终端（魔搭 PAI-DSW / AutoDL）激活本项目 `.venv` 环境并执行 `python -m src.<模块名>`；
+2. 能在本地或云端 GPU 终端（魔搭 PAI-DSW / AutoDL）使用[仓库共享环境](../README.md#五个项目共用一个环境)并执行 `python -m src.<模块名>`；
 3. 愿意先在纸上推演张量形状，再逐行手敲核心 Attention 代码（不依赖 AI 整段复制）。
 
 本阶段新引入的 Python 语法（`tuple` 解包、`@dataclass`、`transpose`/`contiguous`、`np.memmap`、Type Hints、`unittest`）都会在下文和对应精读讲义中边做边讲。
@@ -118,7 +118,7 @@ print("合并后形状:", merged.shape, "与原张量完全相等:", torch.equal
 
 ## 五、开工前自测清单
 
-- [ ] 能在项目根目录激活 `.venv` 环境，运行 `python -m src.config` 且成功打印 `17.65M` 参数量。
+- [ ] 能在 `proj2-minigpt/` 目录使用仓库根目录的 `.venv`，运行 `python -m src.config` 且成功打印 `17.65M` 参数量。
 - [ ] 能向同伴口述说明：为何点积要除以 $\sqrt{d_k}$，以及 `head_dim = 64` 时缩放系数是多少。
 - [ ] 能说出 `x` 和 `y` 在自回归语言模型中的错位关系（`y` 是 `x` 向右平移 1 位）。
 - [ ] 理解为什么 `transpose` 之后需要调用 `.contiguous()` 再执行 `.view()`。

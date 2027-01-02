@@ -13,8 +13,6 @@ proj0-408-classifier/
 ├── README.md                  # 项目总览、环境配置、实验结果与课堂观察点
 ├── PREREQUISITES.md           # 开工前必读知识与热身练习
 ├── DEVELOPMENT.md             # 本文档：文件地图与 Day 8–9 开发顺序
-├── requirements.txt           # 依赖清单（放宽次版本，减少学生装包冲突）
-├── .gitignore                 # 忽略本地题库、模型权重、词表和缓存
 ├── docs/                      # 逐文件精读讲义（按开发顺序编号）
 │   ├── 01_vocab.md
 │   ├── 02_prepare_data.md
@@ -48,11 +46,11 @@ proj0-408-classifier/
 
 ## 实际开发顺序（Day 8–9，共 10 小时）
 
-所有命令均在项目根目录 `proj0-408-classifier/` 下激活虚拟环境后运行。
+选用[仓库共享环境](../README.md#五个项目共用一个环境)，在 `proj0-408-classifier/` 目录中运行。
 
 | 顺序 | 文件 | 写之前先确认它负责什么 | 写完怎么检查 |
 | --- | --- | --- | --- |
-| Step 0 · Day 8 上午 | `requirements.txt`、`.gitignore`、`src/__init__.py` | 安装依赖、声明包、配置题库和权重的 Git 忽略规则。 | 导入 `torch`、`pandas`、`matplotlib`；运行 `git check-ignore data/train.csv checkpoints/best_model.pth`。 |
+| Step 0 · Day 8 上午 | [仓库依赖](../pyproject.toml)、[仓库忽略规则](../.gitignore)、`src/__init__.py` | 安装依赖、声明包、配置题库和权重的 Git 忽略规则。 | 导入 `torch`、`pandas`、`matplotlib`；运行 `git check-ignore data/train.csv checkpoints/best_model.pth`。 |
 | Step 1 · Day 8 上午 | [src/vocab.py](src/vocab.py) | 按训练文本字符频次分配 ID，提供 `encode`/`decode` 和 JSON 读写。 | `python -m src.vocab`：已知字保留，未知字「和UDX」均映射为 `1`，解码得四个 `<UNK>`。 |
 | 数据制备 · Step 2 前 | [src/prepare_data.py](src/prepare_data.py) | 清洗 SQLite 题库、去重、按科划分并扩增训练集。课堂可直接发三份 CSV。 | `python -m src.prepare_data --output-dir data_check` 核对列名与四科分布。 |
 | Step 2 · Day 8 上午 | [src/dataset.py](src/dataset.py) | 读取校验 CSV，单条题干截断或补零到 `64`，返回 `(x, y)`。 | `python -m src.dataset`：首批文本 `(32, 64)`、标签 `(32,)`，均为 `torch.int64`。 |
@@ -60,7 +58,7 @@ proj0-408-classifier/
 | Step 4 · Day 8 下午 | [src/train.py](src/train.py)（Mean 基线） | 跑通训练五步曲，逐轮评估验证集，保存最佳权重和学习曲线。 | `python -m src.train --mode mean`：确认损失下降且 `checkpoints/mean/` 产物齐全。 |
 | Step 3–4 · Day 9 上午 | [src/model.py](src/model.py)（Flatten 分支）+ 过拟合对照 | 按位展平接两层 MLP；先跑无正则化制造明显过拟合，再开 Dropout + weight decay 抑制。 | 参考版依次跑 `--dropout 0 --weight-decay 0 --output-dir checkpoints/flatten_no_reg` 与默认 `python -m src.train`，对比曲线。 |
 | Step 5 · Day 9 下午 | [src/predict.py](src/predict.py) | 恢复模型与词表，复用编码规则，输出四科概率并对比语序差异。 | `python -m src.predict` 输入四科概念测试；再跑 `python -m src.predict --demo-order`。 |
-| 结项 · Day 9 下午 | [README.md](README.md) & Git 提交 | 记录实验表格、曲线、3 条误判分析，核对 `.gitignore` 后提交代码。 | 用 `metrics.json` 与 `bad_cases.json` 核对数据，用 `git status` 检查提交范围。 |
+| 结项 · Day 9 下午 | [README.md](README.md) & Git 提交 | 记录实验表格、曲线、3 条误判分析，核对 [仓库忽略规则](../.gitignore) 后提交代码。 | 用 `metrics.json` 与 `bad_cases.json` 核对数据，用 `git status` 检查提交范围。 |
 
 > **Git 教学节奏**：本仓库历史提交已按「词表与数据集 -> Mean 基线 -> Flatten 实验 -> 交互预测与 README」划分为 4 个里程碑，课堂可带学生按同样节奏提交。
 

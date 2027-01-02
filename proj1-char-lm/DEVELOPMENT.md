@@ -9,8 +9,6 @@
 ```text
 proj1-char-lm/
 ├── DEVELOPMENT.md             # 开工前的文件地图与 Day 10–14 开发顺序
-├── requirements.txt           # 环境依赖
-├── .gitignore                 # 忽略本地环境、缓存和临时训练输出
 ├── data/
 │   ├── corpus.txt             # TinyShakespeare 纯 ASCII 英文剧本，段间空一行
 │   └── LICENSE                # 上游语料授权声明（MIT / Public Domain）
@@ -40,8 +38,8 @@ proj1-char-lm/
 | 顺序 | 文件 | 写之前先确认它负责什么 | 写完怎么检查 |
 | --- | --- | --- | --- |
 | 1 | `DEVELOPMENT.md` | 在实现前确定目录、接口、顺序和验收方式。 | 从头读一遍，确定后面的文件只依赖已定义的接口。 |
-| 2 | `requirements.txt` | 列出运行所需的 PyTorch、Matplotlib 版本。 | 安装到隔离环境并导入两个库。 |
-| 3 | `.gitignore` | 避免把本地环境、缓存和学生反复训练的结果夹进作业。 | 检查模式匹配对应目录。 |
+| 2 | [仓库依赖](../pyproject.toml) | 列出运行所需的 PyTorch、Matplotlib 版本。 | 在[仓库共享环境](../README.md#五个项目共用一个环境)中导入两个库。 |
+| 3 | [仓库忽略规则](../.gitignore) | 避免把本地环境、缓存和学生反复训练的结果夹进作业。 | 检查模式匹配对应目录。 |
 | 4 | `data/corpus.txt` | 提供纯 ASCII 的 TinyShakespeare 剧本对白，空行分段、段内保留换行。 | 检查纯 ASCII 字符集、对白段数与换行边界。 |
 | 5 | `data/LICENSE` | 随语料附上上游授权声明。 | 与 `karpathy/char-rnn` 核对来源。 |
 | 6 | `tests/test_project.py`（[精读](docs/06_tests.md)） | 用纯 ASCII 短句钉住滑窗、计数、等价性、初始化和权重往返加载。 | 对每一项先观察缺实现时的失败，再看新增文件让它通过。 |

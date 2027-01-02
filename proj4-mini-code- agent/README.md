@@ -4,7 +4,7 @@
 
 [课程首页](../README.md) · [上一个项目 · Qwen3 工具调用](../proj3-LoRA-Lab/README.md) · [第一次离线运行](#第一次离线运行) · [毕业练习](#复现六次工具调用) · [逐课讲义](docs/README.md)
 
-这是第 3 个简历项目，安排在 Day 29–37，共 34 小时。用 **Python 3.10 及以上版本**，只依赖标准库。下面两项离线练习都不需要显卡、模型权重或 API 密钥。
+这是第 3 个简历项目，安排在 Day 29–37，共 34 小时。用 **Python 3.10 及以上版本**，只依赖标准库。[逐课演示](docs/README.md#逐课离线演示)都可以离线运行，无需显卡、模型权重或 API 密钥。
 
 ## 从一次工具调用到多轮协作
 
@@ -34,11 +34,11 @@ Proj 3 里，模型写出一条 Bash 命令，评测程序用两份文件验证�
 
 ## 第一次离线运行
 
-1. 在 VS Code 中选择「文件 → 打开文件夹」，单独打开 `proj4-mini-code- agent`。左侧应该直接列出 `mini_pi`、`tests` 和 `exercises`。
-2. 在「扩展」里确认已安装 Microsoft 的 **Python** 和 **Python Debugger**。打开 `mini_pi/agent.py`，点击底部状态栏的 Python 版本，选用 Python 3.10 或更高版本。
-3. 点击左侧「运行和调试」，在顶部下拉框选择 **读取 README**，点击绿色三角。下方的「终端」会显示两轮消息。打开文件夹不会自动运行练习，三项配置都由你手动启动。
+1. 在 VS Code 中打开整个课程仓库，确认已安装 Microsoft 的 **Python** 扩展。
+2. 展开 `proj4-mini-code- agent`，打开 [main.py](main.py)。点击底部的 Python 版本，选择[仓库根目录的共享环境](../README.md#五个项目共用一个环境)。只做本项目的离线演示时，也可以直接选择已有的 Python 3.10 或更高版本。
+3. 点击编辑器右上角的「运行 Python 文件」，在下方终端对照两轮消息。
 
-如果下拉框里没有这三项，检查左侧能否直接展开 [`.vscode/launch.json`](.vscode/launch.json)。打开整个课程仓库或单个 Python 文件时，VS Code 不会加载这个子目录的运行配置。
+[第 00 到 09 课的示例](docs/README.md#逐课离线演示)也用同一个按钮运行。打开 `examples/` 中对应编号的文件即可，各课互相独立。`mini_pi/` 里的文件供程序导入，直接运行 `cli.py` 或 `agent.py` 会丢失[包名信息](docs/00-python-basics.md#包和入口文件)。
 
 | 发送给模型之前 | 消息 | 观察重点 |
 | --- | --- | --- |
@@ -51,14 +51,14 @@ Proj 3 里，模型写出一条 Bash 命令，评测程序用两份文件验证�
 
 > 把标题里的连续空格合成一个连字符。旧版生成的网址仍要保留下划线。
 
-两个函数分别服务于新旧网址。在 `Hello` 和 `World` 之间，新版 `slugify` 的测试放了**三个空格**，旧版 `legacy_slug` 的测试放了**一个空格**。在「运行和调试」里改选 **修复练习**，点击绿色三角。
+两个函数分别服务于新旧网址。在 `Hello` 和 `World` 之间，新版 `slugify` 的测试放了**三个空格**，旧版 `legacy_slug` 的测试放了**一个空格**。打开 [07_capstone.py](examples/07_capstone.py)，点击「运行 Python 文件」。
 
 <picture>
   <source media="(max-width: 720px)" srcset="../assets/progression/10-result-4-mobile.svg">
   <img width="100%" src="../assets/progression/10-result-4.svg" alt="新入口 slugify 的输出从 hello---world 修复为 hello-world，旧入口 legacy_slug 仍然输出 hello_world。">
 </picture>
 
-**终端会显示 `Ran 1 test` 和 `OK`。** 这一项测试把整个修复过程包在里面。[脚本模型](tests/test_e2e.py)固定了调用顺序、修改内容和摘要，程序在临时目录中实际读写文件、运行测试。临时目录用完即清理，[起始练习](exercises/slugify/)会保持原样。
+**第 4 步出现 `FAILED` 是预期结果。** 继续看第 6 步，终端应显示 `Ran 2 tests` 和 `OK`。示例按预设顺序提出请求，程序在[起始练习](exercises/slugify/)的临时副本里实际读写文件、运行测试。退出时临时副本自动清理。
 
 | 调用 | 工具 | 可核对的结果 |
 | --- | --- | --- |
@@ -68,7 +68,11 @@ Proj 3 里，模型写出一条 Bash 命令，评测程序用两份文件验证�
 | 5 | `edit` | 在 `slugify` 中把一段连续空白替换为一个连字符 |
 | 6 | `shell` | 同时跑新旧两项测试，退出码为 `0`，两项都通过 |
 
-**在编辑器里看到那次失败。** 打开 [tests/test_e2e.py](tests/test_e2e.py)，用「编辑 → 查找」定位 `if step == 4:` 和 `if step == 6:` 下方的两行 `assert last["content"]`，点击两条断言行号左边的空白处，出现红点就设好了断点。再次启动 **修复练习**，程序暂停时在左侧「变量」里展开 `last`，查看 `content`。点击「继续」，比较两次的退出码。再点一次「继续」让测试跑完。点红点可移除断点。
+### 用断点观察会话和测试
+
+想查看循环内部的变量，可以运行[端到端测试](tests/test_e2e.py)。在 VS Code 中打开整个课程仓库，安装 Microsoft 的 **Python Debugger** 扩展。点击左侧「运行和调试」，从[三项配置](../.vscode/launch.json)中选择 **修复练习**，点击绿色三角。它把六次调用和会话压缩合在一项测试里，因此外层结果是 `Ran 1 test` 和 `OK`。其余两项是 **读取 README** 和 **全部测试**。
+
+**查看两次测试的输出。** 打开 [tests/test_e2e.py](tests/test_e2e.py)，用「编辑 → 查找」定位 `if step == 4:` 和 `if step == 6:` 下方的两行 `assert last["content"]`，点击两条断言行号左边的空白处，出现红点就设好了断点。再次启动 **修复练习**，程序暂停时在左侧「变量」里展开 `last`，查看 `content`。点击「继续」，比较两次的退出码。再点一次「继续」让测试跑完。点红点可移除断点。
 
 测试也会压缩历史消息。查找 `saw_summary`，能看到脚本怎样确认摘要里仍有“保留旧入口”的要求。这里的摘要由脚本提供，换用真实模型时还需要核对它写出的内容。
 
@@ -86,7 +90,7 @@ Proj 3 里，模型写出一条 Bash 命令，评测程序用两份文件验证�
 
 刚开始学 Python，遇到类型标注、回调或文件操作时，可以翻[第 00 课](docs/00-python-basics.md)。在「运行和调试」里选择 **全部测试**，成品项目应通过 18 项测试，包含上面的修复练习。要单独运行某一课的测试，可用[测试视图](docs/README.md#在编辑器里运行测试)。
 
-修复、Shell 和 MCP 测试还会启动名为 `python` 的子进程。如果它提示找不到命令，请检查 Python 安装程序中的“加入 PATH”选项，重新打开 VS Code 后再试。选择解释器只决定调试器使用哪个 Python。
+测试套件中的修复、Shell 和 MCP 测试还会启动名为 `python` 的子进程。如果它提示找不到命令，请检查 Python 安装程序中的“加入 PATH”选项，重新打开 VS Code 后再试。逐课演示直接使用编辑器选中的 Python。
 
 <details>
 <summary>不用 VS Code 时，在终端运行同样的三项练习</summary>
@@ -94,7 +98,7 @@ Proj 3 里，模型写出一条 Bash 命令，评测程序用两份文件验证�
 在文件管理器中打开项目文件夹，右键空白处选择「在终端中打开」。下面三行依次对应读取 README、修复练习和全部测试，可按需运行其中一行。
 
 ```powershell
-python -m mini_pi.cli --demo --no-session --debug-messages "帮我看看 README.md"
+python main.py
 python -m unittest discover -s tests -p "test_e2e.py" -v
 python -m unittest discover -s tests -v
 ```

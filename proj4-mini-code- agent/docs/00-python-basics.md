@@ -1,10 +1,20 @@
 # 第 00 课：本课程用到的 Python 语法与标准库速查
 
+**离线演示**　打开 [00_imports.py](../examples/00_imports.py)，点击「运行 Python 文件」。对照工作目录、模块名和包名。无论从哪个目录启动，程序导入的模块都是 `mini_pi.cli`。
+
 本课是按需查阅的手册。写到后面某一课遇到不熟悉的 Python 写法时，回来查对应小节即可。
 
 本项目只使用 **Python 3.10+ 内置标准库**，不需要 `pip install` 任何第三方包。
 
 ---
+
+## 包和入口文件
+
+打开项目根目录的 [main.py](../main.py)，可以看到 `from mini_pi.cli import main`。Python 会从入口文件所在的目录找到 `mini_pi/`，把里面的 `cli.py` 作为 `mini_pi.cli` 导入。这时 `from .agent import run_agent` 里的点就代表当前包 `mini_pi`。
+
+直接点击 `mini_pi/cli.py` 的运行按钮，Python 会把它当成独立脚本，无法判断这个点指向哪个包。遇到 `attempted relative import with no known parent package`，改用 [main.py](../main.py) 或[本课示例](../examples/00_imports.py)即可。
+
+各课示例放在 `examples/` 里，和 `mini_pi/` 并排。[辅助文件](../examples/_project.py)根据自身位置找到项目目录，加入当前 Python 进程的模块搜索路径。这样从整个仓库打开示例也能找到包，无需修改系统设置。
 
 ## 1. 类型提示（Type Hints）
 

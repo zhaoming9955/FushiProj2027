@@ -1,5 +1,7 @@
 # 第 08 课（拓展 A）：Skills —— 按需加载领域规范
 
+**离线演示**　打开 [08_skills.py](../examples/08_skills.py)，点击「运行 Python 文件」。比较系统提示词里的技能目录和 `read` 读到的完整网址规范。
+
 当项目里积累了多份工作流规范（发版检查、提交信息格式、代码审查清单）时，如果把全文都塞进 System Prompt，每一轮都会浪费大量 Token。
 
 **Skill 的做法很简单**：程序读取 `skills/<技能名>/SKILL.md`，提取顶部的 `name` 和 `description`，把简短目录放进提示词。任务匹配时模型用 `read` 读取正文；只启用 Shell 时用 `shell` 读取。

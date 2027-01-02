@@ -6,7 +6,7 @@
 
 ## 1. 环境需求
 
-- Python：3.10 ~ 3.12
+- Python 3.12，使用仓库根目录的共享环境
 - 显卡（仅验证沙箱无需 GPU）：NVIDIA GPU，显存 ≥ 8 GB
   - RTX 4060 Laptop（8 GB，BF16）：500 题评测约 5 分 35 秒；`train_lora.py` 默认开启梯度检查点，峰值显存约 5 GB
   - RTX 3090（24 GB，BF16）：基座 500 题评测 2 分 36 秒，2 Epochs 微调 12 分 17 秒，微调后 500 题评测 1 分 02 秒
@@ -15,6 +15,8 @@
 ---
 
 ## 2. 安装依赖
+
+按[仓库首页](../../README.md#五个项目共用一个环境)安装 Python 依赖。下面的 Windows 和原生 Linux 步骤选一组即可。WSL 负责运行 Bash 题，训练用的 Python 环境在 Windows 一侧。
 
 ### 2.1 Windows 11 + WSL 2
 
@@ -42,7 +44,7 @@ bwrap --version
 exit
 ```
 
-回到 Windows PowerShell，确认 `nobody` 用户可读工作脚本（非默认发行版加 `-d $env:BASHLAB_DISTRO`）：
+回到 Windows PowerShell，在 `proj3-LoRA-Lab/` 目录确认 `nobody` 用户可读工作脚本（非默认发行版加 `-d $env:BASHLAB_DISTRO`）：
 
 ```powershell
 wsl -u nobody --exec id -u
@@ -51,27 +53,11 @@ wsl -u nobody --exec /bin/sh -c 'test -r bashlab/worker.py && echo OK'
 
 输出 `65534` 和 `OK` 即正常。
 
-3. 配置 Windows Python 虚拟环境：
-
-```powershell
-py -3.12 -m venv .venv
-$py = ".\.venv\Scripts\python.exe"
-
-# 安装匹配本机 CUDA 版本的 PyTorch（示例为 CUDA 12.8）
-& $py -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
-& $py -m pip install -r requirements.txt
-& $py -c "import torch; print(torch.__version__, 'cuda:', torch.cuda.is_available())"
-```
-
 ### 2.2 原生 Linux（Ubuntu 20.04+）
 
 ```bash
 sudo apt update
 sudo apt install -y bubblewrap libseccomp2 util-linux git coreutils grep sed findutils
-
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python -c "import torch; print(torch.__version__, 'cuda:', torch.cuda.is_available())"
 ```
 
 ### 2.3 放置基座模型
@@ -81,6 +67,8 @@ python3 -m venv .venv
 ---
 
 ## 3. 验收步骤
+
+在 VS Code 左侧右键 `proj3-LoRA-Lab`，选择「在集成终端中打开」。运行 `uv run --locked python -c "import torch; print(torch.__version__, torch.cuda.is_available())"`，输出中的 `True` 表示这个环境能使用 CUDA。
 
 1. 运行单元测试（Python 3.11+ 下 10 项全过）：
 

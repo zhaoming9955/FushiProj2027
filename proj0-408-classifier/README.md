@@ -39,33 +39,15 @@ Flatten 给**操作系统**的概率最高，达到 **60.13%**。看完整个测
 
 按下文准备 408 数据，运行 `python -m src.train` 或 `python -m src.train --mode mean`。页面读取 `checkpoints/` 或 `checkpoints/mean/` 中同一轮训练的 `best_model.pth` 与 `vocab.json`。
 
-在本项目目录激活虚拟环境，运行 `python demo.py`，浏览器会自动打开本机页面。选一道示例题或输入自己的题干，点「开始分类」查看四科概率。切换模型，比较它们对同一道题的判断。
+选好[仓库共享环境](../README.md#五个项目共用一个环境)，打开 [demo.py](demo.py)，点击「运行 Python 文件」，浏览器会自动打开本机页面。选一道示例题或输入自己的题干，点「开始分类」查看四科概率。切换模型，比较它们对同一道题的判断。
 
 ![项目交互演示截图](demo.png)
 
 页面共用仓库根目录的 [demo_ui](../demo_ui/)，请保留该目录。运行时保持终端开启，按 Ctrl+C 停止。若新增权重，重启演示即可。端口占用时可用 `python demo.py --port 0` 自动选择空闲端口。
 
-## 环境准备与运行（统一使用本地 `.venv`）
+## 环境准备与运行
 
-从 `proj0-408-classifier/` 根目录打开 VS Code 终端（Windows PowerShell / macOS / Linux 均可），在项目目录下创建并激活专属 `.venv` 虚拟环境（支持 Python 3.9–3.12）：
-
-**Windows PowerShell：**
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
-
-**macOS / Linux：**
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
-
-> **Windows PowerShell 常见排雷**：
-> - 如果执行 `.\.venv\Scripts\Activate.ps1` 提示“无法加载脚本 / 禁止运行脚本”，以管理员身份打开 PowerShell 运行一次 `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` 后重开终端即可；也可以不激活环境，直接用 `.\.venv\Scripts\python.exe` 替代下文命令中的 `python`。
-> - 若本机同时装有 Anaconda，建议不要在 `(base)` 状态下使用；先执行 `conda deactivate` 退出 base，再激活本项目 `.venv`，避免 `OMP: Error #15` 等 MKL 冲突。
+按[仓库共享环境](../README.md#五个项目共用一个环境)选中根目录的 `.venv`。需要运行下面的命令时，在 VS Code 左侧右键 `proj0-408-classifier`，选择「在集成终端中打开」。
 
 在项目根目录使用 `python -m src.模块名` 依次运行各步骤：
 
@@ -127,7 +109,7 @@ python -m src.prepare_data
 
 | 阶段 | 参考代码 | 逐文件精读讲义 | 观察重点 |
 | --- | --- | --- | --- |
-| Step 0 | `.gitignore`、`src/__init__.py` | [DEVELOPMENT.md](DEVELOPMENT.md) | 题库和权重留在本机，`src` 作为包运行。 |
+| Step 0 | [仓库忽略规则](../.gitignore)、`src/__init__.py` | [DEVELOPMENT.md](DEVELOPMENT.md) | 题库和权重留在本机，`src` 作为包运行。 |
 | Step 1 | [src/vocab.py](src/vocab.py) | [docs/01_vocab.md](docs/01_vocab.md) | 字符转 ID，`<PAD>=0`、`<UNK>=1`，JSON 存取。 |
 | 备课脚本 | [src/prepare_data.py](src/prepare_data.py) | [docs/02_prepare_data.md](docs/02_prepare_data.md) | 清洗、去重、分层划分与防泄漏扩增。 |
 | Step 2 | [src/dataset.py](src/dataset.py) | [docs/03_dataset.md](docs/03_dataset.md) | 截断/补齐到 64 字，批次 `(32, 64)` 与 `(32,)` 均为 `torch.int64`。 |

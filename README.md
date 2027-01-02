@@ -362,24 +362,32 @@ Proj 3 每题只交一次命令，程序执行后就给出成绩。到了 Proj 4
 
 ## 四、按开发顺序自学和复现
 
+### 五个项目共用一个环境
+
+1. 在 VS Code 中选择「文件 → 打开文件夹」，打开整个 `FushiProj2027`。左侧能同时看到五个项目和 [pyproject.toml](pyproject.toml)。
+2. 安装好 uv 后，在「终端 → 新建终端」中运行一次 `uv sync --locked`。uv 根据 [.python-version](.python-version) 和 [uv.lock](uv.lock) 在仓库根目录创建 Python 3.12 环境。已有这个环境时，切换课程无需重复安装。
+3. 安装 Microsoft 的 Python 扩展，打开一个 Python 文件，点击底部的解释器名称，选中仓库根目录的 `.venv`。列表里没有时，点「输入解释器路径 → 查找」，Windows 选择 `.venv/Scripts/python.exe`，macOS 或 Linux 选择 `.venv/bin/python`。
+
+Windows 和 Linux 的 x86-64 环境使用 PyTorch 2.11.0（CUDA 12.8），首次下载较大。只体验 Proj 4 的离线示例时，也可直接使用已有的 Python 3.10 或更高版本。Proj 3 执行 Bash 题还需要[系统工具和沙箱](proj3-LoRA-Lab/docs/07_setup.md)。
+
+**环境共用，运行目录随课程切换。** 讲义里的 `python -m src...` 需要在对应项目目录运行。在资源管理器中右键该文件夹，选择「在集成终端中打开」。如果终端没有激活共享环境，把命令开头的 `python` 换成 `uv run --locked python`，uv 会向上找到仓库配置。
+
 ### 在 VS Code 里打开项目
 
-1. 点击「文件 → 打开文件夹」，选中要练习的项目文件夹，例如 `proj3-LoRA-Lab`。左侧应能直接看到它的 `README.md` 和源码目录。Proj 4 的文件夹名 `proj4-mini-code- agent` 带有一个空格。如果看到五个项目并排，说明打开的是整个仓库，进入具体项目重新打开即可。
-2. 在左侧「扩展」里找到 Microsoft 发布的 Python 和 Python Debugger，确认已安装。点击「查看 → 命令面板」，搜索“选择解释器”（`Python: Select Interpreter`），选择项目要用的 Python。
-3. Proj 3 打开要运行的脚本，点击编辑器右上角的「运行 Python 文件」。Proj 4 点击左侧「运行和调试」，从顶部下拉框选择练习，点击绿色三角。两者都在下方的终端面板显示结果。
+打开要运行的脚本，点击编辑器右上角的「运行 Python 文件」。Proj 4 可以直接打开 [main.py](proj4-mini-code-%20agent/main.py) 或[各课示例](proj4-mini-code-%20agent/docs/README.md#逐课离线演示)，在下方终端查看结果。
 
 | 想做的练习 | 打开哪个文件夹 | 点哪里，观察什么 |
 | --- | --- | --- |
 | 对照同一道读日志题 | [proj3-LoRA-Lab](proj3-LoRA-Lab/README.md#读懂一条调用) | 打开两份完整报告，用「编辑 → 查找」定位 `read-005`。只读报告无需安装依赖 |
 | 检查训练数据 | [proj3-LoRA-Lab](proj3-LoRA-Lab/README.md#在编辑器里复现) | 用 Python 运行 [check_overlap.py](proj3-LoRA-Lab/check_overlap.py)，核对训练集 2,801 条和验证集 203 条 |
-| 跟踪一次文件读取 | [proj4-mini-code- agent](proj4-mini-code-%20agent/README.md#第一次离线运行) | 选「读取 README」。第二轮出现一对 ID 相同的工具请求和结果 |
-| 复现代码修复 | [同一项目](proj4-mini-code-%20agent/README.md#复现六次工具调用) | 选「修复练习」，用断点核对两次测试的退出码 |
+| 跟踪一次文件读取 | [proj4-mini-code- agent](proj4-mini-code-%20agent/README.md#第一次离线运行) | 运行 [main.py](proj4-mini-code-%20agent/main.py)，第二轮出现一对 ID 相同的工具请求和结果 |
+| 复现代码修复 | [同一项目](proj4-mini-code-%20agent/README.md#复现六次工具调用) | 运行 [07_capstone.py](proj4-mini-code-%20agent/examples/07_capstone.py)，对比第 4 步和第 6 步的测试输出 |
 
-「读取 README」和「修复练习」是两项独立的离线演示。前者固定读本地文件，后者按脚本走完六次调用。想让模型自己决定如何修改代码，可以继续做[第 07 课的毕业题](proj4-mini-code-%20agent/docs/07-cli-and-capstone.md#capstone)。
+这两项演示都能独立离线运行。前者固定读本地文件，后者按脚本走完六次调用。想让模型自己决定如何修改代码，可以继续做[第 07 课的毕业题](proj4-mini-code-%20agent/docs/07-cli-and-capstone.md#capstone)。
 
 ### 从头写前三个模型
 
-从 [Proj 0 的前置知识](proj0-408-classifier/PREREQUISITES.md)、[Proj 1 的 Bigram 推导](proj1-char-lm/BIGRAM_MATH.md)或 [Proj 2 的前置知识](proj2-minigpt/PREREQUISITES.md)进入。每个项目单独建环境，推荐 Python 3.10–3.12。按各自的 `DEVELOPMENT.md` 逐个文件练习，对照 `docs/` 核对张量形状。准备好数据和模型后，打开 `demo.py`，点击编辑器右上角的「运行 Python 文件」即可启动网页演示。
+从 [Proj 0 的前置知识](proj0-408-classifier/PREREQUISITES.md)、[Proj 1 的 Bigram 推导](proj1-char-lm/BIGRAM_MATH.md)或 [Proj 2 的前置知识](proj2-minigpt/PREREQUISITES.md)进入。按各自的 `DEVELOPMENT.md` 逐个文件练习，对照 `docs/` 核对张量形状。准备好数据和模型后，打开 `demo.py`，点击编辑器右上角的「运行 Python 文件」即可启动网页演示。
 
 ---
 
@@ -388,6 +396,9 @@ Proj 3 每题只交一次命令，程序执行后就给出成绩。到了 Proj 4
 ```text
 FushiProj2027/
 ├── README.md                       # 课程总览、40 天路线图与自学复现指南
+├── pyproject.toml / uv.lock        # 五个项目共用的依赖及锁定版本
+├── .python-version / .gitignore    # Python 版本与本地文件忽略规则
+├── .vscode/                        # 共享解释器和 Proj 4 调试入口
 ├── LICENSE                         # 代码 MIT 开源协议 & 教学讲义 CC BY-NC-SA 4.0 声明
 ├── assets/
 │   ├── progression/                # 五个项目的演进总览、架构动画与实测图
@@ -418,7 +429,8 @@ FushiProj2027/
 │   ├── tests/                      # 题库、工具协议和执行判分测试
 │   └── results/lora_sft_v1/        # 训练日志与四份逐题报告
 └── proj4-mini-code- agent/         # [Day 29–37] 简历 3 号项目：Mini Pi Py 编程助手
-    ├── .vscode/launch.json          # 读取 README、修复练习、全部测试
+    ├── main.py                     # 点击运行，离线读取本项目的 README
+    ├── examples/                   # 00–09 逐课独立演示
     ├── docs/                       # 7 课必修与 2 课拓展
     ├── mini_pi/                    # 模型接口、工具、对话循环和会话管理
     ├── exercises/                  # slugify 练习的起始代码、旧测试与新规范
